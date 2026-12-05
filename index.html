@@ -226,9 +226,10 @@ var originalText=new WeakMap();
 function applyLang(lang){
  var idx=({ru:-1,en:0,fr:1,es:2,de:3})[lang]; if(idx===undefined)idx=-1;
  document.documentElement.lang=lang;
- document.querySelectorAll("[data-v]").forEach(function(a){var k=a.textContent.trim();if(i18n[k])a.textContent=lang==="ru"?k:i18n[k][idx]||k});
+ var navLabels={home:"Главная",studio:"Строительная студия",about:"О нас",portfolio:"Портфолио",build:"Билд-сервер",private:"Приватный сервер"};
+ document.querySelectorAll("[data-v]").forEach(function(a){var k=navLabels[a.getAttribute("data-v")];if(k)a.textContent=lang==="ru"?k:(i18n[k]&&i18n[k][idx]||k)});
  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[],n;
- while(n=walker.nextNode()){if(n.nodeValue.trim())nodes.push(n)}
+ while(n=walker.nextNode()){if(n.parentElement&&n.parentElement.closest("[data-v]"))continue;if(n.nodeValue.trim())nodes.push(n)}
  nodes.forEach(function(node){if(!originalText.has(node))originalText.set(node,node.nodeValue);var raw=originalText.get(node),trim=raw.trim();if(i18n[trim]){var value=lang==="ru"?trim:(i18n[trim][idx]||trim);node.nodeValue=raw.replace(trim,value)}else{node.nodeValue=raw}});
  var labels={"ru":"Выбрать язык","en":"Choose language","fr":"Choisir la langue","es":"Elegir idioma","de":"Sprache wählen"};
  document.getElementById("lang").setAttribute("aria-label",labels[lang]||labels.ru);
