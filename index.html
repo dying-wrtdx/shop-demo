@@ -226,6 +226,25 @@ header nav#nav{
 }
 
 </style>
+
+<style id="motion-inertia">
+/* More weight and follow-through in interactive motion */
+:root{scroll-behavior:smooth}
+.btn,.tile,[data-tilt],.ib,.vote,.pop,.links a,.links #ind,.reveal,.dir .go{
+ transition-timing-function:cubic-bezier(.16,1,.3,1)!important;
+}
+.btn,.tile,[data-tilt]{
+ transition:transform .62s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1),border-color .4s ease!important;
+}
+.ib,.vote,.pop{transition-duration:.42s!important}
+.links #ind{transition:transform .68s cubic-bezier(.16,1,.3,1),width .68s cubic-bezier(.16,1,.3,1),opacity .3s ease!important}
+.reveal{transition:opacity .95s ease,transform .95s cubic-bezier(.16,1,.3,1)!important}
+.dir .go{transition:transform .55s cubic-bezier(.16,1,.3,1)!important}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
 </head>
 <body>
 <canvas id="bg"></canvas><div id="spot"></div>
@@ -421,7 +440,7 @@ document.addEventListener("mouseout",function(e){var t=e.target.closest&&e.targe
 document.addEventListener("touchmove",function(e){mv(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
 
 var st=document.getElementById("strip"),tx=0,raf=0;
-function sm(){var d=tx-st.scrollLeft;if(Math.abs(d)<.5){st.scrollLeft=tx;raf=0;return}st.scrollLeft+=d*.1;raf=requestAnimationFrame(sm)}
+function sm(){var d=tx-st.scrollLeft;if(Math.abs(d)<.5){st.scrollLeft=tx;raf=0;return}st.scrollLeft+=d*.065;raf=requestAnimationFrame(sm)}
 st.addEventListener("wheel",function(e){var m=st.scrollWidth-st.clientWidth,cur=raf?tx:st.scrollLeft,d=e.deltaY+e.deltaX;if((d<0&&cur<=0)||(d>0&&cur>=m-1))return;e.preventDefault();tx=Math.max(0,Math.min(m,cur+d));if(!raf)raf=requestAnimationFrame(sm)},{passive:false});
 
 var pops=document.querySelectorAll(".pop");
