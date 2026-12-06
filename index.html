@@ -210,6 +210,22 @@ nav{border-radius:24px!important;background:linear-gradient(180deg,rgba(255,255,
 @media(max-width:700px){nav{border-radius:18px!important}}
 
 </style>
+<style>
+
+/* Strong glass blur for the fixed top navigation */
+header{z-index:50}
+header nav#nav{
+ background:rgba(22,13,7,.48)!important;
+ -webkit-backdrop-filter:blur(32px) saturate(155%)!important;
+ backdrop-filter:blur(32px) saturate(155%)!important;
+ border:1px solid rgba(217,164,65,.32)!important;
+ box-shadow:inset 0 1px 0 rgba(255,230,177,.13),0 12px 42px rgba(0,0,0,.36)!important;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header nav#nav{background:rgba(22,13,7,.94)!important}
+}
+
+</style>
 </head>
 <body>
 <canvas id="bg"></canvas><div id="spot"></div>
