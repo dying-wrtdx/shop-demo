@@ -245,6 +245,31 @@ header nav#nav{
 }
 </style>
 
+
+<style id="language-picker-design">
+.lang-wrap{position:relative;display:flex;align-items:center;z-index:90}
+.lang-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+.lang-trigger{height:40px;min-width:78px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;border:1px solid rgba(217,164,65,.38);border-radius:13px;background:linear-gradient(145deg,rgba(60,37,17,.86),rgba(22,13,7,.82));color:var(--tx);font:700 12px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,230,177,.1),0 5px 18px rgba(0,0,0,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .35s,background .35s,transform .5s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.lang-trigger:hover,.lang-wrap.expanded .lang-trigger{border-color:rgba(232,184,86,.85);background:linear-gradient(145deg,rgba(88,56,24,.94),rgba(30,18,9,.92));box-shadow:0 0 0 3px rgba(217,164,65,.08),0 8px 24px rgba(0,0,0,.28)}
+.lang-trigger:active{transform:scale(.96)}
+.lang-trigger-flag{font-size:18px;line-height:1}
+.lang-trigger-code{letter-spacing:.08em}
+.lang-chevron{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.75;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.lang-wrap.expanded .lang-chevron{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 12px);width:218px;padding:7px;border:1px solid rgba(217,164,65,.34);border-radius:18px;background:linear-gradient(145deg,rgba(35,23,13,.96),rgba(15,10,7,.96));box-shadow:0 20px 55px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,225,170,.08);backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;transition:opacity .28s ease,visibility .28s,transform .5s cubic-bezier(.16,1,.3,1)}
+.lang-menu.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.lang-option{width:100%;display:flex;align-items:center;gap:11px;padding:10px 11px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--tx);text-align:left;cursor:pointer;transition:background .28s,border-color .28s,transform .4s cubic-bezier(.16,1,.3,1)}
+.lang-option:hover{background:rgba(217,164,65,.1);border-color:rgba(217,164,65,.18);transform:translateX(2px)}
+.lang-option.selected{background:linear-gradient(100deg,rgba(217,164,65,.16),rgba(217,164,65,.045));border-color:rgba(217,164,65,.24)}
+.lang-flag{width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:9px;background:rgba(255,255,255,.045);font-size:19px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.lang-name{display:flex;flex:1;flex-direction:column;gap:2px;font:600 12px Inter,sans-serif}
+.lang-name small{font-size:10px;font-weight:400;color:var(--dim);opacity:.85}
+.lang-check{font-size:14px;color:#e5b75b;opacity:0;transform:scale(.7);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+.lang-option.selected .lang-check{opacity:1;transform:scale(1)}
+@media(max-width:600px){.lang-trigger{min-width:70px;padding:0 8px}.lang-menu{right:-4px;width:205px}}
+@media(prefers-reduced-motion:reduce){.lang-trigger,.lang-chevron,.lang-menu,.lang-option,.lang-check{transition:none!important}}
+</style>
+
 </head>
 <body>
 <canvas id="bg"></canvas><div id="spot"></div>
@@ -258,7 +283,17 @@ header nav#nav{
 <a href="#build" data-v="build">Билд-сервер</a>
 <a href="#private" data-v="private">Приватный сервер</a>
 </div>
-<div class="tools"><label class="lang-wrap"><span class="sr-only">Language</span><select id="lang" aria-label="Выбрать язык"><option value="ru">RU</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="de">DE</option></select></label>
+<div class="tools"><div class="lang-wrap" id="langPicker">
+<button class="lang-trigger" id="langTrigger" type="button" aria-label="Выбрать язык" aria-expanded="false" aria-haspopup="listbox"><span class="lang-trigger-flag" id="langCurrentFlag">🇷🇺</span><span class="lang-trigger-code" id="langCurrentCode">RU</span><svg class="lang-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+<div class="lang-menu" id="langMenu" role="listbox" aria-label="Выберите язык">
+<button class="lang-option" type="button" data-lang="ru" role="option"><span class="lang-flag">🇷🇺</span><span class="lang-name">Русский<small>Russian</small></span><span class="lang-check">✓</span></button>
+<button class="lang-option" type="button" data-lang="en" role="option"><span class="lang-flag">🇬🇧</span><span class="lang-name">English<small>Английский</small></span><span class="lang-check">✓</span></button>
+<button class="lang-option" type="button" data-lang="fr" role="option"><span class="lang-flag">🇫🇷</span><span class="lang-name">Français<small>Французский</small></span><span class="lang-check">✓</span></button>
+<button class="lang-option" type="button" data-lang="es" role="option"><span class="lang-flag">🇪🇸</span><span class="lang-name">Español<small>Испанский</small></span><span class="lang-check">✓</span></button>
+<button class="lang-option" type="button" data-lang="de" role="option"><span class="lang-flag">🇩🇪</span><span class="lang-name">Deutsch<small>Немецкий</small></span><span class="lang-check">✓</span></button>
+</div>
+<select id="lang" class="lang-native" aria-label="Выбрать язык" tabindex="-1"><option value="ru">RU</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="de">DE</option></select>
+</div>
 <div class="dd"><button class="ib" id="chat" aria-label="Чаты"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg></button>
 <div class="pop" id="p-chat"><b>Чаты</b><div>Общий чат<small>Последнее сообщение…</small></div><div>Заказы<small>Обсуждение проектов</small></div><div>Строители<small>Рабочий чат команды</small></div></div></div>
 <div class="dd"><button class="ib" id="bell" aria-label="Уведомления"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>
@@ -407,10 +442,23 @@ function applyLang(lang){
  document.getElementById("lang").setAttribute("aria-label",labels[lang]||labels.ru);
  try{localStorage.setItem("msb-lang",lang)}catch(e){}
 }
-var langSelect=document.getElementById("lang");
-langSelect.addEventListener("change",function(){applyLang(this.value)});
+var langSelect=document.getElementById("lang"),langPicker=document.getElementById("langPicker"),langTrigger=document.getElementById("langTrigger"),langMenu=document.getElementById("langMenu");
+var langMeta={ru:{flag:"🇷🇺",code:"RU",label:"Русский"},en:{flag:"🇬🇧",code:"EN",label:"English"},fr:{flag:"🇫🇷",code:"FR",label:"Français"},es:{flag:"🇪🇸",code:"ES",label:"Español"},de:{flag:"🇩🇪",code:"DE",label:"Deutsch"}};
+function syncLangPicker(value){
+ var m=langMeta[value]||langMeta.ru;
+ document.getElementById("langCurrentFlag").textContent=m.flag;
+ document.getElementById("langCurrentCode").textContent=m.code;
+ langTrigger.setAttribute("aria-label",m.label);langTrigger.setAttribute("aria-expanded",langMenu.classList.contains("open")?"true":"false");
+ langMenu.querySelectorAll(".lang-option").forEach(function(b){var on=b.dataset.lang===value;b.classList.toggle("selected",on);b.setAttribute("aria-selected",on?"true":"false")});
+}
+function closeLangMenu(){langMenu.classList.remove("open");langPicker.classList.remove("expanded");langTrigger.setAttribute("aria-expanded","false")}
+langTrigger.addEventListener("click",function(e){e.stopPropagation();var open=!langMenu.classList.contains("open");langMenu.classList.toggle("open",open);langPicker.classList.toggle("expanded",open);langTrigger.setAttribute("aria-expanded",open?"true":"false")});
+langMenu.querySelectorAll(".lang-option").forEach(function(b){b.addEventListener("click",function(){langSelect.value=b.dataset.lang;applyLang(b.dataset.lang);syncLangPicker(b.dataset.lang);closeLangMenu()})});
+document.addEventListener("click",function(e){if(!langPicker.contains(e.target))closeLangMenu()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLangMenu()});
+langSelect.addEventListener("change",function(){applyLang(this.value);syncLangPicker(this.value)});
 var savedLang="ru";try{savedLang=localStorage.getItem("msb-lang")||"ru"}catch(e){}
-langSelect.value=savedLang;applyLang(savedLang);
+langSelect.value=savedLang;applyLang(savedLang);syncLangPicker(savedLang);
 
 (function(){
 var views=["home","studio","about","portfolio","build","private","account"];
