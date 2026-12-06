@@ -165,6 +165,50 @@ nav{background:#1b2226;border:2px solid #394348;box-shadow:4px 4px 0 #080b0d}
 @media(max-width:700px){nav{border-radius:2px!important}.logo{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* Warm gold revision: rounded premium Minecraft studio look */
+:root{
+ --bg:#090705;--panel:rgba(22,15,10,.88);--acc:#d9a441;--acc2:#c96a3c;
+ --tx:#f0e7dc;--dim:#a99a89;--line:rgba(231,195,126,.18);
+ --grad:linear-gradient(120deg,#e1b34f,#b96d38);
+}
+body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background-color:#090705}
+#spot{background:radial-gradient(circle,rgba(201,106,60,.08),rgba(217,164,65,.045) 40%,transparent 68%)}
+h1,h2,h3,.logo,.d,.th,.mq div{font-family:Oxanium,Oswald,Inter,sans-serif;letter-spacing:.035em}
+h2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+h1.kin{font-family:Oxanium,sans-serif;text-shadow:0 0 24px rgba(217,164,65,.18)}
+.kin b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rise .8s cubic-bezier(.2,1.4,.4,1) backwards}
+.kin b:hover{transform:translateY(-4px) scale(1.06);filter:drop-shadow(0 0 12px rgba(217,164,65,.5))}
+.logo{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(217,164,65,.25))}
+nav,.pop,.tile,.btn,.pill,.ib,.lang-wrap select,.strip a,.ni i,.profile-avatar,.go,
+.account-layout .tile,.profile-card,.account-stats,.account-info,.account-level,
+input,textarea,select{border-radius:initial!important;backdrop-filter:initial!important;-webkit-backdrop-filter:initial!important}
+nav{border-radius:24px!important;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(30,18,10,.8));border:1px solid rgba(231,195,126,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 40px rgba(0,0,0,.5)}
+.pop{border-radius:16px!important;background:rgba(24,15,9,.96);border:1px solid rgba(231,195,126,.2);box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.btn{border-radius:12px!important;background:rgba(217,164,65,.09);border:1px solid rgba(217,164,65,.48);color:#fff1dc;box-shadow:none}
+.btn.solid{background:var(--grad);color:#211306;border:1px solid transparent}
+.btn:hover{box-shadow:0 0 22px rgba(217,164,65,.22);transform:translateY(-2px)}
+.btn::before{display:block}
+.tile{border-radius:20px!important;background:linear-gradient(rgba(22,15,10,.88),rgba(22,15,10,.88)) padding-box,linear-gradient(135deg,rgba(217,164,65,.35),rgba(255,255,255,.07)) border-box;border:1px solid transparent;box-shadow:none}
+.tile:hover{box-shadow:0 0 30px rgba(217,164,65,.1);border-color:transparent;transform:translateY(-2px)}
+#ind{border-radius:14px!important;background:rgba(217,164,65,.14);box-shadow:0 0 18px rgba(217,164,65,.18),inset 0 0 0 1px rgba(217,164,65,.42)}
+.ib{border-radius:50%!important;background:rgba(217,164,65,.07);color:var(--acc);border:1px solid var(--line)}
+.ib:hover{box-shadow:0 0 16px rgba(217,164,65,.22);border-color:var(--acc)}
+.pill{border-radius:99px!important;background:rgba(217,164,65,.06);border:1px solid var(--line);letter-spacing:.07em}
+.pill u{background:var(--acc);box-shadow:0 0 8px var(--acc);animation:pulse 1.6s infinite}
+.hero{background:radial-gradient(ellipse at 15% 30%,rgba(217,164,65,.09),transparent 60%),radial-gradient(ellipse at 90% 80%,rgba(201,106,60,.07),transparent 55%),linear-gradient(rgba(22,15,10,.88),rgba(22,15,10,.88)) padding-box,linear-gradient(135deg,rgba(217,164,65,.4),rgba(255,255,255,.08)) border-box}
+.strip a,.strip a:nth-child(3n+2),.strip a:nth-child(3n){border-radius:13px!important;border:1px solid rgba(217,164,65,.28);background:linear-gradient(160deg,rgba(217,164,65,.24),rgba(201,106,60,.08) 60%,rgba(22,13,8,.94))}
+.strip a:nth-child(3n+2){background:linear-gradient(160deg,rgba(201,106,60,.26),rgba(22,13,8,.94))}
+.strip a:nth-child(3n){background:linear-gradient(160deg,rgba(160,132,99,.24),rgba(22,13,8,.94))}
+.strip a:hover{border-color:var(--acc);box-shadow:0 0 18px rgba(217,164,65,.18);transform:translateY(-3px)}
+.nl::-webkit-scrollbar-thumb{background:var(--acc);border-radius:3px}
+.ni i{border-radius:10px!important;background:var(--grad);opacity:.8}
+.dir svg{filter:drop-shadow(0 0 8px var(--c))}
+.go{border-radius:50%!important;background:var(--acc);color:#1c0d04}
+.profile-avatar{border-radius:26px!important;background:linear-gradient(135deg,#f1d28a,#c96a3c);color:#1c0d04;border:2px solid rgba(255,255,255,.25);box-shadow:0 0 28px rgba(217,164,65,.2)}
+.account-level progress,.account-level .progress{accent-color:#d9a441}
+@media(max-width:700px){nav{border-radius:18px!important}}
+
 </style>
 </head>
 <body>
