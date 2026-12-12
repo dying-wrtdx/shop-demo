@@ -2,691 +2,454 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<title>Msbuilders — строим карты для Minecraft</title>
+<meta name="claude:search" content="Главная страница студии строительства в Minecraft Msbuilders и её игрового сервера. Тёмный необрутализм с чертежной сеткой, координатами X/Y/Z, бегущей строкой, фильтруемой галереей построек, этапами работы, превью сервера с копированием IP и входом в личный кабинет (вход через Google, заказы, чат с билдером, профиль игрока). Похоже на геймдев-портфолио студии.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MSBUILDERS — студия Minecraft-построек</title>
-<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700&family=Unbounded:wght@600;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{ink:'#0D0D0F',milk:'#F4F3EE',lime:'#C6FF00',fire:'#FF4D00'},fontFamily:{display:['Unbounded','Impact','sans-serif'],body:['Manrope','system-ui','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']}}}}</script>
 <style>
-:root{--bg:#050403;--panel:rgba(15,11,8,.8);--acc:#d9a441;--acc2:#c96a3c;--tx:#ece4da;--dim:#8f8276;--line:rgba(255,255,255,.1);--grad:linear-gradient(120deg,#d9a441,#b8693a);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--tx);font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-#spot{position:fixed;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(201,106,60,.06),rgba(217,164,65,.03) 40%,transparent 68%)}
-h1,h2,h3,.logo,.d{font-family:Oswald,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em}h1.kin{font-family:"Oxanium",sans-serif;font-weight:800;letter-spacing:.045em;text-shadow:0 0 24px rgba(217,164,65,.18);font-feature-settings:"ss01" on}h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;letter-spacing:.015em;line-height:1.02}h2 em,h2 i{font-weight:600}
-h2{font-size:clamp(30px,5vw,50px);margin-bottom:8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-h3{font-size:19px;margin-bottom:6px;color:#fff}
-p{color:var(--dim);line-height:1.6}
-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;padding:10px 16px}
-nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px;padding:0 10px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 40px rgba(0,0,0,.5)}
-.logo{font-weight:700;font-size:24px;padding:0 14px;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(217,164,65,.5))}
-.links{position:relative;flex:1;min-width:0;display:flex;justify-content:center;align-items:center;overflow-x:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
-.links a{position:relative;z-index:1;display:flex;align-items:center;height:38px;padding:0 15px;white-space:nowrap;color:var(--dim);text-decoration:none;font-size:14px;transition:color .25s}
-.links a:hover,.links a.on{color:#fff}
-#ind{position:absolute;left:0;top:50%;height:38px;margin-top:-19px;border-radius:14px;background:rgba(217,164,65,.14);box-shadow:0 0 24px rgba(217,164,65,.45),inset 0 0 0 1px rgba(217,164,65,.55);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s,opacity .3s}
-.tools{display:flex;gap:8px;align-items:center}.lang-wrap select{height:36px;max-width:66px;padding:0 7px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--tx);font:600 12px Inter,sans-serif;cursor:pointer;outline:none}.lang-wrap option{background:#100c08;color:#fff}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.ib{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--acc);display:grid;place-items:center;cursor:pointer;transition:.25s}.ib:hover{box-shadow:0 0 18px rgba(217,164,65,.6);border-color:var(--acc)}
-.dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
-.pop{display:none;position:absolute;right:0;top:calc(100% + 8px);width:min(280px,100%);padding:14px;border-radius:18px;background:rgba(18,11,7,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.6);flex-direction:column;gap:10px;font-size:13px;color:#fff}.pop.on{display:flex}.pop small{display:block;color:var(--dim)}.pop b{color:var(--acc)}
-main{position:relative;z-index:5;max-width:1320px;margin:0 auto;padding:110px 20px 60px}
-.view{display:none}.view.on{display:block;animation:in .6s ease}
-@keyframes in{from{opacity:0;transform:translateY(20px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.btn{--mx:50%;--my:50%;position:relative;overflow:hidden;display:inline-flex;align-items:center;padding:13px 26px;border-radius:14px;border:1px solid rgba(217,164,65,.5);color:#fff3e2;text-decoration:none;font-weight:600;font-size:14px;background:rgba(217,164,65,.07);cursor:pointer;transition:.25s}
-.btn::before{content:"";position:absolute;inset:0;background:radial-gradient(110px circle at var(--mx) var(--my),rgba(255,255,255,.42),transparent 70%);opacity:0;transition:.25s}
-.btn:hover{box-shadow:0 0 30px rgba(217,164,65,.6);transform:translateY(-2px)}.btn:hover::before{opacity:1}.btn>*{position:relative}
-.btn.solid{background:var(--grad);color:#1c0d04;border-color:transparent;font-weight:700}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.tile{--mx:50%;--my:50%;--c:var(--acc);position:relative;display:block;border-radius:22px;padding:20px;color:inherit;text-decoration:none;overflow:hidden;border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent),rgba(255,255,255,.08)) border-box;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s,box-shadow .3s}
-.tile:hover{box-shadow:0 0 40px color-mix(in srgb,var(--c) 10%,transparent)}
-.tile>*{position:relative;z-index:1}
-.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:12px;letter-spacing:.08em;color:var(--dim);margin-bottom:12px}
-.pill u{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.3}}
-/* home bento */
-.bento{display:grid;height:auto;min-height:max(660px,calc(100dvh - 124px));gap:14px;grid-template-columns:1fr 1fr 1fr clamp(220px,22vw,300px);grid-template-rows:minmax(380px,1.3fr) minmax(170px,1fr) minmax(130px,.7fr);grid-template-areas:"hero hero hero hero" "st bd pv nw" "gal gal gal nw"}
-.hero{container-type:inline-size;grid-area:hero;display:flex;align-items:center;padding:28px clamp(22px,3vw,40px) 64px;gap:24px;background:radial-gradient(ellipse at 15% 30%,rgba(217,164,65,.06),transparent 60%),radial-gradient(ellipse at 90% 80%,rgba(201,106,60,.05),transparent 55%),linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent),rgba(255,255,255,.08)) border-box}
-.hc{position:relative;z-index:2}
-h1.kin{font-size:clamp(30px,min(12cqw,14vh),120px);line-height:1;font-weight:700;margin-bottom:12px;white-space:nowrap}
-.kin b{display:inline-block;font-weight:700;background:var(--grad);background-size:1000% 100%;background-position:calc(var(--i)*11%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*60ms);transition:transform .25s,filter .25s;cursor:default}
-.kin b:hover{transform:translateY(-8px) scale(1.12);filter:drop-shadow(0 0 16px rgba(217,164,65,.9))}
-@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(8deg)}}
-.hc p{margin-bottom:18px;max-width:420px}
-.mq{position:absolute;left:0;right:0;bottom:0;padding:11px 0;overflow:hidden;border-top:1px solid var(--line);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.mq div{display:flex;gap:34px;width:max-content;animation:mq 30s linear infinite;font:500 13px Oswald,sans-serif;letter-spacing:.22em;color:var(--dim)}@keyframes mq{to{transform:translateX(-50%)}}
-.mq span{white-space:nowrap}.mq span::after{content:"✦";margin-left:34px;color:var(--acc)}
-.dir{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.dir svg{width:34px;height:34px;fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--c))}
-.dir p{font-size:13px}.dir h3{margin:6px 0 4px;font-size:clamp(18px,2vw,24px)}
-.go{position:absolute!important;right:16px;bottom:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#1c0d04;font-weight:700;transition:.3s}.dir:hover .go{transform:rotate(45deg) scale(1.1)}
-.st{grid-area:st}.bd{grid-area:bd;--c:var(--acc2)}.pv{grid-area:pv;--c:#a08463}.gal{grid-area:gal;display:flex;flex-direction:column;min-height:0}.news{grid-area:nw;display:flex;flex-direction:column;min-height:0}
-.th{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:16px}.th small{font:400 11px Inter,sans-serif;color:var(--dim);text-transform:none;letter-spacing:0}
-.strip{flex:1;min-height:0;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
-@media(hover:hover){.strip{overflow-x:hidden}}
-.strip a{flex:0 0 calc((100% - 20px)/3);min-width:140px;border-radius:14px;border:1px solid rgba(217,164,65,.3);display:flex;align-items:flex-end;padding:10px;color:#fff;text-decoration:none;font-size:12px;background:linear-gradient(160deg,rgba(217,164,65,.28),rgba(201,106,60,.08) 60%,rgba(22,13,8,.9));transition:.3s}
-.strip a:nth-child(3n+2){background:linear-gradient(160deg,rgba(201,106,60,.3),rgba(22,13,8,.9))}.strip a:nth-child(3n){background:linear-gradient(160deg,rgba(160,132,99,.3),rgba(22,13,8,.9))}
-.strip a:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 0 22px rgba(217,164,65,.4)}
-.nl{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:6px;overscroll-behavior:contain}
-.nl::-webkit-scrollbar{width:3px}.nl::-webkit-scrollbar-thumb{background:var(--acc);border-radius:3px}.nl::-webkit-scrollbar-track{background:transparent}
-@supports not selector(::-webkit-scrollbar){.nl{scrollbar-width:thin;scrollbar-color:var(--acc) transparent}}
-.ni{flex:none;display:flex;gap:12px;align-items:center;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:#fff}.ni small{display:block;color:var(--dim);margin-top:3px}.ni i{flex:none;width:56px;height:42px;border-radius:10px;background:var(--grad);opacity:.8}
-/* account page */
-.account-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;margin-top:22px}
-.profile-card{padding:clamp(22px,4vw,38px);text-align:center}
-.profile-avatar{width:112px;height:112px;margin:0 auto 18px;border-radius:28px;display:grid;place-items:center;font:800 42px Oxanium,sans-serif;color:#1c0d04;background:linear-gradient(135deg,#f1d28a,#c96a3c);border:2px solid rgba(255,255,255,.25);box-shadow:0 0 34px rgba(217,164,65,.28);position:relative}
-.profile-avatar:after{content:"";position:absolute;inset:8px;border:1px solid rgba(28,13,4,.28);border-radius:20px}
-.profile-name{font:700 clamp(26px,4vw,36px) Oswald,sans-serif;text-transform:none;color:#fff;margin-bottom:8px}
-.status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12px;color:var(--dim);margin-bottom:20px}
-.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#58d68d;box-shadow:0 0 10px #58d68d}
-.profile-bio{max-width:440px;margin:0 auto 20px}
-.level-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
-.level-badge{display:inline-flex;padding:7px 12px;border-radius:10px;background:rgba(217,164,65,.12);border:1px solid rgba(217,164,65,.35);color:var(--acc);font:700 13px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.level-num{font:700 34px Oswald,sans-serif;color:#fff}
-.xp-track{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0 8px}
-.xp-track span{display:block;width:68%;height:100%;border-radius:99px;background:var(--grad);box-shadow:0 0 14px rgba(217,164,65,.35)}
-.contact-list{display:flex;flex-direction:column;gap:12px;margin-top:18px}
-.contact-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-align:left}
-.contact-row:last-child{border-bottom:0}.contact-label{font-size:12px;color:var(--dim);margin-bottom:4px}.contact-value{font-size:14px;color:#fff;overflow-wrap:anywhere}
-@media(max-width:700px){.account-layout{grid-template-columns:1fr}.profile-card{padding:24px 18px}}
-/* other pages */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
-section{margin-top:44px}.sub{max-width:720px}
-.ph{aspect-ratio:16/10;border-radius:14px;margin-bottom:12px;display:grid;place-items:center;color:var(--dim);font-size:13px;background:linear-gradient(135deg,rgba(217,164,65,.18),rgba(201,106,60,.08))}
-.av{width:72px;height:72px;border-radius:16px;margin-bottom:12px;display:grid;place-items:center;font:700 30px Oswald,sans-serif;color:#1c0d04;background:var(--grad);box-shadow:0 0 22px rgba(217,164,65,.4)}
-.role{color:var(--acc);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
-.pf{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px;margin-top:20px}.pf .tile{display:flex;align-items:flex-end}.w2{grid-column:span 2}.h2{grid-row:span 2}
-.pf .tile:nth-child(3n+1){background-image:linear-gradient(160deg,rgba(217,164,65,.22),var(--panel) 70%),linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent),rgba(255,255,255,.08))}
-ul.f{list-style:none;padding:0;margin-top:10px}ul.f li{padding:6px 0 6px 24px;position:relative;color:var(--dim)}ul.f li::before{content:"◆";position:absolute;left:0;color:var(--acc)}
-.ip{display:inline-flex;margin-top:14px;padding:11px 16px;border-radius:12px;border:1px solid var(--acc);background:rgba(0,0,0,.4);font-family:Consolas,monospace;color:var(--acc);box-shadow:0 0 18px rgba(217,164,65,.25)}
-footer{position:relative;z-index:5;text-align:center;padding:30px;color:#7a6658;font-size:13px}
-.sec{margin-top:72px}.sec .sub{margin-bottom:6px}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;align-items:end;margin-top:22px}
-.pd{text-align:center;padding:24px 16px}.pd .av{margin:0 auto 12px}.pd.p1{padding:34px 16px;--c:#d9b25f}.pd.p2{--c:#cfd6de}.pd.p3{--c:#e0955a}
-.medal{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 16px Oswald,sans-serif;background:var(--c);color:#1c0d04;margin-bottom:10px;box-shadow:0 0 18px var(--c)}
-.pd b.n{display:block;font:700 22px Oswald,sans-serif;text-transform:uppercase}.pts{color:var(--c);font-weight:600;font-size:14px;margin:2px 0}.crown{font-size:28px;filter:drop-shadow(0 0 10px #d9b25f)}
-.lb,.vt{display:flex;flex-direction:column;gap:10px}.lb{margin-top:14px}
-.tile.lr{display:flex;align-items:center;gap:14px;padding:12px 16px}.lr .rk{font:700 20px Oswald,sans-serif;color:var(--acc);width:24px}.lr .nm{flex:1;color:#fff;font-size:14px}.lr .nm small{display:block;color:var(--dim)}
-.lr .bar{flex:2;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.lr .bar i{display:block;height:100%;width:var(--w);background:var(--grad);box-shadow:0 0 10px var(--acc)}.lr .pt{color:var(--dim);font-size:13px;width:60px;text-align:right}
-.feat{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:22px}
-.tile.big{min-height:320px;display:flex;align-items:flex-end}.tile .shot{position:absolute!important;inset:0;z-index:0!important;background:linear-gradient(160deg,rgba(217,164,65,.3),rgba(201,106,60,.12) 55%,rgba(20,12,8,.9)),repeating-conic-gradient(rgba(217,164,65,.07) 0 25%,transparent 0 50%) 0 0/48px 48px}
-.vote{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 16px;border-radius:99px;border:1px solid rgba(217,164,65,.5);background:rgba(217,164,65,.08);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;transition:.25s}.vote b{color:var(--acc2)}.vote:hover{box-shadow:0 0 20px rgba(217,164,65,.5)}.vote.on{background:var(--grad);color:#1c0d04;border-color:transparent}.vote.on b{color:#1c0d04}.lr .vote{margin:0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.stat{text-align:center}.stat b{display:block;font:700 46px Oswald,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hside{margin-left:auto;display:flex;flex-direction:column;gap:12px;width:clamp(190px,18vw,250px);position:relative;z-index:2}.chip{padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.chip small{display:block;color:var(--dim);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}.chip b{font:700 26px Oswald,sans-serif;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-@media(max-width:1100px){.hside{display:none}}
-@media(max-width:1000px){.pf{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-template-rows:minmax(380px,1.5fr) minmax(150px,1fr) minmax(150px,1fr);grid-template-areas:"hero hero" "st bd" "pv gal"}.news{display:none}}
-@media(max-width:700px){.podium,.feat{grid-template-columns:1fr}.lr .bar{display:none}}
-@media(max-width:600px){nav a{padding:0 11px;font-size:13px}.logo{padding:0 8px}.ib{width:34px;height:34px}body.homemode main{padding-top:92px}.bento{grid-template-columns:1fr;grid-template-rows:minmax(400px,1.6fr) repeat(3,minmax(110px,1fr));grid-template-areas:"hero" "st" "bd" "pv"}.gal,.dir p{display:none}.dir{padding:14px 18px}.pf{grid-template-columns:1fr}.w2{grid-column:auto}}
-@media(max-height:640px){.mq,.hc p,.dir p{display:none}.hero{padding-bottom:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+:root{--ink:#0D0D0F;--milk:#F4F3EE;--lime:#C6FF00;--fire:#FF4D00;--line:rgba(244,243,238,.16);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--milk);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+.bp{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(244,243,238,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(244,243,238,.035) 1px,transparent 1px),linear-gradient(rgba(244,243,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(244,243,238,.07) 1px,transparent 1px);background-size:32px 32px,32px 32px,160px 160px,160px 160px}
+#root{position:relative;z-index:1}
+.stroke{-webkit-text-stroke:2px var(--milk);color:transparent}
+.ghost{-webkit-text-stroke:1px rgba(244,243,238,.2);color:transparent}
+.hard{box-shadow:8px 8px 0 var(--lime)}.hard-f{box-shadow:8px 8px 0 var(--ink)}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:.6rem;border-radius:9999px;border:2px solid var(--milk);font-weight:700;white-space:nowrap;cursor:pointer;transition:color .25s}
+.btn::before{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);width:0;aspect-ratio:1;border-radius:50%;background:var(--fill);transform:translate(-50%,-50%);transition:width .55s cubic-bezier(.3,1.1,.5,1);z-index:-1}
+.btn:hover::before,.btn:focus-visible::before{width:320%}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .7s;z-index:-1}
+.btn:hover::after{left:130%}
+.btn .ar{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.btn:hover .ar{transform:translateX(6px)}
+.chip{border:2px solid var(--milk);border-radius:9999px;padding:.4rem .9rem;font-weight:700;font-size:.85rem;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.mq{display:flex;width:max-content;animation:mq 30s linear infinite}.mq.rev{animation-direction:reverse;animation-duration:36s}
+.mqw:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes pulse{50%{opacity:.25}}.live{animation:pulse 1.4s infinite}
+.card .det{transform:translateY(101%);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.card:hover .det,.card.open .det,.card:focus-visible .det{transform:none}
+.card svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.card:hover svg{transform:scale(1.06)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+::selection{background:var(--lime);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.btn::before,.btn::after,.btn .ar{transition:none}.mq,.live{animation:none}html{scroll-behavior:auto}.card .det,.card svg{transition:none}}
 </style>
-<style>
-
-/* Pixel/voxel refresh: stone palette, muted gold accents, crisp game UI */
-:root{
- --bg:#101418;--panel:rgba(24,30,34,.94);--acc:#b6a36a;--acc2:#718b78;
- --tx:#e5e8e4;--dim:#9ba6a5;--line:rgba(191,203,196,.16);
- --grad:linear-gradient(120deg,#b6a36a,#829783);
-}
-body{font-family:"Courier New",monospace;background-color:#101418}
-body::after{opacity:.13;mix-blend-mode:soft-light;background-size:180px 180px}
-#spot{background:radial-gradient(circle,rgba(130,151,134,.08),rgba(182,163,106,.025) 40%,transparent 68%)}
-h1,h2,h3,.logo,.d,.th,.mq div{font-family:Oxanium,"Courier New",monospace;letter-spacing:.045em}
-h2{background:none;color:#c5b88e;-webkit-text-fill-color:initial;text-shadow:2px 2px 0 #252b2e}
-h3{color:#e4e9e4}
-h1.kin{font-family:Oxanium,"Courier New",monospace;text-shadow:2px 2px 0 #27302f}
-.kin b{background:none;color:#c5b88e;-webkit-text-fill-color:initial;animation:none}
-.kin b:hover{transform:translateY(-2px);filter:none}
-.logo{background:none;color:#c5b88e;-webkit-text-fill-color:initial;filter:none}
-nav,.pop,.tile,.btn,.pill,.ib,.lang-wrap select,.strip a,.ni i,.profile-avatar,.go,
-.account-layout .tile,.profile-card,.account-stats,.account-info,.account-level,
-input,textarea,select{border-radius:3px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-nav{background:#1b2226;border:2px solid #394348;box-shadow:4px 4px 0 #080b0d}
-.pop{background:#1b2226;border:2px solid #394348;box-shadow:4px 4px 0 #080b0d}
-.btn{background:#242d30;border:2px solid #65786d;color:#e5e8e4;box-shadow:3px 3px 0 #080b0d}
-.btn.solid{background:#b6a36a;color:#151a18;border:2px solid #d2c49a}
-.btn:hover{box-shadow:2px 2px 0 #080b0d;transform:translate(1px,1px)}
-.btn::before{display:none}
-.tile{background:#1a2125;border:2px solid #343f43;box-shadow:3px 3px 0 #080b0d}
-.tile:hover{box-shadow:2px 2px 0 #080b0d;border-color:#788779;transform:translate(1px,1px)}
-#ind{border-radius:2px;background:rgba(182,163,106,.14);box-shadow:inset 0 0 0 1px rgba(182,163,106,.45);transition:transform .25s,width .25s,opacity .2s}
-.ib{background:#252e32;color:#b6a36a;border:2px solid #394348}
-.ib:hover{box-shadow:none;border-color:#b6a36a}
-.dot{box-shadow:none}
-.pill{background:#242d30;border:1px solid #3c494b;letter-spacing:.03em}
-.pill u{background:#9aaa8b;box-shadow:none;animation:none}
-.hero{background:linear-gradient(135deg,rgba(35,44,47,.95),rgba(24,30,34,.98)) padding-box,linear-gradient(135deg,#65786d,#303b3f) border-box}
-.strip a,.strip a:nth-child(3n+2),.strip a:nth-child(3n){background:linear-gradient(160deg,rgba(100,125,111,.24),rgba(20,27,30,.98));border:2px solid #39474a}
-.strip a:hover{border-color:#b6a36a;box-shadow:none;transform:translateY(-2px)}
-.nl::-webkit-scrollbar-thumb{background:#7d8f81;border-radius:0}
-.ni i{background:linear-gradient(135deg,#586b61,#2d3a3b);opacity:1}
-.dir svg{filter:none}
-.go{background:#b6a36a;color:#171c1b}
-.profile-avatar{background:linear-gradient(135deg,#b6a36a,#718b78);color:#111715;border:2px solid #d2c49a;box-shadow:3px 3px 0 #080b0d}
-.account-level progress,.account-level .progress{accent-color:#b6a36a}
-@media(max-width:700px){nav{border-radius:2px!important}.logo{font-size:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-
-/* Warm gold revision: rounded premium Minecraft studio look */
-:root{
- --bg:#090705;--panel:rgba(22,15,10,.88);--acc:#d9a441;--acc2:#c96a3c;
- --tx:#f0e7dc;--dim:#a99a89;--line:rgba(231,195,126,.18);
- --grad:linear-gradient(120deg,#e1b34f,#b96d38);
-}
-body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background-color:#090705}
-#spot{background:radial-gradient(circle,rgba(201,106,60,.08),rgba(217,164,65,.045) 40%,transparent 68%)}
-h1,h2,h3,.logo,.d,.th,.mq div{font-family:Oxanium,Oswald,Inter,sans-serif;letter-spacing:.035em}
-h2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
-h1.kin{font-family:Oxanium,sans-serif;text-shadow:0 0 24px rgba(217,164,65,.18)}
-.kin b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rise .8s cubic-bezier(.2,1.4,.4,1) backwards}
-.kin b:hover{transform:translateY(-4px) scale(1.06);filter:drop-shadow(0 0 12px rgba(217,164,65,.5))}
-.logo{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(217,164,65,.25))}
-nav,.pop,.tile,.btn,.pill,.ib,.lang-wrap select,.strip a,.ni i,.profile-avatar,.go,
-.account-layout .tile,.profile-card,.account-stats,.account-info,.account-level,
-input,textarea,select{border-radius:initial!important;backdrop-filter:initial!important;-webkit-backdrop-filter:initial!important}
-nav{border-radius:24px!important;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(30,18,10,.8));border:1px solid rgba(231,195,126,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 40px rgba(0,0,0,.5)}
-.pop{border-radius:16px!important;background:rgba(24,15,9,.96);border:1px solid rgba(231,195,126,.2);box-shadow:0 14px 40px rgba(0,0,0,.6)}
-.btn{border-radius:12px!important;background:rgba(217,164,65,.09);border:1px solid rgba(217,164,65,.48);color:#fff1dc;box-shadow:none}
-.btn.solid{background:var(--grad);color:#211306;border:1px solid transparent}
-.btn:hover{box-shadow:0 0 22px rgba(217,164,65,.22);transform:translateY(-2px)}
-.btn::before{display:block}
-.tile{border-radius:20px!important;background:linear-gradient(rgba(22,15,10,.88),rgba(22,15,10,.88)) padding-box,linear-gradient(135deg,rgba(217,164,65,.35),rgba(255,255,255,.07)) border-box;border:1px solid transparent;box-shadow:none}
-.tile:hover{box-shadow:0 0 30px rgba(217,164,65,.1);border-color:transparent;transform:translateY(-2px)}
-#ind{border-radius:14px!important;background:rgba(217,164,65,.14);box-shadow:0 0 18px rgba(217,164,65,.18),inset 0 0 0 1px rgba(217,164,65,.42)}
-.ib{border-radius:50%!important;background:rgba(217,164,65,.07);color:var(--acc);border:1px solid var(--line)}
-.ib:hover{box-shadow:0 0 16px rgba(217,164,65,.22);border-color:var(--acc)}
-.pill{border-radius:99px!important;background:rgba(217,164,65,.06);border:1px solid var(--line);letter-spacing:.07em}
-.pill u{background:var(--acc);box-shadow:0 0 8px var(--acc);animation:pulse 1.6s infinite}
-.hero{background:radial-gradient(ellipse at 15% 30%,rgba(217,164,65,.09),transparent 60%),radial-gradient(ellipse at 90% 80%,rgba(201,106,60,.07),transparent 55%),linear-gradient(rgba(22,15,10,.88),rgba(22,15,10,.88)) padding-box,linear-gradient(135deg,rgba(217,164,65,.4),rgba(255,255,255,.08)) border-box}
-.strip a,.strip a:nth-child(3n+2),.strip a:nth-child(3n){border-radius:13px!important;border:1px solid rgba(217,164,65,.28);background:linear-gradient(160deg,rgba(217,164,65,.24),rgba(201,106,60,.08) 60%,rgba(22,13,8,.94))}
-.strip a:nth-child(3n+2){background:linear-gradient(160deg,rgba(201,106,60,.26),rgba(22,13,8,.94))}
-.strip a:nth-child(3n){background:linear-gradient(160deg,rgba(160,132,99,.24),rgba(22,13,8,.94))}
-.strip a:hover{border-color:var(--acc);box-shadow:0 0 18px rgba(217,164,65,.18);transform:translateY(-3px)}
-.nl::-webkit-scrollbar-thumb{background:var(--acc);border-radius:3px}
-.ni i{border-radius:10px!important;background:var(--grad);opacity:.8}
-.dir svg{filter:drop-shadow(0 0 8px var(--c))}
-.go{border-radius:50%!important;background:var(--acc);color:#1c0d04}
-.profile-avatar{border-radius:26px!important;background:linear-gradient(135deg,#f1d28a,#c96a3c);color:#1c0d04;border:2px solid rgba(255,255,255,.25);box-shadow:0 0 28px rgba(217,164,65,.2)}
-.account-level progress,.account-level .progress{accent-color:#d9a441}
-@media(max-width:700px){nav{border-radius:18px!important}}
-
-</style>
-<style>
-
-/* Strong glass blur for the fixed top navigation */
-header{z-index:50}
-header nav#nav{
- background:rgba(22,13,7,.48)!important;
- -webkit-backdrop-filter:blur(32px) saturate(155%)!important;
- backdrop-filter:blur(32px) saturate(155%)!important;
- border:1px solid rgba(217,164,65,.32)!important;
- box-shadow:inset 0 1px 0 rgba(255,230,177,.13),0 12px 42px rgba(0,0,0,.36)!important;
-}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- header nav#nav{background:rgba(22,13,7,.94)!important}
-}
-
-</style>
-
-<style id="motion-inertia">
-/* More weight and follow-through in interactive motion */
-:root{scroll-behavior:smooth}
-.btn,.tile,[data-tilt],.ib,.vote,.pop,.links a,.links #ind,.reveal,.dir .go{
- transition-timing-function:cubic-bezier(.16,1,.3,1)!important;
-}
-.btn,.tile,[data-tilt]{
- transition:transform .62s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1),border-color .4s ease!important;
-}
-.ib,.vote,.pop{transition-duration:.42s!important}
-.links #ind{transition:transform .68s cubic-bezier(.16,1,.3,1),width .68s cubic-bezier(.16,1,.3,1),opacity .3s ease!important}
-.reveal{transition:opacity .95s ease,transform .95s cubic-bezier(.16,1,.3,1)!important}
-.dir .go{transition:transform .55s cubic-bezier(.16,1,.3,1)!important}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-</style>
-
-
-<style id="language-picker-design">
-.lang-wrap{position:relative;display:flex;align-items:center;z-index:90}
-.lang-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
-.lang-trigger{height:40px;min-width:78px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;border:1px solid rgba(217,164,65,.38);border-radius:13px;background:linear-gradient(145deg,rgba(60,37,17,.86),rgba(22,13,7,.82));color:var(--tx);font:700 12px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,230,177,.1),0 5px 18px rgba(0,0,0,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .35s,background .35s,transform .5s cubic-bezier(.16,1,.3,1),box-shadow .35s}
-.lang-trigger:hover,.lang-wrap.expanded .lang-trigger{border-color:rgba(232,184,86,.85);background:linear-gradient(145deg,rgba(88,56,24,.94),rgba(30,18,9,.92));box-shadow:0 0 0 3px rgba(217,164,65,.08),0 8px 24px rgba(0,0,0,.28)}
-.lang-trigger:active{transform:scale(.96)}
-.lang-trigger-flag{font-size:18px;line-height:1}
-.lang-trigger-code{letter-spacing:.08em}
-.lang-chevron{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.75;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.lang-wrap.expanded .lang-chevron{transform:rotate(180deg)}
-.lang-menu{position:absolute;right:0;top:calc(100% + 12px);width:218px;padding:7px;border:1px solid rgba(217,164,65,.34);border-radius:18px;background:linear-gradient(145deg,rgba(35,23,13,.96),rgba(15,10,7,.96));box-shadow:0 20px 55px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,225,170,.08);backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;transition:opacity .28s ease,visibility .28s,transform .5s cubic-bezier(.16,1,.3,1)}
-.lang-menu.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
-.lang-option{width:100%;display:flex;align-items:center;gap:11px;padding:10px 11px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--tx);text-align:left;cursor:pointer;transition:background .28s,border-color .28s,transform .4s cubic-bezier(.16,1,.3,1)}
-.lang-option:hover{background:rgba(217,164,65,.1);border-color:rgba(217,164,65,.18);transform:translateX(2px)}
-.lang-option.selected{background:linear-gradient(100deg,rgba(217,164,65,.16),rgba(217,164,65,.045));border-color:rgba(217,164,65,.24)}
-.lang-flag{width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:9px;background:rgba(255,255,255,.045);font-size:19px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
-.lang-name{display:flex;flex:1;flex-direction:column;gap:2px;font:600 12px Inter,sans-serif}
-.lang-name small{font-size:10px;font-weight:400;color:var(--dim);opacity:.85}
-.lang-check{font-size:14px;color:#e5b75b;opacity:0;transform:scale(.7);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
-.lang-option.selected .lang-check{opacity:1;transform:scale(1)}
-@media(max-width:600px){.lang-trigger{min-width:70px;padding:0 8px}.lang-menu{right:-4px;width:205px}}
-@media(prefers-reduced-motion:reduce){.lang-trigger,.lang-chevron,.lang-menu,.lang-option,.lang-check{transition:none!important}}
-</style>
-
-
-<style id="millida-inspired-refresh">
-/* Editorial redesign: bold type, clean grid, warm paper-and-ink contrast */
-:root{
- --bg:#11110f;--panel:rgba(28,27,23,.82);--acc:#e9ff67;--acc2:#ff784f;
- --tx:#f3f0e8;--dim:#aaa69b;--line:rgba(243,240,232,.18);
- --grad:linear-gradient(115deg,#e9ff67,#ffb36b);
-}
-body{font-family:Inter,"Segoe UI",sans-serif;background:#11110f;letter-spacing:-.015em}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.12;background-image:radial-gradient(rgba(243,240,232,.45) .55px,transparent .7px);background-size:4px 4px;mix-blend-mode:soft-light}
-body::after{opacity:.09;mix-blend-mode:soft-light}
-#spot{background:radial-gradient(circle,rgba(233,255,103,.085),rgba(255,120,79,.04) 42%,transparent 70%)}
-header{padding:14px 18px}
-nav,header nav#nav{height:62px;padding:0 14px;border-radius:18px;background:rgba(17,17,15,.72)!important;border:1px solid rgba(243,240,232,.2);box-shadow:0 14px 44px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(28px) saturate(140%)!important;-webkit-backdrop-filter:blur(28px) saturate(140%)!important}
-.logo{font:800 21px Oxanium,sans-serif;letter-spacing:-.06em;filter:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.links a{font-size:12px;font-weight:600;letter-spacing:.015em}
-#ind{border-radius:10px;background:rgba(233,255,103,.1);box-shadow:inset 0 0 0 1px rgba(233,255,103,.52),0 0 18px rgba(233,255,103,.12)}
-.lang-trigger{border-radius:12px!important;background:rgba(255,255,255,.055)!important}
-main{max-width:1480px;padding:124px 24px 70px}
-.bento{gap:12px;grid-template-columns:1.05fr 1.05fr 1.05fr minmax(230px,.8fr);grid-template-rows:minmax(430px,1.5fr) minmax(175px,.7fr) minmax(145px,.55fr);grid-template-areas:"hero hero hero hero" "st bd pv nw" "gal gal gal nw"}
-.tile{border-radius:16px;padding:22px;background:linear-gradient(rgba(29,28,24,.84),rgba(29,28,24,.84)) padding-box,linear-gradient(135deg,rgba(233,255,103,.4),rgba(243,240,232,.08)) border-box;box-shadow:none;backdrop-filter:blur(14px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
-.tile:hover{transform:translateY(-4px);box-shadow:0 18px 48px rgba(0,0,0,.2)}
-.hero{padding:clamp(28px,5vw,68px);align-items:flex-end;min-height:0;background:radial-gradient(ellipse at 86% 16%,rgba(233,255,103,.12),transparent 36%),radial-gradient(ellipse at 15% 90%,rgba(255,120,79,.1),transparent 45%),linear-gradient(rgba(29,28,24,.88),rgba(29,28,24,.88)) padding-box,linear-gradient(115deg,rgba(233,255,103,.6),rgba(243,240,232,.08) 48%,rgba(255,120,79,.42)) border-box}
-.hero:after{content:"";position:absolute;right:5%;top:10%;width:clamp(150px,22vw,300px);aspect-ratio:1;border:1px solid rgba(233,255,103,.25);border-radius:50%;box-shadow:0 0 0 24px rgba(233,255,103,.025),0 0 0 52px rgba(233,255,103,.02);pointer-events:none}
-.hc{max-width:100%;width:100%}
-h1.kin{font-size:clamp(44px,min(13cqw,17vh),156px);letter-spacing:-.055em;line-height:.88;margin:22px 0 24px;position:relative;z-index:2}
-.kin b{background:linear-gradient(120deg,#f3f0e8 0%,#e9ff67 60%,#ffb36b 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;animation:rise .75s cubic-bezier(.2,1.2,.3,1) backwards}
-.kin b:hover{transform:translateY(-5px);filter:drop-shadow(0 0 12px rgba(233,255,103,.25))}
-.pill{border-radius:8px;border-color:rgba(233,255,103,.35);background:rgba(233,255,103,.07);color:#e9ff67;letter-spacing:.04em}
-.pill u{background:var(--acc);box-shadow:0 0 10px var(--acc)}
-.hc p{font-size:clamp(15px,1.4vw,19px);max-width:470px;color:#c5c1b6;line-height:1.65}
-.btn{border-radius:10px;padding:14px 21px;font-size:13px;font-weight:700;letter-spacing:.01em}
-.btn.solid{background:var(--acc);color:#171711;border-color:var(--acc)}
-.btn:hover{box-shadow:0 8px 26px rgba(233,255,103,.18);transform:translateY(-3px)}
-.dir h3{font-size:clamp(19px,2.1vw,27px);letter-spacing:-.025em}
-.dir svg{stroke:var(--acc)}
-.go{border-radius:10px;background:var(--acc);transition:transform .3s}
-.dir:hover .go{transform:rotate(45deg)}
-.th{font-size:17px;letter-spacing:.015em}
-.strip a{border-radius:10px;border-color:rgba(243,240,232,.18);background:linear-gradient(160deg,rgba(233,255,103,.22),rgba(30,29,25,.96) 80%)}
-.strip a:nth-child(3n+2){background:linear-gradient(160deg,rgba(255,120,79,.24),rgba(30,29,25,.96) 80%)}
-.strip a:nth-child(3n){background:linear-gradient(160deg,rgba(243,240,232,.14),rgba(30,29,25,.96) 80%)}
-.strip a:hover{border-color:var(--acc);box-shadow:0 12px 24px rgba(0,0,0,.2)}
-.mq{border-top-color:rgba(233,255,103,.25)}
-.mq div{font-size:12px;color:#b9b5a9;letter-spacing:.2em}
-.mq span::after{color:var(--acc)}
-h2{font-family:Oswald,Impact,sans-serif;letter-spacing:-.025em}
-.ph,.av{border-radius:12px}
-.profile-avatar,.profile-card,.status,.level-badge,.vote,.chip{border-radius:12px}
-@media(max-width:900px){
- .bento{grid-template-columns:1fr 1fr;grid-template-rows:minmax(410px,1.4fr) minmax(155px,.8fr) minmax(155px,.8fr);grid-template-areas:"hero hero" "st bd" "pv gal"}
- .hero:after{right:4%;top:12%;width:150px}
-}
-@media(max-width:600px){
- header{padding:8px}
- nav,header nav#nav{height:54px;padding:0 8px;border-radius:15px}
- main{padding:92px 12px 44px}
- .bento{grid-template-columns:1fr;grid-template-rows:minmax(420px,1.5fr) repeat(3,minmax(115px,.45fr));grid-template-areas:"hero" "st" "bd" "pv";gap:10px}
- .hero{padding:26px 20px 56px}
- h1.kin{font-size:clamp(42px,12vw,76px);white-space:normal;overflow-wrap:anywhere}
- .hero:after{width:105px;right:7%;top:8%;opacity:.7}
- .tile{padding:18px}
- .links a{padding:0 10px;font-size:11px}
-}
-@media(prefers-reduced-motion:reduce){.tile,.btn,.go{transition:none!important}}
-</style>
-
-
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style id="figma-site-style">
-/* Dark gold visual theme adapted from the Figma frame “сайт” */
-:root{
- --bg:#141414;--panel:rgba(29,29,29,.93);--acc:#d6a84f;--acc2:#f0cc7a;
- --tx:#e3e1e1;--dim:#a6a2a3;--line:rgba(227,225,225,.15);
- --grad:linear-gradient(115deg,#d6a84f,#f0cc7a);
- color-scheme:dark;
-}
-html{background:#141414}
-body{background:#141414;color:#e3e1e1;font-family:Montserrat,Inter,Arial,sans-serif;letter-spacing:-.015em}
-body::before{opacity:.07;background-image:radial-gradient(rgba(255,255,255,.36) .5px,transparent .75px);background-size:4px 4px;mix-blend-mode:soft-light}
-body::after{opacity:.07;mix-blend-mode:soft-light}
-#spot{background:radial-gradient(circle,rgba(214,168,79,.11),rgba(240,204,122,.045) 42%,transparent 70%)}
-header{padding:14px 18px}
-nav,header nav#nav{height:64px;padding:0 14px;border-radius:34px!important;background:rgba(44,32,15,.42)!important;border:1px solid rgba(214,168,79,.22)!important;box-shadow:0 8px 32px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07)!important;backdrop-filter:blur(30px) saturate(145%)!important;-webkit-backdrop-filter:blur(30px) saturate(145%)!important}
-.logo{font-family:Montserrat,Arial,sans-serif;font-size:clamp(17px,1.7vw,25px);font-weight:800;letter-spacing:-.06em;filter:none;background:none;color:#e3e1e1;-webkit-text-fill-color:initial;text-transform:none}
-.links a{font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:0;color:rgba(227,225,225,.72)}
-.links a:hover,.links a.on{color:#fff}
-#ind{height:38px;border-radius:30px;background:rgba(214,168,79,.16);box-shadow:inset 0 0 0 1px rgba(214,168,79,.55),0 0 18px rgba(214,168,79,.1)}
-.lang-trigger{border-radius:24px!important;border-color:rgba(214,168,79,.3)!important;background:rgba(20,19,15,.5)!important;color:#e3e1e1}
-.lang-trigger:hover,.lang-wrap.expanded .lang-trigger{border-color:rgba(214,168,79,.7)!important;background:rgba(101,69,27,.32)!important;box-shadow:0 0 0 3px rgba(214,168,79,.06)}
-.lang-menu{border-color:rgba(214,168,79,.28)!important;border-radius:18px!important;background:rgba(25,22,15,.97)!important}
-.lang-option:hover,.lang-option.selected{background:rgba(214,168,79,.1)!important;border-color:rgba(214,168,79,.22)!important}
-.lang-check{color:#d6a84f}
-.ib{border-radius:50%!important;border-color:rgba(214,168,79,.2)!important;background:rgba(255,255,255,.045)!important;color:#e3e1e1}
-.ib:hover{border-color:#d6a84f!important;box-shadow:0 0 16px rgba(214,168,79,.2)!important}
-.dot{background:#d6a84f;box-shadow:0 0 8px #d6a84f}
-.pop{border-radius:18px!important;border-color:rgba(214,168,79,.22)!important;background:rgba(25,22,15,.96)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important}
-main{max-width:1480px;padding-top:128px}
-.bento{gap:14px;grid-template-columns:1fr 1fr 1fr minmax(230px,.82fr);grid-template-rows:minmax(430px,1.45fr) minmax(175px,.7fr) minmax(145px,.55fr);grid-template-areas:"hero hero hero hero" "st bd pv nw" "gal gal gal nw"}
-.tile{border-radius:24px!important;background:linear-gradient(rgba(29,29,29,.93),rgba(29,29,29,.93)) padding-box,linear-gradient(135deg,rgba(214,168,79,.48),rgba(227,225,225,.08)) border-box;border:1px solid transparent;box-shadow:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.tile:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.25)}
-.hero{position:relative;min-height:0;align-items:center;justify-content:center;text-align:center;padding:clamp(30px,5vw,70px) 28px 68px;background:radial-gradient(ellipse at 50% 10%,rgba(101,69,27,.48),transparent 58%),radial-gradient(ellipse at 18% 70%,rgba(214,168,79,.09),transparent 42%),linear-gradient(rgba(20,19,15,.8),rgba(20,19,15,.92)) padding-box,linear-gradient(135deg,rgba(214,168,79,.58),rgba(227,225,225,.07) 52%,rgba(240,204,122,.3)) border-box}
-.hero:after{content:"";position:absolute;right:8%;top:12%;width:clamp(130px,18vw,245px);aspect-ratio:1;border:1px solid rgba(214,168,79,.28);border-radius:50%;box-shadow:0 0 0 22px rgba(214,168,79,.025),0 0 0 48px rgba(240,204,122,.018);pointer-events:none}
-.hc{width:100%;max-width:100%;display:flex;flex-direction:column;align-items:center}
-h1.kin{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:clamp(48px,min(10.8cqw,15vh),136px);letter-spacing:-.065em;line-height:.98;margin:24px 0 20px;text-shadow:none}
-.kin b{background:linear-gradient(115deg,#fff 0%,#e3e1e1 45%,#d6a84f 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rise .75s cubic-bezier(.2,1.2,.3,1) backwards}
-.kin b:hover{transform:translateY(-4px);filter:drop-shadow(0 0 12px rgba(214,168,79,.3))}
-.pill{border-radius:30px!important;border-color:rgba(214,168,79,.38);background:rgba(214,168,79,.08);color:#e6c477;letter-spacing:.02em;font-weight:600}
-.pill u{background:#d6a84f;box-shadow:0 0 10px #d6a84f}
-.hc p{max-width:650px;color:#c5c1c2;font-size:clamp(15px,1.4vw,20px);line-height:1.65}
-.hc .row{justify-content:center}
-.btn{border-radius:12px!important;border-color:rgba(214,168,79,.55);background:rgba(214,168,79,.08);color:#fff;font-family:Montserrat,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:0;padding:14px 23px}
-.btn.solid{background:#d6a84f;color:#fff;border-color:#d6a84f}
-.btn:hover{box-shadow:0 8px 26px rgba(214,168,79,.22);transform:translateY(-3px)}
-.hero .btn.solid{background:#d6a84f;color:white}
-.hside{display:none}
-.mq{border-top-color:rgba(214,168,79,.24)}
-.mq div{font-family:Montserrat,Arial,sans-serif;font-weight:600;font-size:11px;color:#c0b9bb;letter-spacing:.18em}
-.mq span::after{color:#d6a84f}
-.dir h3{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.035em;color:#f5f2f2}
-.dir svg{stroke:#d6a84f;filter:drop-shadow(0 0 7px rgba(214,168,79,.2))}
-.dir p{color:#aaa2a5;font-size:12px}
-.go{border-radius:50%!important;background:#d6a84f;color:white}
-.th{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:-.01em;color:#f1eeee}
-.th small{font-family:Montserrat,Arial,sans-serif;color:#9e9699}
-.strip a,.strip a:nth-child(3n+2),.strip a:nth-child(3n){border-radius:16px!important;border-color:rgba(214,168,79,.25);background:linear-gradient(160deg,rgba(101,69,27,.55),rgba(29,29,29,.98) 78%)}
-.strip a:nth-child(3n+2){background:linear-gradient(160deg,rgba(240,204,122,.16),rgba(29,29,29,.98) 78%)}
-.strip a:nth-child(3n){background:linear-gradient(160deg,rgba(227,225,225,.1),rgba(29,29,29,.98) 78%)}
-.strip a:hover{border-color:#d6a84f;box-shadow:0 12px 24px rgba(0,0,0,.24)}
-.nl::-webkit-scrollbar-thumb{background:#d6a84f}
-.ni{border-top-color:rgba(227,225,225,.12);color:#eee}
-.ni i{border-radius:12px!important;background:linear-gradient(135deg,#65451b,#d6a84f);opacity:.85}
-h2{font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:clamp(30px,4.7vw,64px);letter-spacing:-.055em;line-height:1.05;background:none;color:#f1eeee;-webkit-text-fill-color:initial;text-shadow:none}
-h3{font-family:Montserrat,Arial,sans-serif;font-weight:700;color:#f1eeee}
-p{color:#aaa2a5}
-.role{color:#d6a84f}
-.ph{background:linear-gradient(135deg,rgba(101,69,27,.55),rgba(29,29,29,.98));border-radius:18px!important}
-.av{border-radius:18px!important;background:linear-gradient(135deg,#d6a84f,#65451b);color:white;box-shadow:0 0 20px rgba(214,168,79,.15)}
-.pf .tile:nth-child(3n+1){background-image:linear-gradient(160deg,rgba(101,69,27,.3),rgba(29,29,29,.94) 70%),linear-gradient(135deg,rgba(214,168,79,.4),rgba(255,255,255,.08))}
-.profile-avatar{background:linear-gradient(135deg,#d6a84f,#65451b)!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important;box-shadow:0 0 28px rgba(214,168,79,.2)!important}
-.status:before{background:#d6a84f;box-shadow:0 0 8px #d6a84f}
-.level-badge,.vote,.ip{border-color:rgba(214,168,79,.35);background:rgba(214,168,79,.08);color:#e6c477}
-.vote b{color:#d6a84f}
-.vote.on{background:#d6a84f;color:white}
-.vote.on b{color:white}
-.stat b,.chip b{background:linear-gradient(115deg,#d6a84f,#f0cc7a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tile .shot{background:linear-gradient(160deg,rgba(101,69,27,.6),rgba(29,29,29,.15) 55%,rgba(20,19,15,.95)),repeating-conic-gradient(rgba(214,168,79,.06) 0 25%,transparent 0 50%) 0 0/48px 48px}
-footer{color:#777174}
-@media(max-width:1100px){.bento{grid-template-columns:1fr 1fr;grid-template-rows:minmax(410px,1.35fr) minmax(160px,.8fr) minmax(155px,.8fr);grid-template-areas:"hero hero" "st bd" "pv gal"}.news{display:none}.hero:after{right:4%;top:12%;width:155px}}
-@media(max-width:700px){.podium,.feat{grid-template-columns:1fr}.lr .bar{display:none}.account-layout{grid-template-columns:1fr}}
-@media(max-width:600px){
- header{padding:8px}
- nav,header nav#nav{height:54px;padding:0 8px;border-radius:22px!important}
- main{padding:94px 12px 44px}
- .bento{grid-template-columns:1fr;grid-template-rows:minmax(390px,1.5fr) repeat(3,minmax(115px,.45fr));grid-template-areas:"hero" "st" "bd" "pv";gap:10px}
- .hero{padding:26px 18px 56px}
- h1.kin{font-size:clamp(38px,11.2vw,70px);white-space:normal;overflow-wrap:anywhere}
- .hero:after{width:90px;right:7%;top:8%;opacity:.65}
- .tile{padding:17px}
- .links a{padding:0 8px;font-size:10px}
- .logo{font-size:17px;padding:0 5px}
- .lang-trigger{min-width:61px;padding:0 6px;gap:4px}
- .lang-trigger-flag{font-size:15px}
- .ib{width:31px;height:31px}
- .tools{gap:5px}
-}
-@media(prefers-reduced-motion:reduce){.tile,.btn,.go{transition:none!important}}
-</style>
-
 </head>
 <body>
-<canvas id="bg"></canvas><div id="spot"></div>
-<header><nav id="nav">
-<a class="logo" href="#home" aria-label="На главную">MSB</a>
-<div class="links" id="links"><span id="ind"></span>
-<a href="#home" data-v="home">Главная</a>
-<a href="#studio" data-v="studio">Строительная студия</a>
-<a href="#about" data-v="about">О нас</a>
-<a href="#portfolio" data-v="portfolio">Портфолио</a>
-<a href="#build" data-v="build">Билд-сервер</a>
-<a href="#private" data-v="private">Приватный сервер</a>
-</div>
-<div class="tools"><div class="lang-wrap" id="langPicker">
-<button class="lang-trigger" id="langTrigger" type="button" aria-label="Выбрать язык" aria-expanded="false" aria-haspopup="listbox"><span class="lang-trigger-flag" id="langCurrentFlag">🇷🇺</span><span class="lang-trigger-code" id="langCurrentCode">RU</span><svg class="lang-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
-<div class="lang-menu" id="langMenu" role="listbox" aria-label="Выберите язык">
-<button class="lang-option" type="button" data-lang="ru" role="option"><span class="lang-flag">🇷🇺</span><span class="lang-name">Русский<small>Russian</small></span><span class="lang-check">✓</span></button>
-<button class="lang-option" type="button" data-lang="en" role="option"><span class="lang-flag">🇬🇧</span><span class="lang-name">English<small>Английский</small></span><span class="lang-check">✓</span></button>
-<button class="lang-option" type="button" data-lang="fr" role="option"><span class="lang-flag">🇫🇷</span><span class="lang-name">Français<small>Французский</small></span><span class="lang-check">✓</span></button>
-<button class="lang-option" type="button" data-lang="es" role="option"><span class="lang-flag">🇪🇸</span><span class="lang-name">Español<small>Испанский</small></span><span class="lang-check">✓</span></button>
-<button class="lang-option" type="button" data-lang="de" role="option"><span class="lang-flag">🇩🇪</span><span class="lang-name">Deutsch<small>Немецкий</small></span><span class="lang-check">✓</span></button>
-</div>
-<select id="lang" class="lang-native" aria-label="Выбрать язык" tabindex="-1"><option value="ru">RU</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="de">DE</option></select>
-</div>
-<div class="dd"><button class="ib" id="chat" aria-label="Чаты"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg></button>
-<div class="pop" id="p-chat"><b>Чаты</b><div>Общий чат<small>Последнее сообщение…</small></div><div>Заказы<small>Обсуждение проектов</small></div><div>Строители<small>Рабочий чат команды</small></div></div></div>
-<div class="dd"><button class="ib" id="bell" aria-label="Уведомления"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>
-<div class="pop" id="p-bell"><b>Уведомления</b><div>Новые постройки в галерее<small>12 ноября</small></div><div>Обновление сервера<small>18 ноября</small></div></div></div>
-<div class="dd"><button class="ib" id="acc" aria-label="Аккаунт"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
-<div class="pop" id="p-acc"><b>Аккаунт</b><a class="btn solid" href="#account" id="profile-link"><span>Мой профиль</span></a><button class="btn"><span>Войти</span></button><button class="btn"><span>Регистрация</span></button></div></div>
-</div></nav></header>
-<main>
-<div class="view" id="home">
-<div class="bento">
-<div class="tile hero">
-<div class="hc"><span class="pill"><u></u>Студия Minecraft-построек</span><h1 class="kin" id="kin">MSBUILDERS</h1><p>Замки, города и целые миры под ключ — от идеи до последнего блока.</p><div class="row"><a class="btn solid" href="#studio"><span>Заказать постройку</span></a></div></div>
-<div class="hside"><div class="chip"><small data-i18n="portfolioCount">Проектов в портфолио</small><b>50+</b></div></div>
-<div class="mq"><div id="mq"><span>ЗАМКИ</span><span>ГОРОДА</span><span>ТЕРРАФОРМИНГ</span><span>ИНТЕРЬЕРЫ</span><span>СЕРВЕРЫ</span><span>ПРОЕКТЫ НА ЗАКАЗ</span></div></div>
-</div>
-<a class="tile dir st" href="#studio" data-tilt><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12L3 7M12 12v10"/></svg><div><h3>Строительная студия</h3><p>Команда строителей, проекты и заказы</p></div><span class="go">↗</span></a>
-<a class="tile dir bd" href="#build" data-tilt><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><div><h3>Строительный сервер</h3><p>Креатив и стройка для всех</p></div><span class="go">↗</span></a>
-<a class="tile dir pv" href="#private" data-tilt><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><h3>Приватный сервер</h3><p>Закрытое сообщество и проекты</p></div><span class="go">↗</span></a>
-<div class="tile gal"><div class="th">Галерея проектов<small>листайте колесом мыши</small></div><div class="strip" id="strip"><a href="#portfolio">Проект 1</a><a href="#portfolio">Проект 2</a><a href="#portfolio">Проект 3</a><a href="#portfolio">Проект 4</a><a href="#portfolio">Проект 5</a><a href="#portfolio">Проект 6</a><a href="#portfolio">Проект 7</a><a href="#portfolio">Проект 8</a></div></div>
-<div class="tile news"><div class="th">Новости</div><div class="nl">
-<div class="ni"><i></i><div>Название новости<small>24 ноября</small></div></div>
-<div class="ni"><i></i><div>Обновление сервера<small>18 ноября</small></div></div>
-<div class="ni"><i></i><div>Новые постройки в галерее<small>12 ноября</small></div></div>
-<div class="ni"><i></i><div>Набор в команду строителей<small>5 ноября</small></div></div>
-<div class="ni"><i></i><div>Конкурс построек<small>29 октября</small></div></div>
-<div class="ni"><i></i><div>Новый приватный сезон<small>20 октября</small></div></div></div></div>
-</div>
-
-
-
-<section class="sec reveal"><h2>Постройка месяца</h2>
-<div class="feat">
-<div class="tile big"><div class="shot"></div><div><div class="role">Победитель голосования</div><h3>Название постройки</h3><p>Автор: Никнейм</p><button class="vote on" data-n="127"><b>♥</b><span>128</span></button></div></div>
-<div class="vt"><div class="th">Лучшее за неделю</div>
-<div class="tile lr"><span class="rk">1</span><span class="nm">Название<small>Никнейм</small></span><button class="vote" data-n="64"><b>♥</b><span>64</span></button></div>
-<div class="tile lr"><span class="rk">2</span><span class="nm">Название<small>Никнейм</small></span><button class="vote" data-n="51"><b>♥</b><span>51</span></button></div>
-<div class="tile lr"><span class="rk">3</span><span class="nm">Название<small>Никнейм</small></span><button class="vote" data-n="37"><b>♥</b><span>37</span></button></div></div></div></section>
-
-<section class="sec reveal"><div class="stats">
-<div class="tile stat"><b data-n="7600" data-s="+">0</b><p>в сообществе</p></div>
-<div class="tile stat"><b data-n="50" data-s="+">0</b><p>проектов</p></div>
-<div class="tile stat"><b data-n="12">0</b><p>строителей</p></div>
-<div class="tile stat"><b>2021</b><p>год основания</p></div></div></section>
-
-<section class="sec reveal"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-<div class="tile"><div class="role">Событие месяца</div><h3>Конкурс построек</h3><p>Тема, сроки и призы. Участвуйте, голосуйте и попадайте в рейтинг строителей.</p><div style="margin-top:14px"><a class="btn solid" href="#"><span>Участвовать</span></a></div></div>
-<div class="tile" style="--c:var(--acc2)"><div class="role">Присоединяйтесь</div><h3>Хотите в команду строителей?</h3><p>Покажите свои работы и станьте частью MSBUILDERS.</p><div style="margin-top:14px"><a class="btn" href="#about"><span>Узнать больше</span></a></div></div></div></section>
-</div>
-
-<div class="view" id="studio">
-<h2>Строительная студия</h2>
-<p class="sub">Создаём постройки под ключ — от одиночных зданий до целых миров, в нужном вам стиле и в срок. <i>(Опишите условия и цены.)</i></p>
-<div class="grid" style="--x:0">
-<div class="tile"><h3>Здания и замки</h3><p>Дома, крепости, башни и базы любой сложности.</p></div>
-<div class="tile" style="--c:var(--acc2)"><h3>Терраформинг</h3><p>Горы, острова, леса и реки.</p></div>
-<div class="tile" style="--c:#a08463"><h3>Города и локации</h3><p>Планировка и строительство целых кварталов.</p></div>
-<div class="tile"><h3>Интерьеры и декор</h3><p>Детали, свет и атмосфера внутри.</p></div></div>
-<section><h2>Как заказать</h2><div class="grid">
-<div class="tile"><div class="role">Шаг 1</div><h3>Заявка</h3><p>Опишите идею и приложите референсы.</p></div>
-<div class="tile"><div class="role">Шаг 2</div><h3>Эскиз и смета</h3><p>Согласуем стиль, сроки и стоимость.</p></div>
-<div class="tile"><div class="role">Шаг 3</div><h3>Строительство</h3><p>Показываем промежуточные результаты.</p></div>
-<div class="tile"><div class="role">Шаг 4</div><h3>Сдача</h3><p>Передаём мир или схематику вам.</p></div></div>
-<div class="row" style="margin-top:24px"><a class="btn solid" href="#"><span>Заказать постройку</span></a></div></section>
-</div>
-
-<div class="view" id="about">
-<h2>О нас</h2>
-<p class="sub">MSBUILDERS — команда строителей, влюблённых в Minecraft. Мы работаем над проектами любого масштаба, уделяем внимание деталям и всегда на связи с заказчиком. <i>(Здесь можно написать вашу историю.)</i></p>
-<section><h2>Наша команда</h2><div class="grid">
-<div class="tile"><div class="av">A</div><div class="role">Основатель · Главный строитель</div><h3>Никнейм</h3><p>Специализация, любимые стили, достижения.</p></div>
-<div class="tile" style="--c:var(--acc2)"><div class="av">B</div><div class="role">Архитектор</div><h3>Никнейм</h3><p>Специализация, любимые стили, достижения.</p></div>
-<div class="tile" style="--c:#a08463"><div class="av">C</div><div class="role">Терраформер</div><h3>Никнейм</h3><p>Специализация, любимые стили, достижения.</p></div>
-<div class="tile"><div class="av">D</div><div class="role">Декоратор</div><h3>Никнейм</h3><p>Специализация, любимые стили, достижения.</p></div></div>
-<div class="row" style="margin-top:24px"><a class="btn" href="#portfolio"><span>Смотреть портфолио →</span></a></div></section>
-</div>
-
-<div class="view" id="portfolio">
-<h2>Портфолио</h2><p>Наши лучшие проекты. Замените заглушки своими скриншотами.</p>
-<div class="pf">
-<div class="tile w2 h2"><h3>Средневековый замок</h3></div>
-<div class="tile" style="--c:var(--acc2)"><h3>Фэнтезийный город</h3></div>
-<div class="tile" style="--c:#a08463"><h3>Современный особняк</h3></div>
-<div class="tile w2"><h3>Остров с терраформингом</h3></div>
-<div class="tile"><h3>Космическая станция</h3></div>
-<div class="tile" style="--c:var(--acc2)"><h3>Деревня на дереве</h3></div>
-<div class="tile w2"><h3>Подводный город</h3></div></div></div>
-
-<div class="view" id="build">
-<h2>Наш строительный сервер</h2>
-<p class="sub">Открытая площадка, где строители студии работают над проектами, делятся идеями и принимают новых участников.</p>
-<div class="grid">
-<div class="tile"><h3>Что здесь есть</h3><ul class="f"><li>Креативный режим без ограничений</li><li>WorldEdit и инструменты строителя</li><li>Участки для каждого игрока</li><li>Конкурсы и совместные стройки</li></ul></div>
-<div class="tile" style="--c:var(--acc2)"><h3>Как присоединиться</h3><ul class="f"><li>Версия: 1.20.x</li><li>Зайдите по адресу ниже</li><li>Напишите в Discord</li></ul><div class="ip">play.msbuilders.example</div></div></div>
-<div class="row" style="margin-top:24px"><a class="btn solid" href="#"><span>Наш Discord</span></a></div></div>
-
-<div class="view" id="private">
-<h2>Приватный сервер</h2>
-<p class="sub">Закрытый сервер для команды и проверенных участников: здесь рождаются крупные проекты студии.</p>
-<div class="grid">
-<div class="tile" style="--c:#a08463"><h3>Для кого</h3><p>Только для строителей студии и приглашённых игроков. Доступ — по заявке или приглашению.</p></div>
-<div class="tile" style="--c:#a08463"><h3>Особенности</h3><ul class="f"><li>Закрытые проекты и заказы</li><li>Вайтлист</li><li>Общие ресурспаки и схематики</li></ul></div>
-<div class="tile" style="--c:#a08463"><h3>Хотите к нам?</h3><p>Отправьте заявку с примерами своих работ.</p><div class="row" style="margin-top:14px"><a class="btn solid" href="#"><span>Подать заявку</span></a></div></div></div></div>
-
-<div class="view" id="account">
-<h2>Мой аккаунт</h2>
-<p class="sub">Профиль участника сообщества MSBUILDERS.</p>
-<div class="account-layout">
-<div class="tile profile-card">
-<div class="profile-avatar" aria-label="Аватар пользователя">B</div>
-<div class="profile-name">Builder_042</div>
-<div class="status">В сети</div>
-<p class="profile-bio">Строитель миров Minecraft. Люблю средневековую архитектуру и терраформинг.</p>
-<div class="row" style="justify-content:center"><span class="level-badge">Участник студии</span></div>
-</div>
-<div class="tile">
-<div class="level-head"><div><h3>Уровень аккаунта</h3><p>Опыт и прогресс профиля</p></div><div class="level-num">12</div></div>
-<div class="xp-track" role="progressbar" aria-label="Прогресс до следующего уровня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span></span></div>
-<p>680 / 1000 XP · до уровня 13</p>
-<h3 style="margin-top:28px">Контактная информация</h3>
-<div class="contact-list">
-<div class="contact-row"><div><div class="contact-label">Discord</div><div class="contact-value">builder_042</div></div><span class="level-badge">Discord</span></div>
-<div class="contact-row"><div><div class="contact-label">Электронная почта</div><div class="contact-value">builder042@example.com</div></div></div>
-<div class="contact-row"><div><div class="contact-label">Участник с</div><div class="contact-value">Март 2025</div></div></div>
-</div>
-<p style="margin-top:14px;font-size:12px">Демонстрационный профиль: имя и контакты можно заменить своими.</p>
-<div class="row" style="margin-top:20px"><a class="btn" href="#home"><span>На главную</span></a></div>
-</div>
-</div>
-</div>
-</main>
-<footer>© MSBUILDERS · Все права защищены</footer>
-
+<div class="bp"></div>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@10.18.0/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
 <script>
-var i18n={"Главная":["Home","Accueil","Inicio","Startseite"],"Строительная студия":["Building Studio","Studio de construction","Estudio de construcción","Bau-Studio"],"О нас":["About us","À propos","Sobre nosotros","Über uns"],"Портфолио":["Portfolio","Portfolio","Portafolio","Portfolio"],"Билд-сервер":["Build Server","Serveur de construction","Servidor de construcción","Bau-Server"],"Приватный сервер":["Private Server","Serveur privé","Servidor privado","Privater Server"],"Чаты":["Chats","Discussions","Chats","Chats"],"Общий чат":["General chat","Chat général","Chat general","Allgemeiner Chat"],"Последнее сообщение…":["Latest message…","Dernier message…","Último mensaje…","Letzte Nachricht…"],"Заказы":["Orders","Commandes","Pedidos","Aufträge"],"Обсуждение проектов":["Project discussion","Discussion des projets","Debate de proyectos","Projektbesprechung"],"Строители":["Builders","Bâtisseurs","Constructores","Baumeister"],"Рабочий чат команды":["Team work chat","Chat de travail de l’équipe","Chat de trabajo del equipo","Team-Arbeitschat"],"Уведомления":["Notifications","Notifications","Notificaciones","Benachrichtigungen"],"Новые постройки в галерее":["New builds in the gallery","Nouvelles constructions dans la galerie","Nuevas construcciones en la galería","Neue Bauwerke in der Galerie"],"Обновление сервера":["Server update","Mise à jour du serveur","Actualización del servidor","Server-Update"],"Аккаунт":["Account","Compte","Cuenta","Konto"],"Мой аккаунт":["My Account","Mon compte","Mi cuenta","Mein Konto"],"Профиль участника сообщества MSBUILDERS.":["MSBUILDERS community member profile.","Profil d’un membre de la communauté MSBUILDERS.","Perfil de miembro de la comunidad MSBUILDERS.","Profil eines Mitglieds der MSBUILDERS-Community."],"Мой профиль":["My profile","Mon profil","Mi perfil","Mein Profil"],"Строитель миров Minecraft. Люблю средневековую архитектуру и терраформинг.":["Minecraft world builder. I love medieval architecture and terraforming.","Bâtisseur de mondes Minecraft. J’aime l’architecture médiévale et le terraforming.","Constructor de mundos de Minecraft. Me encantan la arquitectura medieval y la terraformación.","Minecraft-Weltenbauer. Ich mag mittelalterliche Architektur und Terraforming."],"В сети":["Online","En ligne","En línea","Online"],"Участник студии":["Studio member","Membre du studio","Miembro del estudio","Studio-Mitglied"],"Уровень аккаунта":["Account level","Niveau du compte","Nivel de cuenta","Kontostufe"],"Опыт и прогресс профиля":["Experience and profile progress","Expérience et progression du profil","Experiencia y progreso del perfil","Erfahrung und Profilfortschritt"],"Контактная информация":["Contact information","Coordonnées","Información de contacto","Kontaktinformationen"],"Электронная почта":["Email address","Adresse e-mail","Correo electrónico","E-Mail-Adresse"],"Участник с":["Member since","Membre depuis","Miembro desde","Mitglied seit"],"Март 2025":["March 2025","Mars 2025","Marzo de 2025","März 2025"],"Демонстрационный профиль: имя и контакты можно заменить своими.":["Demo profile: you can replace the name and contact details with your own.","Profil de démonstration : vous pouvez remplacer le nom et les coordonnées.","Perfil de demostración: puedes cambiar el nombre y los datos de contacto.","Demo-Profil: Name und Kontaktdaten können ersetzt werden."],"На главную":["Home","Accueil","Inicio","Startseite"],"Войти":["Log in","Se connecter","Iniciar sesión","Anmelden"],"Регистрация":["Sign up","S’inscrire","Registrarse","Registrieren"],"Студия Minecraft-построек":["Minecraft Building Studio","Studio de constructions Minecraft","Estudio de construcciones de Minecraft","Minecraft-Baustudio"],"Замки, города и целые миры под ключ — от идеи до последнего блока.":["Castles, cities, and entire worlds built to order — from the first idea to the final block.","Châteaux, villes et mondes entiers sur commande — de l’idée au dernier bloc.","Castillos, ciudades y mundos enteros a medida: de la idea al último bloque.","Burgen, Städte und ganze Welten nach Maß – von der Idee bis zum letzten Block."],"Заказать постройку":["Order a build","Commander une construction","Encargar una construcción","Bauwerk bestellen"],"Проектов в портфолио":["Portfolio projects","Projets au portfolio","Proyectos en el portafolio","Projekte im Portfolio"],"ЗАМКИ":["CASTLES","CHÂTEAUX","CASTILLOS","BURGEN"],"ГОРОДА":["CITIES","VILLES","CIUDADES","STÄDTE"],"ТЕРРАФОРМИНГ":["TERRAFORMING","TERRAFORMAGE","TERRAFORMACIÓN","TERRAFORMING"],"ИНТЕРЬЕРЫ":["INTERIORS","INTÉRIEURS","INTERIORES","INNENRÄUME"],"СЕРВЕРЫ":["SERVERS","SERVEURS","SERVIDORES","SERVER"],"ПРОЕКТЫ НА ЗАКАЗ":["CUSTOM BUILDS","PROJETS SUR COMMANDE","PROYECTOS POR ENCARGO","AUFTRAGSBAUTEN"],"Команда строителей, проекты и заказы":["A team of builders, projects and commissions","Une équipe de bâtisseurs, des projets et des commandes","Un equipo de constructores, proyectos y encargos","Ein Bauteam, Projekte und Aufträge"],"Строительный сервер":["Build Server","Serveur de construction","Servidor de construcción","Bau-Server"],"Креатив и стройка для всех":["Creative mode and building for everyone","Créatif et construction pour tous","Creativo y construcción para todos","Kreativmodus und Bauen für alle"],"Закрытое сообщество и проекты":["Private community and projects","Communauté privée et projets","Comunidad privada y proyectos","Private Community und Projekte"],"Галерея проектов":["Project Gallery","Galerie de projets","Galería de proyectos","Projektgalerie"],"листайте колесом мыши":["scroll with your mouse wheel","faites défiler avec la molette","desliza con la rueda del ratón","mit dem Mausrad scrollen"],"Новости":["News","Actualités","Noticias","Neuigkeiten"],"Название новости":["News headline","Titre de l’actualité","Titular de la noticia","Nachrichtenüberschrift"],"Набор в команду строителей":["Builder recruitment","Recrutement de bâtisseurs","Reclutamiento de constructores","Baumeister gesucht"],"Конкурс построек":["Build contest","Concours de constructions","Concurso de construcciones","Bauwettbewerb"],"Новый приватный сезон":["New private season","Nouvelle saison privée","Nueva temporada privada","Neue private Saison"],"Постройка месяца":["Build of the month","Construction du mois","Construcción del mes","Bauwerk des Monats"],"Победитель голосования":["Community vote winner","Gagnant du vote","Ganador de la votación","Sieger der Abstimmung"],"Название постройки":["Build name","Nom de la construction","Nombre de la construcción","Name des Bauwerks"],"Автор: Никнейм":["By: Username","Auteur : Pseudo","Autor: Usuario","Von: Benutzername"],"Лучшее за неделю":["Best of the week","Le meilleur de la semaine","Lo mejor de la semana","Das Beste der Woche"],"в сообществе":["in the community","dans la communauté","en la comunidad","in der Community"],"проектов":["projects","projets","proyectos","Projekte"],"строителей":["builders","bâtisseurs","constructores","Baumeister"],"год основания":["founded","fondée en","fundado en","gegründet"],"Событие месяца":["Event of the month","Événement du mois","Evento del mes","Event des Monats"],"Тема, сроки и призы. Участвуйте, голосуйте и попадайте в рейтинг строителей.":["Theme, deadlines and prizes. Participate, vote, and make it onto the builders leaderboard.","Thème, délais et prix. Participez, votez et entrez au classement des bâtisseurs.","Tema, plazos y premios. Participa, vota y entra en la clasificación de constructores.","Thema, Fristen und Preise. Nimm teil, stimme ab und schaffe es ins Baumeister-Ranking."],"Участвовать":["Participate","Participer","Participar","Teilnehmen"],"Присоединяйтесь":["Join us","Rejoignez-nous","Únete","Mach mit"],"Хотите в команду строителей?":["Want to join the building team?","Envie de rejoindre l’équipe de construction ?","¿Quieres unirte al equipo de construcción?","Möchtest du dem Bauteam beitreten?"],"Покажите свои работы и станьте частью MSBUILDERS.":["Show your work and become part of MSBUILDERS.","Montrez vos créations et rejoignez MSBUILDERS.","Muestra tus trabajos y forma parte de MSBUILDERS.","Zeig deine Werke und werde Teil von MSBUILDERS."],"Узнать больше":["Learn more","En savoir plus","Más información","Mehr erfahren"],"Создаём постройки под ключ — от одиночных зданий до целых миров, в нужном вам стиле и в срок.":["We create custom builds, from single buildings to entire worlds, in your style and on schedule.","Nous créons des constructions sur mesure, du bâtiment unique aux mondes entiers, dans votre style et dans les délais.","Creamos construcciones a medida, desde edificios individuales hasta mundos enteros, con tu estilo y a tiempo.","Wir bauen nach Maß – von einzelnen Gebäuden bis zu ganzen Welten, in deinem Stil und termingerecht."],"(Опишите условия и цены.)":["(Add your terms and prices.)","(Ajoutez vos conditions et tarifs.)","(Añade tus condiciones y precios.)","(Bedingungen und Preise ergänzen.)"],"Здания и замки":["Buildings and castles","Bâtiments et châteaux","Edificios y castillos","Gebäude und Burgen"],"Дома, крепости, башни и базы любой сложности.":["Houses, fortresses, towers, and bases of any complexity.","Maisons, forteresses, tours et bases de toute complexité.","Casas, fortalezas, torres y bases de cualquier complejidad.","Häuser, Festungen, Türme und Basen jeder Komplexität."],"Терраформинг":["Terraforming","Terraformage","Terraformación","Terraforming"],"Горы, острова, леса и реки.":["Mountains, islands, forests, and rivers.","Montagnes, îles, forêts et rivières.","Montañas, islas, bosques y ríos.","Berge, Inseln, Wälder und Flüsse."],"Города и локации":["Cities and locations","Villes et lieux","Ciudades y ubicaciones","Städte und Orte"],"Планировка и строительство целых кварталов.":["Planning and building entire districts.","Planification et construction de quartiers entiers.","Planificación y construcción de barrios enteros.","Planung und Bau ganzer Stadtviertel."],"Интерьеры и декор":["Interiors and decor","Intérieurs et décoration","Interiores y decoración","Innenräume und Dekor"],"Детали, свет и атмосфера внутри.":["Details, lighting, and atmosphere indoors.","Détails, éclairage et ambiance intérieure.","Detalles, iluminación y ambiente interior.","Details, Beleuchtung und Atmosphäre im Innenraum."],"Как заказать":["How to order","Comment commander","Cómo hacer un pedido","So bestellst du"],"Заявка":["Request","Demande","Solicitud","Anfrage"],"Опишите идею и приложите референсы.":["Describe your idea and attach references.","Décrivez votre idée et joignez des références.","Describe tu idea y adjunta referencias.","Beschreibe deine Idee und füge Referenzen hinzu."],"Эскиз и смета":["Draft and estimate","Esquisse et devis","Boceto y presupuesto","Entwurf und Kostenvoranschlag"],"Согласуем стиль, сроки и стоимость.":["We’ll agree on style, timeline, and price.","Nous définirons le style, les délais et le prix.","Acordaremos el estilo, los plazos y el precio.","Wir stimmen Stil, Zeitplan und Preis ab."],"Строительство":["Building","Construction","Construcción","Bau"],"Показываем промежуточные результаты.":["We share progress updates.","Nous partageons les avancées.","Mostramos los avances.","Wir zeigen Zwischenstände."],"Сдача":["Delivery","Livraison","Entrega","Übergabe"],"Передаём мир или схематику вам.":["We deliver the world or schematic to you.","Nous vous remettons le monde ou le schéma.","Te entregamos el mundo o el esquema.","Wir übergeben dir die Welt oder das Schema."],"MSBUILDERS — команда строителей, влюблённых в Minecraft. Мы работаем над проектами любого масштаба, уделяем внимание деталям и всегда на связи с заказчиком.":["MSBUILDERS is a team of builders who love Minecraft. We work on projects of any scale, focus on details, and stay in touch with clients.","MSBUILDERS est une équipe de bâtisseurs passionnés par Minecraft. Nous réalisons des projets de toute envergure, soignons les détails et restons en contact avec nos clients.","MSBUILDERS es un equipo de constructores apasionados por Minecraft. Trabajamos en proyectos de cualquier escala, cuidamos los detalles y mantenemos el contacto con los clientes.","MSBUILDERS ist ein Team von Minecraft-begeisterten Baumeistern. Wir arbeiten an Projekten jeder Größe, achten auf Details und bleiben mit unseren Kunden in Kontakt."],"Наша команда":["Our team","Notre équipe","Nuestro equipo","Unser Team"],"Основатель · Главный строитель":["Founder · Lead Builder","Fondateur · Bâtisseur en chef","Fundador · Constructor principal","Gründer · Chefbaumeister"],"Архитектор":["Architect","Architecte","Arquitecto","Architekt"],"Терраформер":["Terraformer","Spécialiste du terraforming","Terraformador","Terraformer"],"Декоратор":["Decorator","Décorateur","Decorador","Dekorateur"],"Специализация, любимые стили, достижения.":["Specialty, favorite styles, and achievements.","Spécialité, styles préférés et réalisations.","Especialidad, estilos favoritos y logros.","Spezialisierung, Lieblingsstile und Erfolge."],"Смотреть портфолио →":["View portfolio →","Voir le portfolio →","Ver portafolio →","Portfolio ansehen →"],"Наши лучшие проекты. Замените заглушки своими скриншотами.":["Our best projects. Replace placeholders with your screenshots.","Nos meilleurs projets. Remplacez les espaces réservés par vos captures d’écran.","Nuestros mejores proyectos. Sustituye los marcadores por tus capturas de pantalla.","Unsere besten Projekte. Ersetze Platzhalter durch deine Screenshots."],"Средневековый замок":["Medieval castle","Château médiéval","Castillo medieval","Mittelalterliche Burg"],"Фэнтезийный город":["Fantasy city","Ville fantastique","Ciudad fantástica","Fantasy-Stadt"],"Современный особняк":["Modern mansion","Manoir moderne","Mansión moderna","Modernes Anwesen"],"Остров с терраформингом":["Terraformed island","Île terraformée","Isla terraformada","Terraformierte Insel"],"Космическая станция":["Space station","Station spatiale","Estación espacial","Raumstation"],"Деревня на дереве":["Tree village","Village dans les arbres","Aldea arbórea","Baumdorf"],"Подводный город":["Underwater city","Ville sous-marine","Ciudad submarina","Unterwasserstadt"],"Наш строительный сервер":["Our Build Server","Notre serveur de construction","Nuestro servidor de construcción","Unser Bau-Server"],"Открытая площадка, где строители студии работают над проектами, делятся идеями и принимают новых участников.":["An open space where studio builders work on projects, share ideas, and welcome new members.","Un espace ouvert où les bâtisseurs travaillent sur des projets, partagent des idées et accueillent de nouveaux membres.","Un espacio abierto donde los constructores trabajan en proyectos, comparten ideas y reciben nuevos miembros.","Ein offener Bereich, in dem Baumeister an Projekten arbeiten, Ideen teilen und neue Mitglieder aufnehmen."],"Что здесь есть":["What’s here","Ce qui vous attend","Qué encontrarás","Was es hier gibt"],"Креативный режим без ограничений":["Unlimited creative mode","Mode créatif sans limites","Modo creativo sin límites","Kreativmodus ohne Einschränkungen"],"WorldEdit и инструменты строителя":["WorldEdit and builder tools","WorldEdit et outils de construction","WorldEdit y herramientas de construcción","WorldEdit und Bauwerkzeuge"],"Участки для каждого игрока":["Plots for every player","Des parcelles pour chaque joueur","Parcelas para cada jugador","Grundstücke für jeden Spieler"],"Конкурсы и совместные стройки":["Contests and collaborative builds","Concours et constructions collaboratives","Concursos y construcciones colaborativas","Wettbewerbe und gemeinsames Bauen"],"Как присоединиться":["How to join","Comment rejoindre","Cómo unirse","So trittst du bei"],"Версия: 1.20.x":["Version: 1.20.x","Version : 1.20.x","Versión: 1.20.x","Version: 1.20.x"],"Зайдите по адресу ниже":["Connect using the address below","Connectez-vous à l’adresse ci-dessous","Conéctate con la dirección de abajo","Verbinde dich über die Adresse unten"],"Напишите в Discord":["Message us on Discord","Écrivez-nous sur Discord","Escríbenos por Discord","Schreib uns auf Discord"],"Наш Discord":["Our Discord","Notre Discord","Nuestro Discord","Unser Discord"],"Закрытый сервер для команды и проверенных участников: здесь рождаются крупные проекты студии.":["A private server for the team and approved members, where the studio’s major projects take shape.","Un serveur privé pour l’équipe et les membres approuvés, où naissent les grands projets du studio.","Un servidor privado para el equipo y miembros aprobados, donde nacen los grandes proyectos del estudio.","Ein privater Server für das Team und geprüfte Mitglieder – hier entstehen die großen Studio-Projekte."],"Для кого":["Who it’s for","Pour qui","Para quién","Für wen"],"Только для строителей студии и приглашённых игроков. Доступ — по заявке или приглашению.":["For studio builders and invited players only. Access by application or invitation.","Réservé aux bâtisseurs du studio et aux joueurs invités. Accès sur demande ou invitation.","Solo para constructores del estudio y jugadores invitados. Acceso mediante solicitud o invitación.","Nur für Studio-Baumeister und eingeladene Spieler. Zugang per Bewerbung oder Einladung."],"Особенности":["Features","Fonctionnalités","Características","Funktionen"],"Закрытые проекты и заказы":["Private projects and commissions","Projets privés et commandes","Proyectos privados y encargos","Private Projekte und Aufträge"],"Вайтлист":["Whitelist","Liste blanche","Lista blanca","Whitelist"],"Общие ресурспаки и схематики":["Shared resource packs and schematics","Packs de ressources et schémas partagés","Paquetes de recursos y esquemas compartidos","Gemeinsame Ressourcenpakete und Schemata"],"Хотите к нам?":["Want to join us?","Envie de nous rejoindre ?","¿Quieres unirte?","Möchtest du mitmachen?"],"Отправьте заявку с примерами своих работ.":["Send an application with examples of your work.","Envoyez une candidature avec des exemples de vos créations.","Envía una solicitud con ejemplos de tus trabajos.","Sende eine Bewerbung mit Beispielen deiner Arbeit."],"Подать заявку":["Apply","Envoyer une candidature","Enviar solicitud","Bewerben"],"© MSBUILDERS · Все права защищены":["© MSBUILDERS · All rights reserved","© MSBUILDERS · Tous droits réservés","© MSBUILDERS · Todos los derechos reservados","© MSBUILDERS · Alle Rechte vorbehalten"]};
-var langNames={ru:0,en:0,fr:1,es:2,de:3};
-var originalText=new WeakMap();
-function applyLang(lang){
- var idx=({ru:-1,en:0,fr:1,es:2,de:3})[lang]; if(idx===undefined)idx=-1;
- document.documentElement.lang=lang;
- var navLabels={home:"Главная",studio:"Строительная студия",about:"О нас",portfolio:"Портфолио",build:"Билд-сервер",private:"Приватный сервер"};
- document.querySelectorAll("[data-v]").forEach(function(a){var k=navLabels[a.getAttribute("data-v")];if(k)a.textContent=lang==="ru"?k:(i18n[k]&&i18n[k][idx]||k)});
- var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[],n;
- while(n=walker.nextNode()){if(n.parentElement&&n.parentElement.closest("[data-v]"))continue;if(n.nodeValue.trim())nodes.push(n)}
- nodes.forEach(function(node){if(!originalText.has(node))originalText.set(node,node.nodeValue);var raw=originalText.get(node),trim=raw.trim();if(i18n[trim]){var value=lang==="ru"?trim:(i18n[trim][idx]||trim);node.nodeValue=raw.replace(trim,value)}else{node.nodeValue=raw}});
- var labels={"ru":"Выбрать язык","en":"Choose language","fr":"Choisir la langue","es":"Elegir idioma","de":"Sprache wählen"};
- document.getElementById("lang").setAttribute("aria-label",labels[lang]||labels.ru);
- try{localStorage.setItem("msb-lang",lang)}catch(e){}
+const {motion,AnimatePresence,useMotionValue,useSpring,useTransform,useScroll,useReducedMotion}=Motion;
+const {useState,useEffect,useRef,useMemo}=React;
+const html=htm.bind(React.createElement);
+const IP='play.msbuilders.ru';           // замените на реальный адрес сервера
+const ACCOUNT_URL='#cabinet';             // замените на ссылку входа в кабинет
+const SP={type:'spring',stiffness:260,damping:18};
+
+/* ---------- примитивы ---------- */
+function Magnetic({children,strength=.35}){
+  const ref=useRef(null),rm=useReducedMotion();
+  const x=useMotionValue(0),y=useMotionValue(0);
+  const sx=useSpring(x,{stiffness:220,damping:14,mass:.4}),sy=useSpring(y,{stiffness:220,damping:14,mass:.4});
+  const move=e=>{if(rm)return;const r=ref.current.getBoundingClientRect();x.set((e.clientX-r.left-r.width/2)*strength);y.set((e.clientY-r.top-r.height/2)*strength)};
+  const leave=()=>{x.set(0);y.set(0)};
+  return html`<${motion.div} ref=${ref} onMouseMove=${move} onMouseLeave=${leave} style=${{x:sx,y:sy,display:'inline-block'}}>${children}<//>`;
 }
-var langSelect=document.getElementById("lang"),langPicker=document.getElementById("langPicker"),langTrigger=document.getElementById("langTrigger"),langMenu=document.getElementById("langMenu");
-var langMeta={ru:{flag:"🇷🇺",code:"RU",label:"Русский"},en:{flag:"🇬🇧",code:"EN",label:"English"},fr:{flag:"🇫🇷",code:"FR",label:"Français"},es:{flag:"🇪🇸",code:"ES",label:"Español"},de:{flag:"🇩🇪",code:"DE",label:"Deutsch"}};
-function syncLangPicker(value){
- var m=langMeta[value]||langMeta.ru;
- document.getElementById("langCurrentFlag").textContent=m.flag;
- document.getElementById("langCurrentCode").textContent=m.code;
- langTrigger.setAttribute("aria-label",m.label);langTrigger.setAttribute("aria-expanded",langMenu.classList.contains("open")?"true":"false");
- langMenu.querySelectorAll(".lang-option").forEach(function(b){var on=b.dataset.lang===value;b.classList.toggle("selected",on);b.setAttribute("aria-selected",on?"true":"false")});
+/* кнопка: магнитный сдвиг + заливка от курсора + блик + сдвиг стрелки (по мотивам Fillable / Arrow Fill / Shiny с 21st) */
+function Btn({href,onClick,v='lime',arrow=true,cls='px-7 py-4',children}){
+  const set=e=>{const r=e.currentTarget.getBoundingClientRect(),t=e.currentTarget.style;t.setProperty('--x',e.clientX-r.left+'px');t.setProperty('--y',e.clientY-r.top+'px')};
+  const V={lime:'bg-lime text-ink [--fill:#FF4D00]',fire:'bg-fire text-ink [--fill:#C6FF00]',ghost:'bg-ink/40 text-milk hover:text-ink [--fill:#F4F3EE]',dark:'bg-ink text-milk hover:text-ink [--fill:#C6FF00]'};
+  const T=href?motion.a:motion.button;
+  return html`<${Magnetic} strength=${.3}><${T} href=${href} onClick=${onClick} onMouseMove=${set} whileTap=${{scale:.94}} transition=${SP} className=${'btn '+V[v]+' '+cls}>${children}${arrow&&html`<svg className="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`}<//><//>`;
 }
-function closeLangMenu(){langMenu.classList.remove("open");langPicker.classList.remove("expanded");langTrigger.setAttribute("aria-expanded","false")}
-langTrigger.addEventListener("click",function(e){e.stopPropagation();var open=!langMenu.classList.contains("open");langMenu.classList.toggle("open",open);langPicker.classList.toggle("expanded",open);langTrigger.setAttribute("aria-expanded",open?"true":"false")});
-langMenu.querySelectorAll(".lang-option").forEach(function(b){b.addEventListener("click",function(){langSelect.value=b.dataset.lang;applyLang(b.dataset.lang);syncLangPicker(b.dataset.lang);closeLangMenu()})});
-document.addEventListener("click",function(e){if(!langPicker.contains(e.target))closeLangMenu()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLangMenu()});
-langSelect.addEventListener("change",function(){applyLang(this.value);syncLangPicker(this.value)});
-var savedLang="ru";try{savedLang=localStorage.getItem("msb-lang")||"ru"}catch(e){}
-langSelect.value=savedLang;applyLang(savedLang);syncLangPicker(savedLang);
+function openTerminal(i){dispatchEvent(new CustomEvent('term',{detail:i}))}
+const Line=({children,delay=0,cls=''})=>html`<span className="block overflow-hidden pb-[.1em] -mb-[.1em]"><${motion.span} className=${'block '+cls} initial=${{y:'115%',rotate:4}} animate=${{y:0,rotate:0}} transition=${{type:'spring',stiffness:120,damping:16,delay}}>${children}<//></span>`;
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
-(function(){
-var views=["home","studio","about","portfolio","build","private","account"];
-function ind(){var a=document.querySelector(".links a.on"),i=document.getElementById("ind");if(!a){i.style.opacity=0;return}i.style.opacity=1;i.style.width=a.offsetWidth+"px";i.style.transform="translateX("+a.offsetLeft+"px)"}
-function route(){
- var h=(location.hash||"#home").slice(1);if(views.indexOf(h)<0)h="home";
- views.forEach(function(v){document.getElementById(v).classList.toggle("on",v===h)});
- document.querySelectorAll(".links a").forEach(function(a){a.classList.toggle("on",a.dataset.v===h)});
- document.body.classList.toggle("homemode",h==="home");window.scrollTo(0,0);ind();
+/* вид сверху: «чертёж» постройки из клеток */
+function Plan({seed,mode,cols=24,rows=14}){
+  const cells=useMemo(()=>{const r=rnd(seed),o=[];
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+      const dx=x-cols/2,dy=y-rows/2,d=Math.hypot(dx,dy*1.7);let v;
+      if(mode==='lobby')v=Math.abs(Math.sin(d*.85+seed));
+      else if(mode==='spawn')v=Math.abs(d-5)<1.1?1:r()*.3;
+      else if(mode==='dungeon')v=((x%4==0||y%3==0)&&r()>.28)?1:r()*.15;
+      else if(mode==='terra')v=(Math.sin(x*.5+seed)+Math.cos(y*.7+seed*2)+Math.sin((x+y)*.3))/3+.5;
+      else v=Math.hypot(dx-3*Math.sin(seed),dy)<4?r():r()*.12;
+      o.push([x,y,v])}
+    return o},[seed,mode]);
+  return html`<svg viewBox=${'0 0 '+cols+' '+rows} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full" aria-hidden="true">${cells.map(([x,y,v])=>html`<rect key=${x+'-'+y} x=${x+.05} y=${y+.05} width=".9" height=".9" fill=${v>.84?'#C6FF00':v>.64?'#FF4D00':'#F4F3EE'} opacity=${v>.64?.92:.05+v*.2}/>`)}</svg>`;
 }
-window.addEventListener("hashchange",route);addEventListener("resize",ind);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ind);
 
-var k=document.getElementById("kin"),t0=k.textContent;k.innerHTML="";
-t0.split("").forEach(function(ch,i){var b=document.createElement("b");b.textContent=ch;b.style.setProperty("--i",i);k.appendChild(b)});
-var mq=document.getElementById("mq");mq.innerHTML+=mq.innerHTML;
-
-var mx=innerWidth/2,my=innerHeight/2,spot=document.getElementById("spot");
-function mv(x,y){mx=x;my=y;spot.style.left=x+"px";spot.style.top=y+"px"}
-document.addEventListener("mousemove",function(e){
- mv(e.clientX,e.clientY);
- var t=e.target.closest&&e.target.closest(".btn,.tile");
- if(t){var r=t.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;t.style.setProperty("--mx",px+"px");t.style.setProperty("--my",py+"px");
-  if(t.dataset.tilt!==undefined)t.style.transform="perspective(900px) rotateX("+((py/r.height-.5)*-7)+"deg) rotateY("+((px/r.width-.5)*7)+"deg)"}
-});
-document.addEventListener("mouseout",function(e){var t=e.target.closest&&e.target.closest("[data-tilt]");if(t&&!t.contains(e.relatedTarget))t.style.transform=""});
-document.addEventListener("touchmove",function(e){mv(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-
-var st=document.getElementById("strip"),tx=0,raf=0;
-function sm(){var d=tx-st.scrollLeft;if(Math.abs(d)<.5){st.scrollLeft=tx;raf=0;return}st.scrollLeft+=d*.065;raf=requestAnimationFrame(sm)}
-st.addEventListener("wheel",function(e){var m=st.scrollWidth-st.clientWidth,cur=raf?tx:st.scrollLeft,d=e.deltaY+e.deltaX;if((d<0&&cur<=0)||(d>0&&cur>=m-1))return;e.preventDefault();tx=Math.max(0,Math.min(m,cur+d));if(!raf)raf=requestAnimationFrame(sm)},{passive:false});
-
-var pops=document.querySelectorAll(".pop");
-[["chat","p-chat"],["bell","p-bell"],["acc","p-acc"]].forEach(function(a){document.getElementById(a[0]).addEventListener("click",function(e){e.stopPropagation();var p=document.getElementById(a[1]),o=p.classList.contains("on");pops.forEach(function(q){q.classList.remove("on")});if(!o)p.classList.add("on");if(a[0]==="bell"){var d=document.querySelector("#bell .dot");if(d)d.style.display="none"}})});
-document.addEventListener("click",function(e){if(!e.target.closest(".pop"))pops.forEach(function(q){q.classList.remove("on")})});
-
-var c=document.getElementById("bg"),x=c.getContext("2d"),W,H,P=[];
-var O=[{x:.18,y:.3,r:.55,h:345,p:0},{x:.82,y:.7,r:.6,h:325,p:2},{x:.5,y:.05,r:.45,h:350,p:4}];
-function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=[];var n=Math.min(95,Math.floor(W*H/15000));for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*6+3,vx:0,vy:-(Math.random()*.35+.1),h:Math.random()<.5?345:325,a:Math.random()*6.28})}
-size();addEventListener("resize",size);
-function frame(t){
- x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";
- O.forEach(function(o,i){var cx=(o.x+Math.sin(t/4500+o.p)*.07)*W+(mx-W/2)*.07*(i+1),cy=(o.y+Math.cos(t/5200+o.p)*.07)*H+(my-H/2)*.07*(i+1),R=o.r*Math.max(W,H),g=x.createRadialGradient(cx,cy,0,cx,cy,R);g.addColorStop(0,"hsla("+o.h+",45%,40%,.07)");g.addColorStop(1,"hsla("+o.h+",45%,40%,0)");x.fillStyle=g;x.fillRect(0,0,W,H)});
- x.globalCompositeOperation="source-over";
- P.forEach(function(p){var dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy)||1,near=d<170;
-  if(near){var f=(170-d)/170;p.vx+=dx/d*f*.6;p.vy+=dy/d*f*.6}
-  p.vx*=.96;p.vy=p.vy*.97-.01;p.x+=p.vx;p.y+=p.vy;p.a+=.02;
-  if(p.y<-12){p.y=H+12;p.x=Math.random()*W}if(p.x<-12)p.x=W+12;if(p.x>W+12)p.x=-12;
-  var al=.16+Math.sin(p.a)*.09+(near?.3:0),s=p.s*(near?1.5:1);
-  x.shadowColor="hsl("+p.h+",45%,55%)";x.shadowBlur=near?10:4;x.fillStyle="hsla("+p.h+",45%,55%,"+al+")";x.fillRect(p.x,p.y,s,s)});
- x.shadowBlur=0;
- requestAnimationFrame(frame);
+/* ---------- HUD, навигация ---------- */
+function Hud(){
+  const [p,setP]=useState({x:0,y:320,z:0});
+  useEffect(()=>{let mx=.5,mz=.5,raf=0;
+    const f=()=>{raf=0;const sc=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);setP({x:Math.round(mx*2000-1000),y:Math.round(320-sc*256),z:Math.round(mz*2000-1000)})};
+    const q=()=>{if(!raf)raf=requestAnimationFrame(f)};
+    const m=e=>{mx=e.clientX/innerWidth;mz=e.clientY/innerHeight;q()};
+    addEventListener('mousemove',m);addEventListener('scroll',q,{passive:true});q();
+    return()=>{removeEventListener('mousemove',m);removeEventListener('scroll',q)}},[]);
+  return html`<div aria-hidden="true" style=${{bottom:'calc(env(safe-area-inset-bottom,0px) + 12px)'}} className="fixed left-3 z-50 font-mono text-[11px] bg-ink border border-lime text-lime px-2 py-1 tabular-nums">X ${p.x} Y ${p.y} Z ${p.z}</div>`;
 }
-function cnt(el){var t=+el.dataset.n,i=0,q=setInterval(function(){i+=Math.max(1,t/50);if(i>=t){i=t;clearInterval(q)}el.textContent=Math.round(i).toLocaleString("ru-RU")+(el.dataset.s||"")},25)}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add("in");e.target.querySelectorAll("[data-n]").forEach(cnt);io.unobserve(e.target)})},{threshold:.12});
-document.querySelectorAll(".reveal").forEach(function(r){io.observe(r)});
-document.querySelectorAll(".vote").forEach(function(b){b.addEventListener("click",function(){var on=b.classList.toggle("on"),n=+b.dataset.n;b.querySelector("span").textContent=n+(on?1:0)})});
-requestAnimationFrame(frame);route();
-})();
+const NAV=[['works','Работы',320],['process','Сделка',224],['server','Сервер',128],['order','Заказ',64]];
+function Header(){
+  return html`<header style=${{paddingTop:'calc(env(safe-area-inset-top,0px) + 10px)'}} className="fixed top-0 inset-x-0 z-50 px-4 md:px-8 pb-2.5 flex items-center justify-between bg-ink/85 backdrop-blur border-b border-[var(--line)]">
+    <a href="#top" className="flex items-center gap-2.5 font-display font-black text-sm tracking-tight"><span className="w-5 h-5 bg-lime border-2 border-milk inline-block"></span>Msbuilders</a>
+    <${Btn} v="fire" arrow=${false} cls="px-4 py-2 text-sm" onClick=${()=>openTerminal(0)}>Личный кабинет<//>
+  </header>`;
+}
+function Rail(){
+  const [a,setA]=useState('works');
+  useEffect(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&setA(e.target.id)),{rootMargin:'-45% 0px -45% 0px'});
+    NAV.forEach(([id])=>{const el=document.getElementById(id);el&&io.observe(el)});return()=>io.disconnect()},[]);
+  return html`<nav aria-label="Разделы" className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-3 items-end font-mono text-[11px]">
+    ${NAV.map(([id,t,y])=>html`<a key=${id} href=${'#'+id} className=${'flex items-center gap-2 transition-colors '+(a===id?'text-lime':'text-milk/50 hover:text-milk')}>
+      <span>${t}</span><span className="tabular-nums">Y${y}</span>
+      <${motion.span} animate=${{width:a===id?28:8,backgroundColor:a===id?'#C6FF00':'rgba(244,243,238,.4)'}} transition=${SP} className="h-[2px] block"/></a>`)}
+  </nav>`;
+}
+
+/* ---------- сервер: онлайн и копирование IP ---------- */
+function Online(){
+  const [s,setS]=useState({n:47,h:Array.from({length:28},(_,i)=>38+Math.round(10*Math.sin(i/3)+(i*7%5)))});
+  useEffect(()=>{const t=setInterval(()=>setS(o=>{const n=Math.max(30,Math.min(72,o.n+Math.round(Math.random()*6-3)));return{n,h:[...o.h.slice(1),n]}}),2600);return()=>clearInterval(t)},[]);
+  return html`<div className="border-2 border-milk bg-ink hard p-5 w-full max-w-sm">
+    <div className="flex items-center justify-between font-mono text-xs text-milk/70"><span className="flex items-center gap-2"><i className="live w-2 h-2 bg-lime inline-block"></i>сервер онлайн</span><span>ping 23 мс</span></div>
+    <div className="flex items-end gap-3 mt-3"><${motion.span} key=${s.n} initial=${{y:-14,opacity:0}} animate=${{y:0,opacity:1}} transition=${SP} className="font-display font-black text-7xl leading-none tabular-nums text-lime">${s.n}<//><span className="pb-2 text-sm text-milk/70">игроков<br/>из 100</span></div>
+    <div className="flex items-end gap-[3px] h-10 mt-4" aria-hidden="true">${s.h.map((v,i)=>html`<${motion.i} key=${i} layout animate=${{height:(v-20)/52*100+'%'}} className=${'flex-1 '+(i===s.h.length-1?'bg-fire':'bg-milk/35')}/>`)}</div>
+    <div className="mt-4"><${IpCopy}/></div>
+  </div>`;
+}
+function IpCopy(){
+  const [d,setD]=useState(0);
+  const copy=async()=>{try{await navigator.clipboard.writeText(IP)}catch(e){try{const t=document.createElement('textarea');t.value=IP;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}catch(_){}}
+    setD(n=>n+1);setTimeout(()=>setD(0),1800)};
+  return html`<div className="relative">
+    <${motion.button} onClick=${copy} whileHover=${{scale:1.03}} whileTap=${{scale:.92}} transition=${SP} aria-live="polite" className=${'w-full flex items-center justify-between gap-3 border-2 border-milk rounded-xl px-4 py-3 font-mono text-sm '+(d?'bg-lime text-ink':'bg-milk text-ink')}>
+      <span>${IP}</span>
+      <${AnimatePresence} mode="wait" initial=${false}><${motion.span} key=${d?'ok':'cp'} initial=${{y:10,opacity:0}} animate=${{y:0,opacity:1}} exit=${{y:-10,opacity:0}} transition=${{duration:.12}} className="font-bold">${d?'Скопировано':'Копировать'}<//><//>
+    <//>
+    ${d>0&&Array.from({length:10}).map((_,i)=>{const a=i/10*6.283;return html`<${motion.i} key=${d+'-'+i} initial=${{x:0,y:0,opacity:1,scale:1}} animate=${{x:Math.cos(a)*70,y:Math.sin(a)*46,opacity:0,rotate:180,scale:.4}} transition=${{duration:.7,ease:'easeOut'}} className=${'absolute left-1/2 top-1/2 w-2.5 h-2.5 pointer-events-none '+(i%2?'bg-fire':'bg-lime')}/>`})}
+  </div>`;
+}
+
+/* ---------- блоки страницы ---------- */
+function Hero(){
+  return html`<section id="top" className="relative pt-32 md:pt-40 pb-16 px-4 md:px-8 overflow-hidden">
+    <div className="relative inline-flex items-center gap-2.5 font-mono text-xs font-semibold border border-milk/40 rounded-full px-4 py-2 mb-6"><i className="live w-2 h-2 rounded-full bg-lime inline-block"></i>[ MINECRAFT BUILD STUDIO & SERVER ]</div>
+    <h1 className="relative font-display font-black uppercase leading-[.95] tracking-tight text-[clamp(2.1rem,8.2vw,7.6rem)]">
+      <${Line}>Строим<//>
+      <${Line} delay=${.1} cls="text-fire">карты, где<//>
+      <${Line} delay=${.2} cls="text-lime">хочется жить<//>
+    </h1>
+    <div className="relative mt-12 grid lg:grid-cols-12 gap-10 items-end">
+      <div className="lg:col-span-7">
+        <p className="text-lg md:text-xl max-w-xl leading-relaxed text-milk/85">Msbuilders — студия строительства в Minecraft. Делаем лобби, спавны, данжи, терраформинг и кастомные модели для серверов: от чертежа до сдачи в игре. И держим собственный сервер, где всё это можно потрогать.</p>
+        <div className="flex flex-wrap gap-4 mt-8">
+          <${Btn} onClick=${()=>openTerminal(1)}>Заказать карту<//>
+          <${Btn} v="ghost" href="#works">Смотреть работы<//>
+        </div>
+      </div>
+      <div className="lg:col-span-5 lg:justify-self-end w-full flex lg:justify-end"><${Online}/></div>
+    </div>
+  </section>`;
+}
+const WORDS=['Лобби','Спавны','Данжи','Терраформинг','Кастомные модели','Арены','Мини-игры'];
+function Strip({rev,cls}){
+  const row=[...WORDS,...WORDS].map((w,i)=>html`<span key=${i} className="flex items-center gap-8 pr-8 font-display font-black text-2xl md:text-4xl whitespace-nowrap">${w}<i className="w-4 h-4 bg-current inline-block rotate-45"></i></span>`);
+  return html`<div className=${'mqw overflow-hidden border-y-2 border-milk py-3 '+cls}><div className=${'mq '+(rev?'rev':'')}><div className="flex">${row}</div><div className="flex" aria-hidden="true">${row}</div></div></div>`;
+}
+const Marquee=()=>html`<section aria-label="Направления работы" className="relative py-10 -rotate-1"><${Strip} cls="bg-lime text-ink"/><div className="rotate-[2.5deg] -mt-1"><${Strip} rev=${true} cls="bg-fire text-ink"/></div></section>`;
+
+const WORKS=[
+ {t:'Хаб «Нулевой меридиан»',c:'lobby',s:'1200×1200',xyz:'0 / 96 / 0',h:'210 ч',n:'Лобби с выходами в шесть режимов, портал-кольцо и ночной цикл.'},
+ {t:'Спавн «Шов»',c:'spawn',s:'600×600',xyz:'−312 / 72 / 148',h:'96 ч',n:'Спавн на разломе: два яруса, торговая площадь, лифт в шахту.'},
+ {t:'Данж «Глубокая смена»',c:'dungeon',s:'400×400×120',xyz:'1840 / 12 / −906',h:'320 ч',n:'Шахтный данж с пятью залами и боссом на кастомной модели.'},
+ {t:'Архипелаг «Стекло»',c:'terra',s:'2000×2000',xyz:'−1024 / 64 / 512',h:'540 ч',n:'Терраформинг без следов генератора: фьорды, атоллы, скальные арки.'},
+ {t:'Бестиарий v2',c:'models',s:'48 моделей',xyz:'ресурспак',h:'180 ч',n:'Кастомные мобы и предметы под ваш ресурспак, с анимациями.'},
+ {t:'Станция «Орбита»',c:'lobby',s:'800×800',xyz:'0 / 240 / 0',h:'160 ч',n:'Лобби на орбите: шлюзы режимов и обзорная палуба.'},
+ {t:'Катакомбы Ржавого Короля',c:'dungeon',s:'600×600×80',xyz:'−700 / 8 / 1200',h:'260 ч',n:'Линейный данж на 40 минут с тремя ветками и секретной комнатой.'},
+ {t:'Каньон «Медный»',c:'terra',s:'1500×1500',xyz:'900 / 70 / −300',h:'380 ч',n:'Каньон с рекой, мостами и стоянками для ролевых серверов.'}];
+const FILT=[['all','Все'],['lobby','Лобби'],['spawn','Спавны'],['dungeon','Данжи'],['terra','Терраформинг'],['models','Модели']];
+const SPAN=['md:col-span-7','md:col-span-5','md:col-span-5','md:col-span-7','md:col-span-4','md:col-span-8','md:col-span-8','md:col-span-4'];
+function Card({w,i}){
+  const rx=useMotionValue(0),ry=useMotionValue(0),sx=useSpring(rx,{stiffness:200,damping:15}),sy=useSpring(ry,{stiffness:200,damping:15});
+  const [open,setOpen]=useState(false);
+  const mv=e=>{const r=e.currentTarget.getBoundingClientRect();ry.set(((e.clientX-r.left)/r.width-.5)*9);rx.set(-((e.clientY-r.top)/r.height-.5)*9)};
+  const lab=FILT.find(f=>f[0]===w.c)[1];
+  return html`<${motion.article} layout initial=${{opacity:0,scale:.9}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.88}} transition=${{type:'spring',stiffness:260,damping:24}}
+    tabIndex="0" aria-expanded=${open} onClick=${()=>setOpen(!open)} onKeyDown=${e=>(e.key==='Enter'||e.key===' ')&&(e.preventDefault(),setOpen(!open))}
+    onMouseMove=${mv} onMouseLeave=${()=>{rx.set(0);ry.set(0)}} style=${{rotateX:sx,rotateY:sy,transformPerspective:900}}
+    className=${'card relative overflow-hidden border-2 border-milk bg-ink min-h-[360px] md:min-h-[430px] cursor-pointer col-span-12 '+SPAN[i%8]+(open?' open':'')}>
+    <${Plan} seed=${w.t.length*7+i} mode=${w.c}/>
+    <div className="absolute inset-x-0 top-0 flex justify-between p-3 font-mono text-[11px]"><span className="bg-ink px-2 py-1 border border-milk/60">${lab}</span><span className="bg-lime text-ink px-2 py-1 font-semibold">${w.s}</span></div>
+    <div className="absolute inset-x-0 bottom-0 bg-ink border-t-2 border-milk p-4">
+      <h3 className="font-display font-black text-lg md:text-xl leading-tight">${w.t}</h3>
+      <div className="det overflow-hidden"><p className="text-sm text-milk/80 mt-2 max-w-md">${w.n}</p><p className="font-mono text-[11px] text-fire mt-2">XYZ ${w.xyz} / ${w.h} работы</p></div>
+    </div>
+  <//>`;
+}
+function Works(){
+  const [f,setF]=useState('all');
+  const list=WORKS.filter(w=>f==='all'||w.c===f);
+  return html`<section id="works" className="px-4 md:px-8 py-20">
+    <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+      <h2 className="font-display font-black text-3xl md:text-5xl leading-tight max-w-2xl">Что мы уже построили</h2>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Фильтр работ">${FILT.map(([k,t])=>html`
+        <${motion.button} key=${k} onClick=${()=>setF(k)} whileTap=${{scale:.9}} transition=${SP} aria-pressed=${f===k} className="chip">${t}<//>`)}</div>
+    </div>
+    <div className="grid grid-cols-12 gap-4 md:gap-5">
+      <${AnimatePresence} mode="popLayout">${list.map((w,i)=>html`<${Card} key=${w.t} w=${w} i=${i}/>`)}<//>
+    </div>
+    <p className="font-mono text-xs text-milk/50 mt-6">Нажмите на постройку, чтобы увидеть координаты и объём работы.</p>
+  </section>`;
+}
+
+const STAGES=[
+ ['Регистрация и заявка','Y64','Создаёте аккаунт в личном кабинете, выбираете тип постройки и оставляете базовое описание задачи.','личный кабинет'],
+ ['Согласование деталей','Y96','Обсуждаем референсы, размеры в блоках, стилистику, сроки и фиксируем итоговую стоимость.','договор и смета'],
+ ['Предоплата 50%','Y128','Вносите половину стоимости заказа в кабинете, после чего команда бронирует слот и приступает к работе.','оплата 1 из 2'],
+ ['Стройка и отчёты','Y192','Показываем прогресс на каждом этапе (блокаут, рельеф, детали), чтобы вы могли вовремя внести правки.','отчёт по этапу'],
+ ['Финал и передача карты','Y256','После финального показа и оплаты оставшихся 50% передаём архив мира или схематику (litematic/WorldEdit).','оплата 2 из 2']];
+function Process(){
+  const ref=useRef(null);
+  const {scrollYProgress}=useScroll({target:ref,offset:['start 65%','end 60%']});
+  const sc=useSpring(scrollYProgress,{stiffness:120,damping:24});
+  return html`<section id="process" className="px-4 md:px-8 py-20 border-t-2 border-milk bg-ink/70">
+    <div className="grid lg:grid-cols-12 gap-10">
+      <div className="lg:col-span-5 lg:sticky lg:top-28 self-start">
+        <h2 className="font-display font-black text-3xl md:text-5xl leading-tight">Как проходит сделка</h2>
+        <p className="mt-5 text-lg text-milk/80 max-w-md">Прозрачный процесс без сюрпризов: от идеи до готового мира на вашем сервере.</p>
+      </div>
+      <div ref=${ref} className="lg:col-span-7 relative pl-10 md:pl-14">
+        <div className="absolute left-3 top-0 bottom-0 w-[3px] bg-[var(--line)]"></div>
+        <${motion.div} style=${{scaleY:sc}} className="absolute left-3 top-0 bottom-0 w-[3px] bg-lime origin-top"/>
+        ${STAGES.map(([t,y,d,cmd],i)=>html`<${motion.div} key=${t} initial=${{opacity:0,x:50}} whileInView=${{opacity:1,x:0}} viewport=${{once:true,margin:'-10% 0px'}} transition=${{type:'spring',stiffness:140,damping:18}} className="relative pb-14 last:pb-0">
+          <span className="absolute -left-[41px] md:-left-[53px] top-1 w-5 h-5 bg-ink border-[3px] border-lime"></span>
+          <div className="flex items-baseline gap-4"><span className="font-display font-black text-4xl text-fire tabular-nums">0${i+1}</span><span className="font-mono text-sm text-lime">${y}</span></div>
+          <h3 className="font-display font-black text-xl md:text-2xl mt-2">${t}</h3>
+          <p className="mt-2 text-milk/80 max-w-lg leading-relaxed">${d}</p>
+          <code className="inline-block mt-3 font-mono text-xs border border-milk/40 px-2.5 py-1.5 text-milk/70">${cmd}</code>
+        <//>`)}
+      </div>
+    </div>
+  </section>`;
+}
+
+const MODES=[
+ {k:'Лобби',w:'/warp lobby',xyz:'0 / 64 / 0',p:12,m:'lobby',seed:7,d:'Точка входа: портал-кольцо, карта режимов, витрина наших построек.'},
+ {k:'Выживание+',w:'/warp world',xyz:'−1024 / 64 / 512',p:27,m:'terra',seed:11,d:'Карта 2000×2000 с нашим терраформингом и кастомными мобами.'},
+ {k:'Данжи',w:'/warp dungeons',xyz:'1840 / 12 / −906',p:8,m:'dungeon',seed:5,d:'Кооперативные подземелья с боссами и добычей по уровням.'}];
+function Server(){
+  const [a,setA]=useState(0);const m=MODES[a];
+  return html`<section id="server" className="px-4 md:px-8 py-20">
+    <h2 className="font-display font-black text-3xl md:text-5xl leading-tight max-w-3xl">Наш сервер — живое портфолио</h2>
+    <p className="mt-4 text-lg text-milk/80 max-w-xl">Заходите и ходите по картам, которые мы показываем клиентам. Выберите режим и телепортируйтесь командой.</p>
+    <div className="mt-10 border-2 border-milk bg-ink hard">
+      <div className="flex flex-wrap gap-2 p-2 border-b-2 border-milk" role="tablist">${MODES.map((x,i)=>html`<button key=${x.k} role="tab" aria-selected=${a===i} onClick=${()=>setA(i)} className=${'relative px-5 py-2 rounded-full font-bold text-sm '+(a===i?'text-ink':'text-milk')}>
+        ${a===i&&html`<${motion.span} layoutId="tab" transition=${SP} className="absolute inset-0 bg-lime rounded-full"/>`}<span className="relative">${x.k}</span></button>`)}</div>
+      <div className="grid md:grid-cols-2">
+        <div className="relative min-h-[280px] border-b-2 md:border-b-0 md:border-r-2 border-milk"><${AnimatePresence} mode="wait"><${motion.div} key=${a} initial=${{opacity:0,scale:1.08}} animate=${{opacity:1,scale:1}} exit=${{opacity:0}} transition=${{duration:.25}} className="absolute inset-0"><${Plan} seed=${m.seed} mode=${m.m}/><//><//></div>
+        <div className="p-6 md:p-8 flex flex-col gap-5">
+          <p className="text-lg leading-relaxed">${m.d}</p>
+          <dl className="font-mono text-sm grid grid-cols-[auto_1fr] gap-x-5 gap-y-2"><dt className="text-milk/50">телепорт</dt><dd className="text-lime">${m.w}</dd><dt className="text-milk/50">координаты</dt><dd>${m.xyz}</dd><dt className="text-milk/50">сейчас в режиме</dt><dd className="text-fire">${m.p} игроков</dd></dl>
+          <div className="mt-auto max-w-sm"><${IpCopy}/></div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+const TYPES=['Лобби','Спавн','Данж','Терраформинг','Модели'];
+const FLOW=['Заявка','Детали','Предоплата','Стройка','Финал'];
+const INP='w-full rounded-xl bg-milk/5 border-2 border-milk/40 p-3 text-sm focus:border-lime outline-none';
+const LAB='font-mono text-xs text-milk/60 mb-2 block';
+/* ===== Msbuilders: вход + личный кабинет ===== */
+const STG=['Заявка','Согласование','Предоплата 50%','Стройка','Финал 50%','Скачивание'];
+const fmt=n=>Number(n).toLocaleString('ru-RU')+' ₽';
+const CARD='rounded-2xl bg-[#141418] border border-[var(--line)]';
+const SM='px-4 py-2 text-xs';
+
+/* голова скина: детерминированная по нику (в продакшене заменить на реальный рендер скина) */
+function Head({nick,s=48,dim}){
+  const h=[...(nick||'?')].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+  const hair=['#3b2a1a','#1f1f24','#8a5a2b','#c9a24a','#5b2a86'][h%5],skin=['#c58c6b','#e0ac8a','#a9714f','#f0c9a8'][(h>>3)%4];
+  const L=['HHHHHHHH','HHHHHHHH','HSSSSSSH','SWESSWES','SSSSSSSS','SSSNNSSS','SSMMMMSS','SSSSSSSS'];
+  const col={H:hair,S:skin,W:'#fff',E:'#3a3dd6',N:'#a56a4d',M:'#7a3b32'};
+  return html`<svg viewBox="0 0 8 8" width=${s} height=${s} shapeRendering="crispEdges" className=${'rounded-xl border-2 border-milk shrink-0 '+(dim?'opacity-30':'')} role="img" aria-label=${'Голова скина '+(nick||'')}>${L.flatMap((r,y)=>[...r].map((c,x)=>html`<rect key=${x+'-'+y} x=${x} y=${y} width="1.02" height="1.02" fill=${col[c]}/>`))}</svg>`;
+}
+const GIcon=()=>html`<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.800-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.100 1.400-4.800 2.300-8.400 2.300-6.300 0-11.700-4.200-13.600-9.900l-7.800 6.100C6.500 42.600 14.600 48 24 48z"/></svg>`;
+const GBtn=({onClick,children})=>html`<${motion.button} type="button" onClick=${onClick} whileTap=${{scale:.96}} transition=${SP} className="w-full flex items-center justify-center gap-3 rounded-full border-2 border-milk/50 bg-milk/5 py-3 font-bold text-sm hover:bg-milk hover:text-ink transition-colors"><${GIcon}/>${children}<//>`;
+const Fld=({l,children})=>html`<label className="block"><span className=${LAB}>${l}</span>${children}</label>`;
+
+/* ---------- модальное окно: только вход / регистрация ---------- */
+function AuthModal({logged,onAuth}){
+  const [open,setOpen]=useState(false),[mode,setMode]=useState('in'),[step,setStep]=useState('form'),
+    [email,setEmail]=useState(''),[pass,setPass]=useState(''),[nick,setNick]=useState(''),[gn,setGn]=useState(''),[err,setErr]=useState('');
+  const lg=useRef(logged);lg.current=logged;const ref=useRef(null);
+  useEffect(()=>{const h=e=>{if(lg.current)return onAuth(null,e.detail);setStep('form');setErr('');setOpen(true)};addEventListener('term',h);return()=>removeEventListener('term',h)},[]);
+  useEffect(()=>{if(!open)return;const k=e=>e.key==='Escape'&&setOpen(false);addEventListener('keydown',k);const o=document.body.style.overflow;document.body.style.overflow='hidden';setTimeout(()=>ref.current&&ref.current.focus(),60);return()=>{removeEventListener('keydown',k);document.body.style.overflow=o}},[open]);
+  const go=n=>{setOpen(false);onAuth(n,0)};
+  const auth=()=>{
+    if(mode==='up'&&nick.trim().length<3)return setErr('Ник: минимум 3 символа');
+    if(!/^\S+@\S+\.\S+$/.test(email))return setErr('Введите корректный e-mail');
+    if(pass.length<6)return setErr('Пароль: минимум 6 символов');
+    go((mode==='up'?nick.trim():email.split('@')[0]).slice(0,16))};
+  const fin=()=>gn.trim().length<3?setErr('Ник: минимум 3 символа'):go(gn.trim());
+  const key=f=>e=>e.key==='Enter'&&f();
+  const form=html`<div className="p-5 md:p-7 flex flex-col gap-4">
+    <div className="flex gap-1 p-1 rounded-full border-2 border-milk/30 self-start" role="tablist">${[['in','Вход'],['up','Регистрация']].map(([k,t])=>html`<button key=${k} role="tab" aria-selected=${mode===k} onClick=${()=>{setMode(k);setErr('')}} className=${'relative px-5 py-2 rounded-full text-sm font-bold '+(mode===k?'text-ink':'text-milk')}>${mode===k&&html`<${motion.span} layoutId="atab" transition=${SP} className="absolute inset-0 rounded-full bg-lime"/>`}<span className="relative">${t}</span></button>`)}</div>
+    ${mode==='up'&&html`<${Fld} l="$ игровой никнейм на сервере"><input value=${nick} onChange=${e=>setNick(e.target.value.slice(0,16))} className=${INP} autoComplete="username"/><//>`}
+    <${Fld} l="$ e-mail"><input type="email" value=${email} onChange=${e=>setEmail(e.target.value)} className=${INP} autoComplete="email"/><//>
+    <${Fld} l="$ пароль"><input type="password" value=${pass} onChange=${e=>setPass(e.target.value)} onKeyDown=${key(auth)} className=${INP} autoComplete=${mode==='up'?'new-password':'current-password'}/><//>
+    ${err&&html`<p role="alert" className="font-mono text-xs text-fire">${err}</p>`}
+    <${Btn} onClick=${auth} cls="px-7 py-4 justify-center">${mode==='up'?'Создать аккаунт':'Войти'}<//>
+    <div className="flex items-center gap-3 font-mono text-xs text-milk/40"><i className="flex-1 h-px bg-[var(--line)]"></i>или<i className="flex-1 h-px bg-[var(--line)]"></i></div>
+    <${GBtn} onClick=${()=>{setStep('google');setErr('')}}>${mode==='up'?'Регистрация через Google':'Войти через Google'}<//>
+  </div>`;
+  const goog=html`<div className="p-5 md:p-7 flex flex-col gap-5">
+    <button onClick=${()=>{setStep('form');setErr('')}} className="self-start font-mono text-xs text-milk/60 hover:text-lime">← назад ко входу</button>
+    <div><h3 className="font-display font-black text-xl leading-tight">Завершение входа: укажите ваш никнейм на сервере</h3><p className="mt-2 text-sm text-milk/70">Google подтвердил аккаунт. Ник нужен, чтобы выдать на сервере заказы и привилегии.</p></div>
+    <div className="flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-milk/5 p-4"><${Head} nick=${gn.trim()} s=${72} dim=${gn.trim().length<3}/><div className="font-mono text-sm min-w-0"><p className="text-milk/50">так вас увидят в игре</p><p className="text-lime truncate">${gn.trim()||'ваш_ник'}</p></div></div>
+    <${Fld} l="$ никнейм на сервере"><input autoFocus value=${gn} onChange=${e=>{setGn(e.target.value.replace(/[^\w]/g,'').slice(0,16));setErr('')}} onKeyDown=${key(fin)} className=${INP} placeholder="Steve_Builder"/><//>
+    ${err&&html`<p role="alert" className="font-mono text-xs text-fire">${err}</p>`}
+    <${Btn} onClick=${fin} cls="px-7 py-4 justify-center">Перейти в кабинет<//>
+  </div>`;
+  return html`<${AnimatePresence}>${open&&html`<${motion.div} key="m" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} onClick=${()=>setOpen(false)} style=${{paddingTop:'calc(env(safe-area-inset-top,0px) + 16px)',paddingBottom:'calc(env(safe-area-inset-bottom,0px) + 16px)'}} className="fixed inset-0 z-[60] bg-ink/85 backdrop-blur-sm flex overflow-y-auto px-4">
+    <${motion.div} ref=${ref} tabIndex="-1" role="dialog" aria-modal="true" aria-label="Личный кабинет" onClick=${e=>e.stopPropagation()} initial=${{y:70,scale:.94,opacity:0}} animate=${{y:0,scale:1,opacity:1}} exit=${{y:40,scale:.96,opacity:0}} transition=${SP} className="m-auto w-full max-w-md border-2 border-milk rounded-2xl bg-ink hard overflow-hidden outline-none">
+      <div className="flex items-center justify-between gap-3 px-5 py-3 border-b-2 border-milk"><span className="font-display font-black text-sm">Личный кабинет</span>
+        <button onClick=${()=>setOpen(false)} aria-label="Закрыть" className="w-9 h-9 rounded-full border-2 border-milk grid place-items-center hover:bg-fire hover:text-ink transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+      <${AnimatePresence} mode="wait" initial=${false}><${motion.div} key=${step} initial=${{opacity:0,x:step==='google'?30:-30}} animate=${{opacity:1,x:0}} exit=${{opacity:0}} transition=${{duration:.18}}>${step==='google'?goog:form}<//><//>
+    <//><//>`}<//>`;
+}
+
+/* ---------- кабинет ---------- */
+function Progress({stage}){
+  return html`<div className="overflow-x-auto pb-1"><div className="relative grid grid-cols-6 min-w-[560px]">
+    <div className="absolute top-[15px] left-[8.33%] right-[8.33%] h-[3px] bg-[var(--line)]"></div>
+    <${motion.div} className="absolute top-[15px] left-[8.33%] right-[8.33%] h-[3px] bg-lime origin-left" initial=${false} animate=${{scaleX:stage/5}} transition=${SP}/>
+    ${STG.map((s,i)=>{const done=i<stage||stage===5;return html`<div key=${s} className="relative flex flex-col items-center text-center gap-2">
+      <${motion.span} animate=${{scale:i===stage&&!done?1.18:1}} transition=${SP} className=${'w-8 h-8 rounded-full grid place-items-center border-2 font-mono text-xs font-bold '+(done?'bg-lime border-lime text-ink':i===stage?'bg-fire border-fire text-ink':'bg-[#141418] border-milk/30 text-milk/50')}>${done?'✓':i+1}<//>
+      <span className=${'text-[11px] leading-tight px-1 '+(i<=stage?'text-milk':'text-milk/50')}>${s}</span></div>`})}</div></div>`;
+}
+const ACT=['Принять заявку (демо: ответ билдера)','Согласовать смету','Внести предоплату 50%',null,'Оплатить финал 50%',null];
+const SEED={id:'MS-4217',type:'Лобби',w:1200,l:1200,budget:84000,desc:'Хаб с выходами в шесть режимов и порталом-кольцом.',stage:3,
+  reports:[{k:'Блокаут',st:'ok',m:'spawn',seed:3,n:'Объёмы, высоты и входы расставлены.'},{k:'Рельеф',st:'review',m:'terra',seed:5,n:'Фьорды и склоны готовы. Ждём вашего решения.'},{k:'Детали',st:'locked',m:'lobby',seed:9,n:'Декор, свет и подсказки откроются после рельефа.'}],
+  chat:[{f:'b',t:'Рельеф готов, скриншоты ниже. Спорных мест два: набережная и мост.'}]};
+const PRIV=[['VIP',299,'/kit vip, цветной ник, 3 дома'],['Builder+',599,'WorldEdit в творческих плотах, /fly в хабе'],['Legend',1499,'Всё из прошлых + кастомная модель питомца']];
+
+function Dash({nick,initTab,onHome,onLogout}){
+  const [tab,setTab]=useState(initTab||0),[bal,setBal]=useState(250),[priv,setPriv]=useState('Игрок'),[toast,setToast]=useState(''),[used,setUsed]=useState([]),
+    [log,setLog]=useState(['[sync] '+nick+' найден на сервере, привилегия: Игрок']),[orders,setOrders]=useState([SEED]),[sel,setSel]=useState(0),
+    [draft,setDraft]=useState(''),[top,setTop]=useState(300),[promo,setPromo]=useState(''),[pmsg,setPmsg]=useState(null),
+    [f,setF]=useState({type:0,w:500,l:500,budget:'',desc:'',refs:'',files:[]}),[ferr,setFerr]=useState('');
+  const tm=useRef(0),chatEl=useRef(null),inp=useRef(null),o=orders[sel]||orders[0];
+  const say=m=>{setToast(m);clearTimeout(tm.current);tm.current=setTimeout(()=>setToast(''),2600)};
+  const upd=(i,fn)=>setOrders(os=>os.map((x,j)=>j===i?fn(x):x));
+  useEffect(()=>{chatEl.current&&(chatEl.current.scrollTop=chatEl.current.scrollHeight)},[o.chat.length,tab,sel]);
+  const approve=(r)=>{upd(sel,x=>{const rs=x.reports.map((y,k)=>k===r?{...y,st:'ok'}:(k===r+1&&y.st==='locked'?{...y,st:'review'}:y));return{...x,reports:rs,stage:rs.every(y=>y.st==='ok')?4:x.stage}});say('Этап утверждён')};
+  const fix=(r)=>{setDraft('Правка по этапу «'+o.reports[r].k+'»: ');setTimeout(()=>inp.current&&inp.current.focus(),50)};
+  const next=()=>{upd(sel,x=>{const s=x.stage+1;return{...x,stage:s,reports:s===3?x.reports.map((y,k)=>k===0?{...y,st:'review'}:y):x.reports}});say('Статус заказа обновлён')};
+  const send=()=>{const t=draft.trim();if(!t)return;const i=sel;upd(i,x=>({...x,chat:[...x.chat,{f:'me',t}]}));setDraft('');
+    setTimeout(()=>upd(i,x=>({...x,chat:[...x.chat,{f:'b',t:'Принял, учтём в ближайшем отчёте.'}]})),1100)};
+  const dl=(n)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Msbuilders demo '+o.id]));a.download=o.id+n;a.click()}catch(e){}say('Файл '+o.id+n+' подготовлен (демо)')};
+  const submit=()=>{if(f.desc.trim().length<10)return setFerr('Опишите задачу хотя бы в двух-трёх словах');if(!(+f.budget>=1000))return setFerr('Бюджет: от 1 000 ₽');
+    const n={id:'MS-'+(1000+Math.floor(Math.random()*9000)),type:TYPES[f.type],w:f.w,l:f.l,budget:+f.budget,desc:f.desc.trim(),stage:0,reports:['Блокаут','Рельеф','Детали'].map((k,i)=>({k,st:'locked',m:['spawn','terra','lobby'][i],seed:i+20,n:'Откроется после старта стройки.'})),chat:[{f:'b',t:'Заявка получена. Посмотрим референсы и вернёмся со сметой.'}]};
+    setOrders(os=>[...os,n]);setSel(orders.length);setF({type:0,w:500,l:500,budget:'',desc:'',refs:'',files:[]});setFerr('');setTab(0);say('Заявка '+n.id+' создана')};
+  const topup=()=>{setBal(b=>b+top);say('Баланс пополнен на '+fmt(top))};
+  const buy=([n,p])=>{if(bal<p)return say('Не хватает '+fmt(p-bal)+'. Пополните баланс');setBal(b=>b-p);setPriv(n);setLog(l=>['[sync] /lp user '+nick+' parent set '+n.toLowerCase()+'  ✓ выдано',...l]);say('Привилегия '+n+' выдана на сервер')};
+  const code=()=>{const c=promo.trim().toUpperCase();const P={BUILD50:50,MSB2026:150};if(used.includes(c))return setPmsg(['err','Этот промокод уже использован']);if(!P[c])return setPmsg(['err','Промокод не найден']);setUsed(u=>[...u,c]);setBal(b=>b+P[c]);setPmsg(['ok','Начислено '+fmt(P[c])]);setPromo('')};
+  const TABS=['Мои заказы и стройка','Заказать постройку','Профиль игрока (Сервер)'];
+  const pay=o.budget/2;
+  const orderView=html`<div className="flex flex-col gap-5">
+    <div className="flex flex-wrap gap-2" role="group" aria-label="Заказы">${orders.map((x,i)=>html`<button key=${x.id} onClick=${()=>setSel(i)} aria-pressed=${sel===i} className="chip font-mono">${x.id} · ${x.type}</button>`)}</div>
+    <div className=${CARD+' p-5 md:p-6 hard'}>
+      <div className="flex flex-wrap items-start justify-between gap-4 mb-6"><div><p className="font-mono text-xs text-milk/50">активный заказ ${o.id}</p><h2 className="font-display font-black text-2xl md:text-3xl mt-1">${o.type} ${o.w}×${o.l}</h2><p className="text-sm text-milk/70 mt-2 max-w-lg">${o.desc}</p></div>
+        <div className="font-mono text-sm text-right"><p className="text-milk/50">стоимость</p><p className="text-lime text-xl font-semibold">${fmt(o.budget)}</p></div></div>
+      <${Progress} stage=${o.stage}/>
+      <div className="grid sm:grid-cols-2 gap-3 mt-6 font-mono text-xs">${[['Предоплата 50%',o.stage>=3],['Финал 50%',o.stage>=5]].map(([t,ok])=>html`<div key=${t} className=${'rounded-xl border px-4 py-3 flex justify-between '+(ok?'border-lime text-lime':'border-[var(--line)] text-milk/60')}><span>${t}: ${fmt(pay)}</span><span>${ok?'оплачено':'ожидает'}</span></div>`)}</div>
+      ${ACT[o.stage]&&html`<div className="mt-5"><${Btn} v=${o.stage===4?'fire':'lime'} onClick=${next}>${ACT[o.stage]}<//></div>`}
+    </div>
+    <div className=${CARD+' p-5 md:p-6'}><h3 className="font-display font-black text-lg">Отчёты билдеров</h3><p className="text-sm text-milk/60 mt-1">Этапы открываются по очереди. Следующий начнётся после вашего утверждения.</p>
+      <div className="grid md:grid-cols-3 gap-4 mt-5">${o.reports.map((r,i)=>html`<div key=${r.k} className=${'rounded-xl border overflow-hidden flex flex-col '+(r.st==='review'?'border-fire':'border-[var(--line)]')}>
+        <div className="relative aspect-[16/10] bg-ink"><div className=${r.st==='locked'?'opacity-20':''}><${Plan} seed=${r.seed} mode=${r.m}/></div>
+          <span className=${'absolute top-2 left-2 font-mono text-[11px] px-2 py-1 '+(r.st==='ok'?'bg-lime text-ink':r.st==='review'?'bg-fire text-ink':'bg-ink border border-milk/40 text-milk/60')}>${r.st==='ok'?'утверждено':r.st==='review'?'ждёт вас':'закрыто'}</span></div>
+        <div className="p-4 flex flex-col gap-3 flex-1"><div><p className="font-display font-black">${r.k}</p><p className="text-xs text-milk/60 mt-1">${r.n}</p></div>
+          ${r.st==='review'&&html`<div className="flex flex-wrap gap-2 mt-auto"><${Btn} arrow=${false} cls=${SM} onClick=${()=>approve(i)}>Утвердить этап<//><button className="chip !py-2 !text-xs" onClick=${()=>fix(i)}>Написать правку</button></div>`}</div></div>`)}</div></div>
+    <div className="grid lg:grid-cols-3 gap-5">
+      <div className=${CARD+' p-5 lg:col-span-2 flex flex-col'}><h3 className="font-display font-black text-lg">Чат с билдером</h3>
+        <div ref=${chatEl} className="mt-4 h-56 overflow-y-auto flex flex-col gap-2 pr-1">${o.chat.map((m,i)=>html`<${motion.p} key=${i} initial=${{opacity:0,y:8}} animate=${{opacity:1,y:0}} className=${'max-w-[85%] text-sm px-4 py-2.5 rounded-2xl '+(m.f==='me'?'self-end bg-lime text-ink rounded-br-sm':'self-start bg-milk/10 rounded-bl-sm')}>${m.t}<//>`)}</div>
+        <div className="flex gap-2 mt-4"><input ref=${inp} value=${draft} onChange=${e=>setDraft(e.target.value)} onKeyDown=${e=>e.key==='Enter'&&send()} placeholder="Сообщение билдеру" className=${INP+' !rounded-full px-4'}/><${Btn} arrow=${false} cls="px-5 py-2 text-sm" onClick=${send}>Отправить<//></div></div>
+      <div className=${CARD+' p-5 flex flex-col gap-3'}><h3 className="font-display font-black text-lg">Передача карты</h3>
+        <p className="text-sm text-milk/60">${o.stage>=5?'Заказ оплачен полностью. Файлы доступны.':'Файлы откроются после оплаты финальных 50%.'}</p>
+        ${[['.zip','Архив мира'],['.schem','Схематика']].map(([e,t])=>o.stage>=5?html`<${Btn} key=${e} v="ghost" arrow=${false} cls="px-5 py-3 text-sm justify-between w-full" onClick=${()=>dl(e)}>${t}<span className="font-mono text-xs">${e}</span><//>`:html`<button key=${e} disabled className="rounded-full border-2 border-milk/20 text-milk/30 px-5 py-3 text-sm font-bold flex justify-between cursor-not-allowed"><span>${t}</span><span className="font-mono text-xs">${e}</span></button>`)}</div>
+    </div></div>`;
+  const orderForm=html`<div className="grid lg:grid-cols-5 gap-5"><div className=${CARD+' p-5 md:p-6 lg:col-span-3 flex flex-col gap-5'}>
+    <h2 className="font-display font-black text-2xl">Новая заявка</h2>
+    <div><span className=${LAB}>$ тип постройки</span><div className="flex flex-wrap gap-2">${TYPES.map((t,i)=>html`<button key=${t} className="chip" aria-pressed=${f.type===i} onClick=${()=>setF({...f,type:i})}>${t}</button>`)}</div></div>
+    <div className="grid grid-cols-2 gap-4"><${Fld} l="$ ширина, блоков"><input type="number" min="50" value=${f.w} onChange=${e=>setF({...f,w:+e.target.value})} className=${INP}/><//><${Fld} l="$ длина, блоков"><input type="number" min="50" value=${f.l} onChange=${e=>setF({...f,l:+e.target.value})} className=${INP}/><//></div>
+    <${Fld} l="$ бюджет, ₽"><input type="number" placeholder="например 60000" value=${f.budget} onChange=${e=>setF({...f,budget:e.target.value})} className=${INP}/><//>
+    <${Fld} l="$ описание задачи"><textarea rows="4" value=${f.desc} onChange=${e=>setF({...f,desc:e.target.value})} placeholder="Лобби в стиле космической станции, шесть шлюзов в режимы, обзорная палуба" className=${INP}></textarea><//>
+    <${Fld} l="$ референсы: ссылки по одной на строку"><textarea rows="2" value=${f.refs} onChange=${e=>setF({...f,refs:e.target.value})} className=${INP}></textarea><//>
+    <label className="flex flex-wrap items-center gap-3 rounded-xl border-2 border-dashed border-milk/30 hover:border-lime px-4 py-3 text-sm cursor-pointer transition-colors"><span className="font-bold">Прикрепить скриншоты</span><span className="font-mono text-xs text-milk/60">${f.files.length?f.files.join(', '):'png, jpg, до 10 файлов'}</span><input type="file" multiple accept="image/*" className="sr-only" onChange=${e=>setF({...f,files:[...e.target.files].map(x=>x.name).slice(0,10)})}/></label>
+    ${ferr&&html`<p role="alert" className="font-mono text-xs text-fire">${ferr}</p>`}
+    <div><${Btn} onClick=${submit}>Отправить заявку<//></div></div>
+    <div className=${CARD+' p-5 md:p-6 lg:col-span-2 self-start'}><h3 className="font-display font-black text-lg">Что будет дальше</h3><ol className="mt-4 flex flex-col gap-3 text-sm text-milk/75">${['Заявка попадёт в список ваших заказов','Билдеры согласуют детали и смету','Вы вносите 50%, мы начинаем стройку','Принимаете этапы, платите остаток и скачиваете карту'].map((t,i)=>html`<li key=${t} className="flex gap-3"><span className="font-mono text-lime">${i+1}</span>${t}</li>`)}</ol></div></div>`;
+  const profile=html`<div className="flex flex-col gap-5">
+    <div className="grid sm:grid-cols-3 gap-4">${[['Наиграно','128 ч'],['Привилегия',priv],['Баланс',fmt(bal)]].map(([l,v],i)=>html`<div key=${l} className=${CARD+' p-5'}><p className="font-mono text-xs text-milk/50">${l}</p><${motion.p} key=${v} initial=${{y:-10,opacity:0}} animate=${{y:0,opacity:1}} className=${'font-display font-black text-2xl mt-2 '+(i===1?'text-fire':i===2?'text-lime':'')}>${v}<//></div>`)}</div>
+    <div className="grid lg:grid-cols-2 gap-5">
+      <div className=${CARD+' p-5 flex flex-col gap-4'}><h3 className="font-display font-black text-lg">Пополнить баланс</h3>
+        <div className="flex flex-wrap gap-2">${[100,300,500,1000].map(v=>html`<button key=${v} className="chip" aria-pressed=${top===v} onClick=${()=>setTop(v)}>${v} ₽</button>`)}</div>
+        <div><${Btn} v="fire" onClick=${topup}>Пополнить на ${top} ₽<//></div>
+        <div className="border-t border-[var(--line)] pt-4"><span className=${LAB}>$ промокод (попробуйте BUILD50)</span><div className="flex gap-2"><input value=${promo} onChange=${e=>{setPromo(e.target.value);setPmsg(null)}} onKeyDown=${e=>e.key==='Enter'&&code()} className=${INP+' !rounded-full px-4 uppercase'}/><${Btn} v="ghost" arrow=${false} cls="px-5 py-2 text-sm" onClick=${code}>Применить<//></div>
+          ${pmsg&&html`<p role="status" className=${'font-mono text-xs mt-2 '+(pmsg[0]==='ok'?'text-lime':'text-fire')}>${pmsg[1]}</p>`}</div></div>
+      <div className=${CARD+' p-5 flex flex-col gap-3'}><h3 className="font-display font-black text-lg">Донат и привилегии</h3>
+        ${PRIV.map(p=>html`<div key=${p[0]} className=${'flex items-center justify-between gap-3 rounded-xl border px-4 py-3 '+(priv===p[0]?'border-lime':'border-[var(--line)]')}><div className="min-w-0"><p className="font-bold">${p[0]}</p><p className="text-xs text-milk/60">${p[2]}</p></div>${priv===p[0]?html`<span className="font-mono text-xs text-lime">активна</span>`:html`<button onClick=${()=>buy(p)} className="chip shrink-0 !py-1.5 !text-xs">${fmt(p[1])}</button>`}</div>`)}</div></div>
+    <div className=${CARD+' p-5'}><p className="font-mono text-xs text-milk/50 mb-2">консоль сервера</p><div className="font-mono text-xs flex flex-col gap-1 max-h-32 overflow-y-auto">${log.map((l,i)=>html`<${motion.p} key=${l+i} initial=${{opacity:0,x:-8}} animate=${{opacity:1,x:0}} className=${i===0?'text-lime':'text-milk/60'}>${l}<//>`)}</div></div></div>`;
+  const body=[orderView,orderForm,profile];
+  return html`<div className="min-h-screen px-4 md:px-8 py-5 grid lg:grid-cols-[280px_1fr] gap-5 items-start">
+    <aside className="lg:sticky lg:top-5 flex flex-col gap-4">
+      <div className=${CARD+' p-4 flex flex-col gap-4'}>
+        <div className="flex items-center gap-3"><${Head} nick=${nick} s=${60}/><div className="min-w-0"><p className="font-display font-black truncate">${nick}</p><p className="font-mono text-xs mt-1"><span className="bg-lime text-ink px-1.5 py-0.5">${priv}</span> <span className="text-milk/70 ml-1">${fmt(bal)}</span></p></div></div>
+        <${Btn} arrow=${false} cls="px-5 py-3 justify-center w-full" onClick=${()=>setTab(1)}>+ Новый заказ<//></div>
+      <nav className=${CARD+' p-2 flex lg:flex-col gap-1 overflow-x-auto'} role="tablist">${TABS.map((t,i)=>html`<button key=${t} role="tab" aria-selected=${tab===i} onClick=${()=>setTab(i)} className=${'relative text-left px-4 py-3 rounded-xl text-sm font-bold whitespace-nowrap '+(tab===i?'text-ink':'text-milk/80 hover:text-milk')}>${tab===i&&html`<${motion.span} layoutId="dtab" transition=${SP} className="absolute inset-0 rounded-xl bg-lime"/>`}<span className="relative">${t}</span></button>`)}</nav>
+      <div className="flex lg:flex-col gap-2 flex-wrap"><${Btn} v="ghost" arrow=${false} cls="px-5 py-3 justify-center" onClick=${onHome}>← Вернуться на главную<//><button onClick=${onLogout} className="font-mono text-xs text-milk/50 hover:text-fire px-2 py-2 text-left">выйти из аккаунта</button></div>
+    </aside>
+    <main className="min-w-0"><${AnimatePresence} mode="wait" initial=${false}><${motion.div} key=${tab} initial=${{opacity:0,y:16}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:-8}} transition=${{duration:.18}}>${body[tab]}<//><//></main>
+    <${AnimatePresence}>${toast&&html`<${motion.div} key=${toast} initial=${{y:30,opacity:0}} animate=${{y:0,opacity:1}} exit=${{y:20,opacity:0}} role="status" style=${{bottom:'calc(env(safe-area-inset-bottom,0px) + 64px)'}} className="fixed left-1/2 -translate-x-1/2 z-[80] bg-lime text-ink font-mono text-xs font-semibold px-4 py-2.5 rounded-full">${toast}<//>`}<//>
+  </div>`;
+}
+
+/* финальный CTA */
+const Final=()=>html`<section id="order" style=${{backgroundColor:'#FF4D00',color:'#0D0D0F'}} className="border-y-2 border-milk px-4 md:px-8 py-16 md:py-20">
+  <h2 style=${{color:'#0D0D0F'}} className="font-display font-black uppercase leading-[.95] tracking-tight text-[clamp(2.2rem,8vw,7rem)]">Есть идея<br/>для карты?</h2>
+  <div className="mt-8 flex flex-wrap items-center gap-6">
+    <${Btn} v="dark" cls="px-9 py-5 text-lg" onClick=${()=>openTerminal(0)}>Перейти в кабинет и заказать<//>
+    <p className="font-mono text-sm font-semibold max-w-xs">Предоплата 50%, остальные 50% при передаче карты.</p>
+  </div>
+</section>`;
+const Footer=()=>html`<footer className="px-4 md:px-8 pt-12 pb-24 flex flex-wrap justify-between gap-4 font-mono text-xs text-milk/60"><span>Msbuilders, студия строительства в Minecraft</span><span>${IP}</span><span>Не аффилирована с Mojang и Microsoft</span></footer>`;
+
+function App(){
+  const [scr,setScr]=useState('home'),[user,setUser]=useState(null),[t0,setT0]=useState(0);
+  const toCab=(n,t)=>{setUser(u=>n||u||'Steve_Builder');setT0(t||0);setScr('cab');scrollTo(0,0)};
+  const home=()=>{setScr('home');scrollTo(0,0)};
+  return html`<${React.Fragment}>
+    <${AnimatePresence} mode="wait" initial=${false}>${scr==='home'
+      ?html`<${motion.div} key="h" exit=${{opacity:0}} transition=${{duration:.15}}><${Header}/><${Rail}/><${Hud}/><main><${Hero}/><${Marquee}/><${Works}/><${Process}/><${Server}/><${Final}/></main><${Footer}/><//>`
+      :html`<${motion.div} key=${'c'+t0} initial=${{opacity:0,y:20}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:.2}}><${Dash} nick=${user} initTab=${t0} onHome=${home} onLogout=${()=>{setUser(null);home()}}/><//>`}<//>
+    <${AuthModal} logged=${!!user} onAuth=${toCab}/>
+    <div style=${{bottom:'calc(env(safe-area-inset-bottom,0px) + 12px)'}} className="fixed right-3 z-[70] flex gap-1 p-1 rounded-full bg-ink border border-milk/40 font-mono text-[11px]" role="group" aria-label="Экран макета">${[['home','Главная'],['cab','Кабинет']].map(([k,t])=>html`<button key=${k} aria-pressed=${scr===k} onClick=${()=>k==='home'?home():toCab(null,0)} className=${'px-3 py-1.5 rounded-full '+(scr===k?'bg-lime text-ink':'text-milk/70 hover:text-milk')}>${t}</button>`)}</div>
+  <//>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 </script>
 </body>
 </html>
