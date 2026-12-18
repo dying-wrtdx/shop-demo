@@ -1,662 +1,221 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<title>Msbuilders — студия строительства в Minecraft и игровой сервер</title>
-<meta name="claude:search" content="Многостраничный сайт студии строительства в Minecraft Msbuilders и её игрового сервера. Фиксированная верхняя навигация, главная, архив построек с фильтрами и карточками кейсов, игровой портал с IP сервера, режимами и привилегиями, терминальный мессенджер с тикетами, страница о команде и личный кабинет заказчика. Тёмный неообрутализм с чертёжной сеткой, похоже на геймдев-портфолио.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700&family=Unbounded:wght@600;900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>tailwind.config={theme:{extend:{colors:{ink:'#16171B',panel:'#1F2127',milk:'#F3F4F6',mute:'#9CA3AF',gold:'#FBBF24',fire:'#F97316'},fontFamily:{display:['Unbounded','Impact','sans-serif'],body:['Manrope','system-ui','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']}}}}</script>
-<style>
-:root{--ink:#16171B;--panel:#1F2127;--milk:#F3F4F6;--mute:#9CA3AF;--gold:#FBBF24;--fire:#F97316;--line:rgba(255,255,255,.08);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);background:var(--ink)}
-body{margin:0;background:var(--ink);color:var(--milk);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
-.bp{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px,32px 32px,160px 160px,160px 160px;-webkit-mask-image:radial-gradient(ellipse at center,#000 18%,transparent 74%);mask-image:radial-gradient(ellipse at center,#000 18%,transparent 74%)}
-#root{position:relative;z-index:1}
-.stroke{-webkit-text-stroke:2px var(--milk);color:transparent}
-.ghost{-webkit-text-stroke:1px rgba(243,244,246,.2);color:transparent}
-.hard{box-shadow:0 12px 32px -14px rgba(0,0,0,.55)}.hard-f{box-shadow:0 12px 32px -14px rgba(0,0,0,.45)}
-.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:.6rem;border-radius:9999px;border:2px solid var(--milk);font-weight:700;white-space:nowrap;cursor:pointer;transition:color .25s}
-.btn::before{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);width:0;aspect-ratio:1;border-radius:50%;background:var(--fill);transform:translate(-50%,-50%);transition:width .55s cubic-bezier(.3,1.1,.5,1);z-index:-1}
-.btn:hover::before,.btn:focus-visible::before{width:320%}
-.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .7s;z-index:-1}
-.btn:hover::after{left:130%}
-.btn .ar{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.btn:hover .ar{transform:translateX(6px)}
-.chip{border:2px solid var(--milk);border-radius:9999px;padding:.4rem .9rem;font-weight:700;font-size:.85rem;transition:background .2s,color .2s}
-.chip[aria-pressed=true]{background:var(--gold);color:var(--ink)}
-.mq{display:flex;width:max-content;animation:mq 30s linear infinite}.mq.rev{animation-direction:reverse;animation-duration:36s}
-.mqw:hover .mq{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
-@keyframes pulse{50%{opacity:.25}}.live{animation:pulse 1.4s infinite}
-.card .det{transform:translateY(101%);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.card:hover .det,.card.open .det,.card:focus-visible .det{transform:none}
-.card svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.card:hover svg{transform:scale(1.06)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-::selection{background:var(--gold);color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.btn::before,.btn::after,.btn .ar{transition:none}.mq,.live{animation:none}html{scroll-behavior:auto}.card .det,.card svg{transition:none}}
-</style>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <title>Msbuilders — платформа Minecraft-строителей</title>
+
+  <meta
+    name="description"
+    content="Каталог Minecraft-строителей, готовые карты, схематики, портфолио студии Msbuilders и игровой сервер play.msbuilders.ru."
+  >
+
+  <meta name="theme-color" content="#19191D">
+
+  <meta property="og:title" content="Msbuilders">
+  <meta
+    property="og:description"
+    content="Строители, готовые карты и игровой сервер Minecraft."
+  >
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFDB51'/%3E%3Cpath d='M10 50V14H20L32 30L44 14H54V50H44V30L32 44L20 30V50Z' fill='%2319191D'/%3E%3C/svg%3E"
+  >
+
+  <link rel="stylesheet" href="./style.css">
+
+  <script src="./script.js" defer></script>
 </head>
+
 <body>
-<div class="bp"></div>
-<div id="root"></div>
-<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/framer-motion@10.18.0/dist/framer-motion.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
-<script>
-const {motion,AnimatePresence,useMotionValue,useSpring,useTransform,useScroll,useReducedMotion}=Motion;
-const {useState,useEffect,useRef,useMemo}=React;
-const html=htm.bind(React.createElement);
-const IP='play.msbuilders.ru';           // замените на реальный адрес сервера
-const ACCOUNT_URL='#cabinet';             // замените на ссылку входа в кабинет
-const SP={type:'spring',stiffness:260,damping:18};
 
-/* ---------- примитивы ---------- */
-function Magnetic({children,strength=.35}){
-  const ref=useRef(null),rm=useReducedMotion();
-  const x=useMotionValue(0),y=useMotionValue(0);
-  const sx=useSpring(x,{stiffness:220,damping:14,mass:.4}),sy=useSpring(y,{stiffness:220,damping:14,mass:.4});
-  const move=e=>{if(rm)return;const r=ref.current.getBoundingClientRect();x.set((e.clientX-r.left-r.width/2)*strength);y.set((e.clientY-r.top-r.height/2)*strength)};
-  const leave=()=>{x.set(0);y.set(0)};
-  return html`<${motion.div} ref=${ref} onMouseMove=${move} onMouseLeave=${leave} style=${{x:sx,y:sy,display:'inline-block'}}>${children}<//>`;
-}
-/* кнопка: магнитный сдвиг + заливка от курсора + блик + сдвиг стрелки (по мотивам Fillable / Arrow Fill / Shiny с 21st) */
-function Btn({href,onClick,v='gold',arrow=true,cls='px-7 py-4',children}){
-  const set=e=>{const r=e.currentTarget.getBoundingClientRect(),t=e.currentTarget.style;t.setProperty('--x',e.clientX-r.left+'px');t.setProperty('--y',e.clientY-r.top+'px')};
-  const V={gold:'bg-gold text-ink [--fill:#F97316]',fire:'bg-fire text-ink [--fill:#FBBF24]',ghost:'bg-ink/40 text-milk hover:text-ink [--fill:#F3F4F6]',dark:'bg-ink text-milk hover:text-ink [--fill:#FBBF24]'};
-  const T=href?motion.a:motion.button;
-  return html`<${Magnetic} strength=${.3}><${T} href=${href} onClick=${onClick} onMouseMove=${set} whileTap=${{scale:.94}} transition=${SP} className=${'btn '+V[v]+' '+cls}>${children}${arrow&&html`<svg className="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`}<//><//>`;
-}
-function openTerminal(i){dispatchEvent(new CustomEvent('term',{detail:i}))}
-const Line=({children,delay=0,cls=''})=>html`<span className="block overflow-hidden pb-[.1em] -mb-[.1em]"><${motion.span} className=${'block '+cls} initial=${{y:'115%',rotate:4}} animate=${{y:0,rotate:0}} transition=${{type:'spring',stiffness:120,damping:16,delay}}>${children}<//></span>`;
-const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  <div class="blueprint" aria-hidden="true"></div>
 
-/* вид сверху: «чертёж» постройки из клеток */
-function Plan({seed,mode,cols=24,rows=14}){
-  const cells=useMemo(()=>{const r=rnd(seed),o=[];
-    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-      const dx=x-cols/2,dy=y-rows/2,d=Math.hypot(dx,dy*1.7);let v;
-      if(mode==='lobby')v=Math.abs(Math.sin(d*.85+seed));
-      else if(mode==='spawn')v=Math.abs(d-5)<1.1?1:r()*.3;
-      else if(mode==='dungeon')v=((x%4==0||y%3==0)&&r()>.28)?1:r()*.15;
-      else if(mode==='terra')v=(Math.sin(x*.5+seed)+Math.cos(y*.7+seed*2)+Math.sin((x+y)*.3))/3+.5;
-      else v=Math.hypot(dx-3*Math.sin(seed),dy)<4?r():r()*.12;
-      o.push([x,y,v])}
-    return o},[seed,mode]);
-  return html`<svg viewBox=${'0 0 '+cols+' '+rows} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full" aria-hidden="true">${cells.map(([x,y,v])=>html`<rect key=${x+'-'+y} x=${x+.05} y=${y+.05} width=".9" height=".9" fill=${v>.84?'#FBBF24':v>.64?'#F97316':'#F3F4F6'} opacity=${v>.64?.85:.05+v*.2}/>`)}</svg>`;
-}
+  <!-- HEADER -->
 
-/* ---------- HUD, навигация ---------- */
-function Hud(){
-  const [p,setP]=useState({x:0,y:320,z:0});
-  useEffect(()=>{let mx=.5,mz=.5,raf=0;
-    const f=()=>{raf=0;const sc=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);setP({x:Math.round(mx*2000-1000),y:Math.round(320-sc*256),z:Math.round(mz*2000-1000)})};
-    const q=()=>{if(!raf)raf=requestAnimationFrame(f)};
-    const m=e=>{mx=e.clientX/innerWidth;mz=e.clientY/innerHeight;q()};
-    addEventListener('mousemove',m);addEventListener('scroll',q,{passive:true});q();
-    return()=>{removeEventListener('mousemove',m);removeEventListener('scroll',q)}},[]);
-  return html`<div aria-hidden="true" style=${{bottom:'calc(env(safe-area-inset-bottom,0px) + 12px)'}} className="fixed left-3 z-50 font-mono text-[11px] bg-panel border border-white/[0.08] rounded-lg text-gold px-2 py-1 tabular-nums">X ${p.x} Y ${p.y} Z ${p.z}</div>`;
-}
-const NAV=[['works','Работы',320],['process','Сделка',224],['server','Сервер',128],['order','Заказ',64]];
-function Rail(){
-  const [a,setA]=useState('works');
-  useEffect(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&setA(e.target.id)),{rootMargin:'-45% 0px -45% 0px'});
-    NAV.forEach(([id])=>{const el=document.getElementById(id);el&&io.observe(el)});return()=>io.disconnect()},[]);
-  return html`<nav aria-label="Разделы" className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-3 items-end font-mono text-[11px]">
-    ${NAV.map(([id,t,y])=>html`<a key=${id} href=${'#'+id} className=${'flex items-center gap-2 transition-colors '+(a===id?'text-gold':'text-mute hover:text-milk')}>
-      <span>${t}</span><span className="tabular-nums">Y${y}</span>
-      <${motion.span} animate=${{width:a===id?28:8,backgroundColor:a===id?'#FBBF24':'rgba(243,244,246,.4)'}} transition=${SP} className="h-[2px] block"/></a>`)}
-  </nav>`;
-}
+  <header class="site-header">
 
-/* ---------- сервер: онлайн и копирование IP ---------- */
-function Online(){
-  const [s,setS]=useState({n:47,h:Array.from({length:28},(_,i)=>38+Math.round(10*Math.sin(i/3)+(i*7%5)))});
-  useEffect(()=>{const t=setInterval(()=>setS(o=>{const n=Math.max(30,Math.min(72,o.n+Math.round(Math.random()*6-3)));return{n,h:[...o.h.slice(1),n]}}),2600);return()=>clearInterval(t)},[]);
-  return html`<div className="rounded-xl border border-white/[0.08] bg-panel hard p-5 w-full max-w-sm">
-    <div className="flex items-center justify-between font-mono text-xs text-mute"><span className="flex items-center gap-2"><i className="live w-2 h-2 bg-gold inline-block"></i>сервер онлайн</span><span>ping 23 мс</span></div>
-    <div className="flex items-end gap-3 mt-3"><${motion.span} key=${s.n} initial=${{y:-14,opacity:0}} animate=${{y:0,opacity:1}} transition=${SP} className="font-display font-black text-7xl leading-none tabular-nums text-gold">${s.n}<//><span className="pb-2 text-sm text-mute">игроков<br/>из 100</span></div>
-    <div className="flex items-end gap-[3px] h-10 mt-4" aria-hidden="true">${s.h.map((v,i)=>html`<${motion.i} key=${i} layout animate=${{height:(v-20)/52*100+'%'}} className=${'flex-1 '+(i===s.h.length-1?'bg-fire':'bg-milk/35')}/>`)}</div>
-    <div className="mt-4"><${IpCopy}/></div>
-  </div>`;
-}
-function IpCopy(){
-  const [d,setD]=useState(0);
-  const copy=async()=>{try{await navigator.clipboard.writeText(IP)}catch(e){try{const t=document.createElement('textarea');t.value=IP;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}catch(_){}}
-    setD(n=>n+1);setTimeout(()=>setD(0),1800)};
-  return html`<div className="relative">
-    <${motion.button} onClick=${copy} whileHover=${{scale:1.03}} whileTap=${{scale:.92}} transition=${SP} aria-live="polite" className=${'w-full flex items-center justify-between gap-3 border-2 border-milk rounded-xl px-4 py-3 font-mono text-sm '+(d?'bg-gold text-ink':'bg-milk text-ink')}>
-      <span>${IP}</span>
-      <${AnimatePresence} mode="wait" initial=${false}><${motion.span} key=${d?'ok':'cp'} initial=${{y:10,opacity:0}} animate=${{y:0,opacity:1}} exit=${{y:-10,opacity:0}} transition=${{duration:.12}} className="font-bold">${d?'Скопировано':'Копировать'}<//><//>
-    <//>
-    ${d>0&&Array.from({length:10}).map((_,i)=>{const a=i/10*6.283;return html`<${motion.i} key=${d+'-'+i} initial=${{x:0,y:0,opacity:1,scale:1}} animate=${{x:Math.cos(a)*70,y:Math.sin(a)*46,opacity:0,rotate:180,scale:.4}} transition=${{duration:.7,ease:'easeOut'}} className=${'absolute left-1/2 top-1/2 w-2.5 h-2.5 pointer-events-none '+(i%2?'bg-fire':'bg-gold')}/>`})}
-  </div>`;
-}
+    <div class="header-inner">
 
-/* ---------- блоки страницы ---------- */
-function Hero(){
-  return html`<section id="top" className="relative pt-32 md:pt-40 pb-16 px-4 md:px-8 overflow-hidden">
-    <div className="relative inline-flex items-center gap-2.5 font-mono text-xs font-semibold border border-white/15 rounded-full px-4 py-2 mb-6"><i className="live w-2 h-2 rounded-full bg-gold inline-block"></i>[ MINECRAFT BUILD STUDIO & SERVER ]</div>
-    <h1 className="relative font-display font-black uppercase leading-[.95] tracking-tight text-[clamp(2.1rem,8.2vw,7.6rem)]">
-      <${Line}>Строим<//>
-      <${Line} delay=${.1} cls="text-fire">карты, где<//>
-      <${Line} delay=${.2} cls="text-gold">хочется жить<//>
-    </h1>
-    <div className="relative mt-12 grid lg:grid-cols-12 gap-10 items-end">
-      <div className="lg:col-span-7">
-        <p className="text-lg md:text-xl max-w-xl leading-relaxed text-milk/85">Msbuilders — студия строительства в Minecraft. Делаем лобби, спавны, данжи, терраформинг и кастомные модели для серверов: от чертежа до сдачи в игре. И держим собственный сервер, где всё это можно потрогать.</p>
-        <div className="flex flex-wrap gap-4 mt-8">
-          <${Btn} onClick=${()=>openTerminal(1)}>Заказать карту<//>
-          <${Btn} v="ghost" href="#works">Смотреть работы<//>
+      <a class="brand" href="#home">
+
+        <span class="brand-symbol">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 27V5H9L16 15L23 5H29V27H23V15L16 24L9 15V27Z"
+            />
+          </svg>
+        </span>
+
+        <span>Msbuilders</span>
+
+      </a>
+
+      <nav
+        id="navigation"
+        class="navigation"
+        aria-label="Главная навигация"
+      ></nav>
+
+      <div class="header-actions">
+
+        <button
+          class="button yellow account-button"
+          id="accountButton"
+          data-action="profile"
+        >
+          Войти
+        </button>
+
+        <button
+          class="menu-button"
+          id="menuButton"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Открыть меню"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- MAIN APPLICATION -->
+
+  <main id="app" class="app"></main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+
+          <a class="brand" href="#home">
+            <span class="brand-symbol">M</span>
+            Msbuilders
+          </a>
+
+          <p class="footer-description">
+            Строим миры, в которые хочется возвращаться.
+          </p>
+
         </div>
-      </div>
-      <div className="lg:col-span-5 lg:justify-self-end w-full flex lg:justify-end"><${Online}/></div>
-    </div>
-  </section>`;
-}
-const WORDS=['Лобби','Спавны','Данжи','Терраформинг','Кастомные модели','Арены','Мини-игры'];
-function Strip({rev,cls}){
-  const row=[...WORDS,...WORDS].map((w,i)=>html`<span key=${i} className="flex items-center gap-8 pr-8 font-display font-black text-2xl md:text-4xl whitespace-nowrap">${w}<i className="w-4 h-4 bg-current inline-block rotate-45"></i></span>`);
-  return html`<div className=${'mqw overflow-hidden border-y border-white/10 py-3 '+cls}><div className=${'mq '+(rev?'rev':'')}><div className="flex">${row}</div><div className="flex" aria-hidden="true">${row}</div></div></div>`;
-}
-const Marquee=()=>html`<section aria-label="Направления работы" className="relative py-10 -rotate-1"><${Strip} cls="bg-gold text-ink"/><div className="rotate-[2.5deg] -mt-1"><${Strip} rev=${true} cls="bg-fire text-ink"/></div></section>`;
 
-const WORKS=[
- {t:'Хаб «Нулевой меридиан»',c:'lobby',s:'1200×1200',xyz:'0 / 96 / 0',h:'210 ч',n:'Лобби с выходами в шесть режимов, портал-кольцо и ночной цикл.'},
- {t:'Спавн «Шов»',c:'spawn',s:'600×600',xyz:'−312 / 72 / 148',h:'96 ч',n:'Спавн на разломе: два яруса, торговая площадь, лифт в шахту.'},
- {t:'Данж «Глубокая смена»',c:'dungeon',s:'400×400×120',xyz:'1840 / 12 / −906',h:'320 ч',n:'Шахтный данж с пятью залами и боссом на кастомной модели.'},
- {t:'Архипелаг «Стекло»',c:'terra',s:'2000×2000',xyz:'−1024 / 64 / 512',h:'540 ч',n:'Терраформинг без следов генератора: фьорды, атоллы, скальные арки.'},
- {t:'Бестиарий v2',c:'models',s:'48 моделей',xyz:'ресурспак',h:'180 ч',n:'Кастомные мобы и предметы под ваш ресурспак, с анимациями.'},
- {t:'Станция «Орбита»',c:'lobby',s:'800×800',xyz:'0 / 240 / 0',h:'160 ч',n:'Лобби на орбите: шлюзы режимов и обзорная палуба.'},
- {t:'Катакомбы Ржавого Короля',c:'dungeon',s:'600×600×80',xyz:'−700 / 8 / 1200',h:'260 ч',n:'Линейный данж на 40 минут с тремя ветками и секретной комнатой.'},
- {t:'Каньон «Медный»',c:'terra',s:'1500×1500',xyz:'900 / 70 / −300',h:'380 ч',n:'Каньон с рекой, мостами и стоянками для ролевых серверов.'}];
-const FILT=[['all','Все'],['lobby','Лобби'],['spawn','Спавны'],['dungeon','Данжи'],['terra','Терраформинг'],['models','Модели']];
-const SPAN=['md:col-span-7','md:col-span-5','md:col-span-5','md:col-span-7','md:col-span-4','md:col-span-8','md:col-span-8','md:col-span-4'];
-function Card({w,i}){
-  const rx=useMotionValue(0),ry=useMotionValue(0),sx=useSpring(rx,{stiffness:200,damping:15}),sy=useSpring(ry,{stiffness:200,damping:15});
-  const [open,setOpen]=useState(false);
-  const mv=e=>{const r=e.currentTarget.getBoundingClientRect();ry.set(((e.clientX-r.left)/r.width-.5)*9);rx.set(-((e.clientY-r.top)/r.height-.5)*9)};
-  const lab=FILT.find(f=>f[0]===w.c)[1];
-  return html`<${motion.article} layout initial=${{opacity:0,scale:.9}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.88}} transition=${{type:'spring',stiffness:260,damping:24}}
-    tabIndex="0" aria-expanded=${open} onClick=${()=>setOpen(!open)} onKeyDown=${e=>(e.key==='Enter'||e.key===' ')&&(e.preventDefault(),setOpen(!open))}
-    onMouseMove=${mv} onMouseLeave=${()=>{rx.set(0);ry.set(0)}} style=${{rotateX:sx,rotateY:sy,transformPerspective:900}}
-    className=${'card relative overflow-hidden rounded-xl border border-white/[0.08] bg-panel min-h-[360px] md:min-h-[430px] cursor-pointer col-span-12 '+SPAN[i%8]+(open?' open':'')}>
-    <${Plan} seed=${w.t.length*7+i} mode=${w.c}/>
-    <div className="absolute inset-x-0 top-0 flex justify-between p-3 font-mono text-[11px]"><span className="bg-panel rounded-md px-2 py-1 border border-white/10">${lab}</span><span className="bg-gold text-ink rounded-md px-2 py-1 font-semibold">${w.s}</span></div>
-    <div className="absolute inset-x-0 bottom-0 bg-panel border-t border-white/[0.08] p-4">
-      <h3 className="font-display font-black text-lg md:text-xl leading-tight">${w.t}</h3>
-      <div className="det overflow-hidden"><p className="text-sm text-milk/80 mt-2 max-w-md">${w.n}</p><p className="font-mono text-[11px] text-fire mt-2">XYZ ${w.xyz} / ${w.h} работы</p></div>
-    </div>
-  <//>`;
-}
-function Works(){
-  const [f,setF]=useState('all');
-  const list=WORKS.filter(w=>f==='all'||w.c===f);
-  return html`<section id="works" className="px-4 md:px-8 py-20">
-    <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
-      <h2 className="font-display font-black text-3xl md:text-5xl leading-tight max-w-2xl">Что мы уже построили</h2>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Фильтр работ">${FILT.map(([k,t])=>html`
-        <${motion.button} key=${k} onClick=${()=>setF(k)} whileTap=${{scale:.9}} transition=${SP} aria-pressed=${f===k} className="chip">${t}<//>`)}</div>
-    </div>
-    <div className="grid grid-cols-12 gap-4 md:gap-5">
-      <${AnimatePresence} mode="popLayout">${list.map((w,i)=>html`<${Card} key=${w.t} w=${w} i=${i}/>`)}<//>
-    </div>
-    <p className="font-mono text-xs text-mute mt-6">Нажмите на постройку, чтобы увидеть координаты и объём работы.</p>
-  </section>`;
-}
+        <div>
 
-const STAGES=[
- ['Регистрация и заявка','Y64','Создаёте аккаунт в личном кабинете, выбираете тип постройки и оставляете базовое описание задачи.','личный кабинет'],
- ['Согласование деталей','Y96','Обсуждаем референсы, размеры в блоках, стилистику, сроки и фиксируем итоговую стоимость.','договор и смета'],
- ['Предоплата 50%','Y128','Вносите половину стоимости заказа в кабинете, после чего команда бронирует слот и приступает к работе.','оплата 1 из 2'],
- ['Стройка и отчёты','Y192','Показываем прогресс на каждом этапе (блокаут, рельеф, детали), чтобы вы могли вовремя внести правки.','отчёт по этапу'],
- ['Финал и передача карты','Y256','После финального показа и оплаты оставшихся 50% передаём архив мира или схематику (litematic/WorldEdit).','оплата 2 из 2']];
-function Process(){
-  const ref=useRef(null);
-  const {scrollYProgress}=useScroll({target:ref,offset:['start 65%','end 60%']});
-  const sc=useSpring(scrollYProgress,{stiffness:120,damping:24});
-  return html`<section id="process" className="px-4 md:px-8 py-20 border-t border-white/[0.08] bg-panel/60">
-    <div className="grid lg:grid-cols-12 gap-10">
-      <div className="lg:col-span-5 lg:sticky lg:top-28 self-start">
-        <h2 className="font-display font-black text-3xl md:text-5xl leading-tight">Как проходит сделка</h2>
-        <p className="mt-5 text-lg text-milk/80 max-w-md">Прозрачный процесс без сюрпризов: от идеи до готового мира на вашем сервере.</p>
-      </div>
-      <div ref=${ref} className="lg:col-span-7 relative pl-10 md:pl-14">
-        <div className="absolute left-3 top-0 bottom-0 w-[3px] bg-[var(--line)]"></div>
-        <${motion.div} style=${{scaleY:sc}} className="absolute left-3 top-0 bottom-0 w-[3px] bg-gold origin-top"/>
-        ${STAGES.map(([t,y,d,cmd],i)=>html`<${motion.div} key=${t} initial=${{opacity:0,x:50}} whileInView=${{opacity:1,x:0}} viewport=${{once:true,margin:'-10% 0px'}} transition=${{type:'spring',stiffness:140,damping:18}} className="relative pb-14 last:pb-0">
-          <span className="absolute -left-[41px] md:-left-[53px] top-1 w-5 h-5 bg-ink rounded-md border-[3px] border-gold"></span>
-          <div className="flex items-baseline gap-4"><span className="font-display font-black text-4xl text-fire tabular-nums">0${i+1}</span><span className="font-mono text-sm text-gold">${y}</span></div>
-          <h3 className="font-display font-black text-xl md:text-2xl mt-2">${t}</h3>
-          <p className="mt-2 text-milk/80 max-w-lg leading-relaxed">${d}</p>
-          <code className="inline-block mt-3 font-mono text-xs rounded-lg border border-white/10 bg-ink px-2.5 py-1.5 text-mute">${cmd}</code>
-        <//>`)}
-      </div>
-    </div>
-  </section>`;
-}
+          <h3>Платформа</h3>
 
-const MODES=[
- {k:'Лобби',w:'/warp lobby',xyz:'0 / 64 / 0',p:12,m:'lobby',seed:7,d:'Точка входа: портал-кольцо, карта режимов, витрина наших построек.'},
- {k:'Выживание+',w:'/warp world',xyz:'−1024 / 64 / 512',p:27,m:'terra',seed:11,d:'Карта 2000×2000 с нашим терраформингом и кастомными мобами.'},
- {k:'Данжи',w:'/warp dungeons',xyz:'1840 / 12 / −906',p:8,m:'dungeon',seed:5,d:'Кооперативные подземелья с боссами и добычей по уровням.'}];
-function Server(){
-  const [a,setA]=useState(0);const m=MODES[a];
-  return html`<section id="server" className="px-4 md:px-8 py-20">
-    <h2 className="font-display font-black text-3xl md:text-5xl leading-tight max-w-3xl">Наш сервер — живое портфолио</h2>
-    <p className="mt-4 text-lg text-milk/80 max-w-xl">Заходите и ходите по картам, которые мы показываем клиентам. Выберите режим и телепортируйтесь командой.</p>
-    <div className="mt-10 rounded-xl overflow-hidden border border-white/[0.08] bg-panel hard">
-      <div className="flex flex-wrap gap-2 p-2 border-b border-white/[0.08]" role="tablist">${MODES.map((x,i)=>html`<button key=${x.k} role="tab" aria-selected=${a===i} onClick=${()=>setA(i)} className=${'relative px-5 py-2 rounded-full font-bold text-sm '+(a===i?'text-ink':'text-milk')}>
-        ${a===i&&html`<${motion.span} layoutId="tab" transition=${SP} className="absolute inset-0 bg-gold rounded-full"/>`}<span className="relative">${x.k}</span></button>`)}</div>
-      <div className="grid md:grid-cols-2">
-        <div className="relative min-h-[280px] border-b md:border-b-0 md:border-r border-white/[0.08]"><${AnimatePresence} mode="wait"><${motion.div} key=${a} initial=${{opacity:0,scale:1.08}} animate=${{opacity:1,scale:1}} exit=${{opacity:0}} transition=${{duration:.25}} className="absolute inset-0"><${Plan} seed=${m.seed} mode=${m.m}/><//><//></div>
-        <div className="p-6 md:p-8 flex flex-col gap-5">
-          <p className="text-lg leading-relaxed">${m.d}</p>
-          <dl className="font-mono text-sm grid grid-cols-[auto_1fr] gap-x-5 gap-y-2"><dt className="text-mute">телепорт</dt><dd className="text-gold">${m.w}</dd><dt className="text-mute">координаты</dt><dd>${m.xyz}</dd><dt className="text-mute">сейчас в режиме</dt><dd className="text-fire">${m.p} игроков</dd></dl>
-          <div className="mt-auto max-w-sm"><${IpCopy}/></div>
+          <a href="#builders">Строители</a>
+          <a href="#shop">Магазин</a>
+          <a href="#portfolio">Портфолио</a>
+          <a href="#about">О студии</a>
+
         </div>
+
+        <div>
+
+          <h3>Игрокам</h3>
+
+          <a href="#server">Сервер</a>
+          <a href="#chats">Центр связи</a>
+          <a href="#profile">Личный кабинет</a>
+
+        </div>
+
+        <div>
+
+          <h3>IP сервера</h3>
+
+          <p class="mono">play.msbuilders.ru</p>
+
+          <button
+            class="button yellow small"
+            data-action="copy-ip"
+          >
+            Скопировать IP
+          </button>
+
+        </div>
+
       </div>
-    </div>
-  </section>`;
-}
-const TYPES=['Лобби','Спавн','Данж','Терраформинг','Модели'];
-const FLOW=['Заявка','Детали','Предоплата','Стройка','Финал'];
-const INP='w-full rounded-xl bg-ink border border-white/[0.08] p-3 text-sm focus:border-gold outline-none transition-colors';
-const LAB='font-mono text-xs text-mute mb-2 block';
-/* ===== Msbuilders: вход + личный кабинет ===== */
-const STG=['Заявка','Согласование','Предоплата 50%','Стройка','Финал 50%','Скачивание'];
-const fmt=n=>Number(n).toLocaleString('ru-RU')+' ₽';
-const CARD='rounded-xl bg-panel border border-white/[0.08]';
-const SM='px-4 py-2 text-xs';
 
-/* голова скина: детерминированная по нику (в продакшене заменить на реальный рендер скина) */
-function Head({nick,s=48,dim}){
-  const h=[...(nick||'?')].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
-  const hair=['#3b2a1a','#1f1f24','#8a5a2b','#c9a24a','#5b2a86'][h%5],skin=['#c58c6b','#e0ac8a','#a9714f','#f0c9a8'][(h>>3)%4];
-  const L=['HHHHHHHH','HHHHHHHH','HSSSSSSH','SWESSWES','SSSSSSSS','SSSNNSSS','SSMMMMSS','SSSSSSSS'];
-  const col={H:hair,S:skin,W:'#fff',E:'#3a3dd6',N:'#a56a4d',M:'#7a3b32'};
-  return html`<svg viewBox="0 0 8 8" width=${s} height=${s} shapeRendering="crispEdges" className=${'rounded-xl border-2 border-milk shrink-0 '+(dim?'opacity-30':'')} role="img" aria-label=${'Голова скина '+(nick||'')}>${L.flatMap((r,y)=>[...r].map((c,x)=>html`<rect key=${x+'-'+y} x=${x} y=${y} width="1.02" height="1.02" fill=${col[c]}/>`))}</svg>`;
-}
-const GIcon=()=>html`<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.800-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.100 1.400-4.800 2.300-8.400 2.300-6.300 0-11.700-4.200-13.600-9.900l-7.800 6.100C6.500 42.600 14.600 48 24 48z"/></svg>`;
-const GBtn=({onClick,children})=>html`<${motion.button} type="button" onClick=${onClick} whileTap=${{scale:.96}} transition=${SP} className="w-full flex items-center justify-center gap-3 rounded-full border-2 border-white/20 bg-white/5 py-3 font-bold text-sm hover:bg-milk hover:text-ink transition-colors"><${GIcon}/>${children}<//>`;
-const Fld=({l,children})=>html`<label className="block"><span className=${LAB}>${l}</span>${children}</label>`;
+      <div class="footer-bottom">
 
-/* ---------- модальное окно: только вход / регистрация ---------- */
-function AuthModal({logged,onAuth}){
-  const [open,setOpen]=useState(false),[mode,setMode]=useState('in'),[step,setStep]=useState('form'),
-    [email,setEmail]=useState(''),[pass,setPass]=useState(''),[nick,setNick]=useState(''),[gn,setGn]=useState(''),[err,setErr]=useState('');
-  const lg=useRef(logged);lg.current=logged;const ref=useRef(null);
-  useEffect(()=>{const h=e=>{if(lg.current)return onAuth(null,e.detail);setStep('form');setErr('');setOpen(true)};addEventListener('term',h);return()=>removeEventListener('term',h)},[]);
-  useEffect(()=>{if(!open)return;const k=e=>e.key==='Escape'&&setOpen(false);addEventListener('keydown',k);const o=document.body.style.overflow;document.body.style.overflow='hidden';setTimeout(()=>ref.current&&ref.current.focus(),60);return()=>{removeEventListener('keydown',k);document.body.style.overflow=o}},[open]);
-  const go=n=>{setOpen(false);onAuth(n,0)};
-  const auth=()=>{
-    if(mode==='up'&&nick.trim().length<3)return setErr('Ник: минимум 3 символа');
-    if(!/^\S+@\S+\.\S+$/.test(email))return setErr('Введите корректный e-mail');
-    if(pass.length<6)return setErr('Пароль: минимум 6 символов');
-    go((mode==='up'?nick.trim():email.split('@')[0]).slice(0,16))};
-  const fin=()=>gn.trim().length<3?setErr('Ник: минимум 3 символа'):go(gn.trim());
-  const key=f=>e=>e.key==='Enter'&&f();
-  const form=html`<div className="p-5 md:p-7 flex flex-col gap-4">
-    <div className="flex gap-1 p-1 rounded-full border border-white/10 self-start" role="tablist">${[['in','Вход'],['up','Регистрация']].map(([k,t])=>html`<button key=${k} role="tab" aria-selected=${mode===k} onClick=${()=>{setMode(k);setErr('')}} className=${'relative px-5 py-2 rounded-full text-sm font-bold '+(mode===k?'text-ink':'text-milk')}>${mode===k&&html`<${motion.span} layoutId="atab" transition=${SP} className="absolute inset-0 rounded-full bg-gold"/>`}<span className="relative">${t}</span></button>`)}</div>
-    ${mode==='up'&&html`<${Fld} l="$ игровой никнейм на сервере"><input value=${nick} onChange=${e=>setNick(e.target.value.slice(0,16))} className=${INP} autoComplete="username"/><//>`}
-    <${Fld} l="$ e-mail"><input type="email" value=${email} onChange=${e=>setEmail(e.target.value)} className=${INP} autoComplete="email"/><//>
-    <${Fld} l="$ пароль"><input type="password" value=${pass} onChange=${e=>setPass(e.target.value)} onKeyDown=${key(auth)} className=${INP} autoComplete=${mode==='up'?'new-password':'current-password'}/><//>
-    ${err&&html`<p role="alert" className="font-mono text-xs text-fire">${err}</p>`}
-    <${Btn} onClick=${auth} cls="px-7 py-4 justify-center">${mode==='up'?'Создать аккаунт':'Войти'}<//>
-    <div className="flex items-center gap-3 font-mono text-xs text-mute"><i className="flex-1 h-px bg-[var(--line)]"></i>или<i className="flex-1 h-px bg-[var(--line)]"></i></div>
-    <${GBtn} onClick=${()=>{setStep('google');setErr('')}}>${mode==='up'?'Регистрация через Google':'Войти через Google'}<//>
-  </div>`;
-  const goog=html`<div className="p-5 md:p-7 flex flex-col gap-5">
-    <button onClick=${()=>{setStep('form');setErr('')}} className="self-start font-mono text-xs text-mute hover:text-gold">← назад ко входу</button>
-    <div><h3 className="font-display font-black text-xl leading-tight">Завершение входа: укажите ваш никнейм на сервере</h3><p className="mt-2 text-sm text-mute">Google подтвердил аккаунт. Ник нужен, чтобы выдать на сервере заказы и привилегии.</p></div>
-    <div className="flex items-center gap-4 rounded-xl border border-white/[0.08] bg-ink p-4"><${Head} nick=${gn.trim()} s=${72} dim=${gn.trim().length<3}/><div className="font-mono text-sm min-w-0"><p className="text-mute">так вас увидят в игре</p><p className="text-gold truncate">${gn.trim()||'ваш_ник'}</p></div></div>
-    <${Fld} l="$ никнейм на сервере"><input autoFocus value=${gn} onChange=${e=>{setGn(e.target.value.replace(/[^\w]/g,'').slice(0,16));setErr('')}} onKeyDown=${key(fin)} className=${INP} placeholder="Steve_Builder"/><//>
-    ${err&&html`<p role="alert" className="font-mono text-xs text-fire">${err}</p>`}
-    <${Btn} onClick=${fin} cls="px-7 py-4 justify-center">Перейти в кабинет<//>
-  </div>`;
-  return html`<${AnimatePresence}>${open&&html`<${motion.div} key="m" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} onClick=${()=>setOpen(false)} style=${{paddingTop:'calc(env(safe-area-inset-top,0px) + 16px)',paddingBottom:'calc(env(safe-area-inset-bottom,0px) + 16px)'}} className="fixed inset-0 z-[60] bg-ink/85 backdrop-blur-sm flex overflow-y-auto px-4">
-    <${motion.div} ref=${ref} tabIndex="-1" role="dialog" aria-modal="true" aria-label="Личный кабинет" onClick=${e=>e.stopPropagation()} initial=${{y:70,scale:.94,opacity:0}} animate=${{y:0,scale:1,opacity:1}} exit=${{y:40,scale:.96,opacity:0}} transition=${SP} className="m-auto w-full max-w-md border border-white/[0.08] rounded-xl bg-panel hard overflow-hidden outline-none">
-      <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-white/[0.08]"><span className="font-display font-black text-sm">Личный кабинет</span>
-        <button onClick=${()=>setOpen(false)} aria-label="Закрыть" className="w-9 h-9 rounded-full border-2 border-milk grid place-items-center hover:bg-fire hover:text-ink transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-      <${AnimatePresence} mode="wait" initial=${false}><${motion.div} key=${step} initial=${{opacity:0,x:step==='google'?30:-30}} animate=${{opacity:1,x:0}} exit=${{opacity:0}} transition=${{duration:.18}}>${step==='google'?goog:form}<//><//>
-    <//><//>`}<//>`;
-}
+        <span>
+          © <span id="year"></span> Msbuilders
+        </span>
 
-/* ---------- кабинет ---------- */
-function Progress({stage}){
-  return html`<div className="overflow-x-auto pb-1"><div className="relative grid grid-cols-6 min-w-[560px]">
-    <div className="absolute top-[15px] left-[8.33%] right-[8.33%] h-[3px] bg-[var(--line)]"></div>
-    <${motion.div} className="absolute top-[15px] left-[8.33%] right-[8.33%] h-[3px] bg-gold origin-left" initial=${false} animate=${{scaleX:stage/5}} transition=${SP}/>
-    ${STG.map((s,i)=>{const done=i<stage||stage===5;return html`<div key=${s} className="relative flex flex-col items-center text-center gap-2">
-      <${motion.span} animate=${{scale:i===stage&&!done?1.18:1}} transition=${SP} className=${'w-8 h-8 rounded-full grid place-items-center border-2 font-mono text-xs font-bold '+(done?'bg-gold border-gold text-ink':i===stage?'bg-fire border-fire text-ink':'bg-panel border-white/15 text-mute')}>${done?'✓':i+1}<//>
-      <span className=${'text-[11px] leading-tight px-1 '+(i<=stage?'text-milk':'text-mute')}>${s}</span></div>`})}</div></div>`;
-}
-const ACT=['Принять заявку (демо: ответ билдера)','Согласовать смету','Внести предоплату 50%',null,'Оплатить финал 50%',null];
-const SEED={id:'MS-4217',type:'Лобби',w:1200,l:1200,budget:84000,desc:'Хаб с выходами в шесть режимов и порталом-кольцом.',stage:3,
-  reports:[{k:'Блокаут',st:'ok',m:'spawn',seed:3,n:'Объёмы, высоты и входы расставлены.'},{k:'Рельеф',st:'review',m:'terra',seed:5,n:'Фьорды и склоны готовы. Ждём вашего решения.'},{k:'Детали',st:'locked',m:'lobby',seed:9,n:'Декор, свет и подсказки откроются после рельефа.'}],
-  chat:[{f:'b',t:'Рельеф готов, скриншоты ниже. Спорных мест два: набережная и мост.'}]};
-const PRIV=[['VIP',299,'/kit vip, цветной ник, 3 дома'],['Builder+',599,'WorldEdit в творческих плотах, /fly в хабе'],['Legend',1499,'Всё из прошлых + кастомная модель питомца']];
+        <span>
+          Не является официальным продуктом Mojang или Microsoft.
+        </span>
 
-function Dash({nick,initTab,onHome,onLogout}){
-  const [tab,setTab]=useState(initTab||0),[bal,setBal]=useState(250),[priv,setPriv]=useState('Игрок'),[toast,setToast]=useState(''),[used,setUsed]=useState([]),
-    [log,setLog]=useState(['[sync] '+nick+' найден на сервере, привилегия: Игрок']),[orders,setOrders]=useState([SEED]),[sel,setSel]=useState(0),
-    [draft,setDraft]=useState(''),[top,setTop]=useState(300),[promo,setPromo]=useState(''),[pmsg,setPmsg]=useState(null),
-    [f,setF]=useState({type:0,w:500,l:500,budget:'',desc:'',refs:'',files:[]}),[ferr,setFerr]=useState('');
-  const tm=useRef(0),chatEl=useRef(null),inp=useRef(null),o=orders[sel]||orders[0];
-  const say=m=>{setToast(m);clearTimeout(tm.current);tm.current=setTimeout(()=>setToast(''),2600)};
-  const upd=(i,fn)=>setOrders(os=>os.map((x,j)=>j===i?fn(x):x));
-  useEffect(()=>{chatEl.current&&(chatEl.current.scrollTop=chatEl.current.scrollHeight)},[o.chat.length,tab,sel]);
-  const approve=(r)=>{upd(sel,x=>{const rs=x.reports.map((y,k)=>k===r?{...y,st:'ok'}:(k===r+1&&y.st==='locked'?{...y,st:'review'}:y));return{...x,reports:rs,stage:rs.every(y=>y.st==='ok')?4:x.stage}});say('Этап утверждён')};
-  const fix=(r)=>{setDraft('Правка по этапу «'+o.reports[r].k+'»: ');setTimeout(()=>inp.current&&inp.current.focus(),50)};
-  const next=()=>{upd(sel,x=>{const s=x.stage+1;return{...x,stage:s,reports:s===3?x.reports.map((y,k)=>k===0?{...y,st:'review'}:y):x.reports}});say('Статус заказа обновлён')};
-  const send=()=>{const t=draft.trim();if(!t)return;const i=sel;upd(i,x=>({...x,chat:[...x.chat,{f:'me',t}]}));setDraft('');
-    setTimeout(()=>upd(i,x=>({...x,chat:[...x.chat,{f:'b',t:'Принял, учтём в ближайшем отчёте.'}]})),1100)};
-  const dl=(n)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Msbuilders demo '+o.id]));a.download=o.id+n;a.click()}catch(e){}say('Файл '+o.id+n+' подготовлен (демо)')};
-  const submit=()=>{if(f.desc.trim().length<10)return setFerr('Опишите задачу хотя бы в двух-трёх словах');if(!(+f.budget>=1000))return setFerr('Бюджет: от 1 000 ₽');
-    const n={id:'MS-'+(1000+Math.floor(Math.random()*9000)),type:TYPES[f.type],w:f.w,l:f.l,budget:+f.budget,desc:f.desc.trim(),stage:0,reports:['Блокаут','Рельеф','Детали'].map((k,i)=>({k,st:'locked',m:['spawn','terra','lobby'][i],seed:i+20,n:'Откроется после старта стройки.'})),chat:[{f:'b',t:'Заявка получена. Посмотрим референсы и вернёмся со сметой.'}]};
-    setOrders(os=>[...os,n]);setSel(orders.length);setF({type:0,w:500,l:500,budget:'',desc:'',refs:'',files:[]});setFerr('');setTab(0);say('Заявка '+n.id+' создана')};
-  const topup=()=>{setBal(b=>b+top);say('Баланс пополнен на '+fmt(top))};
-  const buy=([n,p])=>{if(bal<p)return say('Не хватает '+fmt(p-bal)+'. Пополните баланс');setBal(b=>b-p);setPriv(n);setLog(l=>['[sync] /lp user '+nick+' parent set '+n.toLowerCase()+'  ✓ выдано',...l]);say('Привилегия '+n+' выдана на сервер')};
-  const code=()=>{const c=promo.trim().toUpperCase();const P={BUILD50:50,MSB2026:150};if(used.includes(c))return setPmsg(['err','Этот промокод уже использован']);if(!P[c])return setPmsg(['err','Промокод не найден']);setUsed(u=>[...u,c]);setBal(b=>b+P[c]);setPmsg(['ok','Начислено '+fmt(P[c])]);setPromo('')};
-  const TABS=['Мои заказы и стройка','Заказать постройку','Профиль игрока (Сервер)'];
-  const pay=o.budget/2;
-  const orderView=html`<div className="flex flex-col gap-5">
-    <div className="flex flex-wrap gap-2" role="group" aria-label="Заказы">${orders.map((x,i)=>html`<button key=${x.id} onClick=${()=>setSel(i)} aria-pressed=${sel===i} className="chip font-mono">${x.id} · ${x.type}</button>`)}</div>
-    <div className=${CARD+' p-5 md:p-6 hard'}>
-      <div className="flex flex-wrap items-start justify-between gap-4 mb-6"><div><p className="font-mono text-xs text-mute">активный заказ ${o.id}</p><h2 className="font-display font-black text-2xl md:text-3xl mt-1">${o.type} ${o.w}×${o.l}</h2><p className="text-sm text-mute mt-2 max-w-lg">${o.desc}</p></div>
-        <div className="font-mono text-sm text-right"><p className="text-mute">стоимость</p><p className="text-gold text-xl font-semibold">${fmt(o.budget)}</p></div></div>
-      <${Progress} stage=${o.stage}/>
-      <div className="grid sm:grid-cols-2 gap-3 mt-6 font-mono text-xs">${[['Предоплата 50%',o.stage>=3],['Финал 50%',o.stage>=5]].map(([t,ok])=>html`<div key=${t} className=${'rounded-xl border px-4 py-3 flex justify-between '+(ok?'border-gold text-gold':'border-[var(--line)] text-mute')}><span>${t}: ${fmt(pay)}</span><span>${ok?'оплачено':'ожидает'}</span></div>`)}</div>
-      ${ACT[o.stage]&&html`<div className="mt-5"><${Btn} v=${o.stage===4?'fire':'gold'} onClick=${next}>${ACT[o.stage]}<//></div>`}
-    </div>
-    <div className=${CARD+' p-5 md:p-6'}><h3 className="font-display font-black text-lg">Отчёты билдеров</h3><p className="text-sm text-mute mt-1">Этапы открываются по очереди. Следующий начнётся после вашего утверждения.</p>
-      <div className="grid md:grid-cols-3 gap-4 mt-5">${o.reports.map((r,i)=>html`<div key=${r.k} className=${'rounded-xl border overflow-hidden flex flex-col '+(r.st==='review'?'border-fire':'border-[var(--line)]')}>
-        <div className="relative aspect-[16/10] bg-ink"><div className=${r.st==='locked'?'opacity-20':''}><${Plan} seed=${r.seed} mode=${r.m}/></div>
-          <span className=${'absolute top-2 left-2 font-mono text-[11px] rounded-md px-2 py-1 '+(r.st==='ok'?'bg-gold text-ink':r.st==='review'?'bg-fire text-ink':'bg-panel rounded-md border border-white/10 text-mute')}>${r.st==='ok'?'утверждено':r.st==='review'?'ждёт вас':'закрыто'}</span></div>
-        <div className="p-4 flex flex-col gap-3 flex-1"><div><p className="font-display font-black">${r.k}</p><p className="text-xs text-mute mt-1">${r.n}</p></div>
-          ${r.st==='review'&&html`<div className="flex flex-wrap gap-2 mt-auto"><${Btn} arrow=${false} cls=${SM} onClick=${()=>approve(i)}>Утвердить этап<//><button className="chip !py-2 !text-xs" onClick=${()=>fix(i)}>Написать правку</button></div>`}</div></div>`)}</div></div>
-    <div className="grid lg:grid-cols-3 gap-5">
-      <div className=${CARD+' p-5 lg:col-span-2 flex flex-col'}><h3 className="font-display font-black text-lg">Чат с билдером</h3>
-        <div ref=${chatEl} className="mt-4 h-56 overflow-y-auto flex flex-col gap-2 pr-1">${o.chat.map((m,i)=>html`<${motion.p} key=${i} initial=${{opacity:0,y:8}} animate=${{opacity:1,y:0}} className=${'max-w-[85%] text-sm px-4 py-2.5 rounded-xl '+(m.f==='me'?'self-end bg-gold text-ink rounded-br-sm':'self-start bg-white/[0.06] rounded-bl-sm')}>${m.t}<//>`)}</div>
-        <div className="flex gap-2 mt-4"><input ref=${inp} value=${draft} onChange=${e=>setDraft(e.target.value)} onKeyDown=${e=>e.key==='Enter'&&send()} placeholder="Сообщение билдеру" className=${INP+' px-4'}/><${Btn} arrow=${false} cls="px-5 py-2 text-sm" onClick=${send}>Отправить<//></div></div>
-      <div className=${CARD+' p-5 flex flex-col gap-3'}><h3 className="font-display font-black text-lg">Передача карты</h3>
-        <p className="text-sm text-mute">${o.stage>=5?'Заказ оплачен полностью. Файлы доступны.':'Файлы откроются после оплаты финальных 50%.'}</p>
-        ${[['.zip','Архив мира'],['.schem','Схематика']].map(([e,t])=>o.stage>=5?html`<${Btn} key=${e} v="ghost" arrow=${false} cls="px-5 py-3 text-sm justify-between w-full" onClick=${()=>dl(e)}>${t}<span className="font-mono text-xs">${e}</span><//>`:html`<button key=${e} disabled className="rounded-full border-2 border-white/10 text-milk/30 px-5 py-3 text-sm font-bold flex justify-between cursor-not-allowed"><span>${t}</span><span className="font-mono text-xs">${e}</span></button>`)}</div>
-    </div></div>`;
-  const orderForm=html`<div className="grid lg:grid-cols-5 gap-5"><div className=${CARD+' p-5 md:p-6 lg:col-span-3 flex flex-col gap-5'}>
-    <h2 className="font-display font-black text-2xl">Новая заявка</h2>
-    <div><span className=${LAB}>$ тип постройки</span><div className="flex flex-wrap gap-2">${TYPES.map((t,i)=>html`<button key=${t} className="chip" aria-pressed=${f.type===i} onClick=${()=>setF({...f,type:i})}>${t}</button>`)}</div></div>
-    <div className="grid grid-cols-2 gap-4"><${Fld} l="$ ширина, блоков"><input type="number" min="50" value=${f.w} onChange=${e=>setF({...f,w:+e.target.value})} className=${INP}/><//><${Fld} l="$ длина, блоков"><input type="number" min="50" value=${f.l} onChange=${e=>setF({...f,l:+e.target.value})} className=${INP}/><//></div>
-    <${Fld} l="$ бюджет, ₽"><input type="number" placeholder="например 60000" value=${f.budget} onChange=${e=>setF({...f,budget:e.target.value})} className=${INP}/><//>
-    <${Fld} l="$ описание задачи"><textarea rows="4" value=${f.desc} onChange=${e=>setF({...f,desc:e.target.value})} placeholder="Лобби в стиле космической станции, шесть шлюзов в режимы, обзорная палуба" className=${INP}></textarea><//>
-    <${Fld} l="$ референсы: ссылки по одной на строку"><textarea rows="2" value=${f.refs} onChange=${e=>setF({...f,refs:e.target.value})} className=${INP}></textarea><//>
-    <label className="flex flex-wrap items-center gap-3 rounded-xl border-2 border-dashed border-white/15 hover:border-gold px-4 py-3 text-sm cursor-pointer transition-colors"><span className="font-bold">Прикрепить скриншоты</span><span className="font-mono text-xs text-mute">${f.files.length?f.files.join(', '):'png, jpg, до 10 файлов'}</span><input type="file" multiple accept="image/*" className="sr-only" onChange=${e=>setF({...f,files:[...e.target.files].map(x=>x.name).slice(0,10)})}/></label>
-    ${ferr&&html`<p role="alert" className="font-mono text-xs text-fire">${ferr}</p>`}
-    <div><${Btn} onClick=${submit}>Отправить заявку<//></div></div>
-    <div className=${CARD+' p-5 md:p-6 lg:col-span-2 self-start'}><h3 className="font-display font-black text-lg">Что будет дальше</h3><ol className="mt-4 flex flex-col gap-3 text-sm text-mute">${['Заявка попадёт в список ваших заказов','Билдеры согласуют детали и смету','Вы вносите 50%, мы начинаем стройку','Принимаете этапы, платите остаток и скачиваете карту'].map((t,i)=>html`<li key=${t} className="flex gap-3"><span className="font-mono text-gold">${i+1}</span>${t}</li>`)}</ol></div></div>`;
-  const profile=html`<div className="flex flex-col gap-5">
-    <div className="grid sm:grid-cols-3 gap-4">${[['Наиграно','128 ч'],['Привилегия',priv],['Баланс',fmt(bal)]].map(([l,v],i)=>html`<div key=${l} className=${CARD+' p-5'}><p className="font-mono text-xs text-mute">${l}</p><${motion.p} key=${v} initial=${{y:-10,opacity:0}} animate=${{y:0,opacity:1}} className=${'font-display font-black text-2xl mt-2 '+(i===1?'text-fire':i===2?'text-gold':'')}>${v}<//></div>`)}</div>
-    <div className="grid lg:grid-cols-2 gap-5">
-      <div className=${CARD+' p-5 flex flex-col gap-4'}><h3 className="font-display font-black text-lg">Пополнить баланс</h3>
-        <div className="flex flex-wrap gap-2">${[100,300,500,1000].map(v=>html`<button key=${v} className="chip" aria-pressed=${top===v} onClick=${()=>setTop(v)}>${v} ₽</button>`)}</div>
-        <div><${Btn} v="fire" onClick=${topup}>Пополнить на ${top} ₽<//></div>
-        <div className="border-t border-[var(--line)] pt-4"><span className=${LAB}>$ промокод (попробуйте BUILD50)</span><div className="flex gap-2"><input value=${promo} onChange=${e=>{setPromo(e.target.value);setPmsg(null)}} onKeyDown=${e=>e.key==='Enter'&&code()} className=${INP+' px-4 uppercase'}/><${Btn} v="ghost" arrow=${false} cls="px-5 py-2 text-sm" onClick=${code}>Применить<//></div>
-          ${pmsg&&html`<p role="status" className=${'font-mono text-xs mt-2 '+(pmsg[0]==='ok'?'text-gold':'text-fire')}>${pmsg[1]}</p>`}</div></div>
-      <div className=${CARD+' p-5 flex flex-col gap-3'}><h3 className="font-display font-black text-lg">Донат и привилегии</h3>
-        ${PRIV.map(p=>html`<div key=${p[0]} className=${'flex items-center justify-between gap-3 rounded-xl border px-4 py-3 '+(priv===p[0]?'border-gold':'border-[var(--line)]')}><div className="min-w-0"><p className="font-bold">${p[0]}</p><p className="text-xs text-mute">${p[2]}</p></div>${priv===p[0]?html`<span className="font-mono text-xs text-gold">активна</span>`:html`<button onClick=${()=>buy(p)} className="chip shrink-0 !py-1.5 !text-xs">${fmt(p[1])}</button>`}</div>`)}</div></div>
-    <div className=${CARD+' p-5'}><p className="font-mono text-xs text-mute mb-2">консоль сервера</p><div className="font-mono text-xs flex flex-col gap-1 max-h-32 overflow-y-auto">${log.map((l,i)=>html`<${motion.p} key=${l+i} initial=${{opacity:0,x:-8}} animate=${{opacity:1,x:0}} className=${i===0?'text-gold':'text-mute'}>${l}<//>`)}</div></div></div>`;
-  const body=[orderView,orderForm,profile];
-  return html`<div className="min-h-screen px-4 md:px-8 py-5 grid lg:grid-cols-[280px_1fr] gap-5 items-start">
-    <aside className="lg:sticky lg:top-24 flex flex-col gap-4">
-      <div className=${CARD+' p-4 flex flex-col gap-4'}>
-        <div className="flex items-center gap-3"><${Head} nick=${nick} s=${60}/><div className="min-w-0"><p className="font-display font-black truncate">${nick}</p><p className="font-mono text-xs mt-1"><span className="bg-gold text-ink rounded-md px-1.5 py-0.5">${priv}</span> <span className="text-mute ml-1">${fmt(bal)}</span></p></div></div>
-        <${Btn} arrow=${false} cls="px-5 py-3 justify-center w-full" onClick=${()=>setTab(1)}>+ Новый заказ<//></div>
-      <nav className=${CARD+' p-2 flex lg:flex-col gap-1 overflow-x-auto'} role="tablist">${TABS.map((t,i)=>html`<button key=${t} role="tab" aria-selected=${tab===i} onClick=${()=>setTab(i)} className=${'relative text-left px-4 py-3 rounded-xl text-sm font-bold whitespace-nowrap '+(tab===i?'text-ink':'text-milk/80 hover:text-milk')}>${tab===i&&html`<${motion.span} layoutId="dtab" transition=${SP} className="absolute inset-0 rounded-xl bg-gold"/>`}<span className="relative">${t}</span></button>`)}</nav>
-      <div className="flex lg:flex-col gap-2 flex-wrap"><${Btn} v="ghost" arrow=${false} cls="px-5 py-3 justify-center" onClick=${onHome}>← Вернуться на главную<//><button onClick=${onLogout} className="font-mono text-xs text-mute hover:text-fire px-2 py-2 text-left">выйти из аккаунта</button></div>
-    </aside>
-    <main className="min-w-0"><${AnimatePresence} mode="wait" initial=${false}><${motion.div} key=${tab} initial=${{opacity:0,y:16}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:-8}} transition=${{duration:.18}}>${body[tab]}<//><//></main>
-    <${AnimatePresence}>${toast&&html`<${motion.div} key=${toast} initial=${{y:30,opacity:0}} animate=${{y:0,opacity:1}} exit=${{y:20,opacity:0}} role="status" style=${{bottom:'calc(env(safe-area-inset-bottom,0px) + 64px)'}} className="fixed left-1/2 -translate-x-1/2 z-[80] bg-gold text-ink font-mono text-xs font-semibold px-4 py-2.5 rounded-full">${toast}<//>`}<//>
-  </div>`;
-}
+        <span class="mono">
+          MSB / V.2.0
+        </span>
 
-/* финальный CTA */
-const Final=()=>html`<section id="order" style=${{backgroundColor:'#F97316',color:'#16171B'}} className="border-y border-white/10 px-4 md:px-8 py-16 md:py-20">
-  <h2 style=${{color:'#16171B'}} className="font-display font-black uppercase leading-[.95] tracking-tight text-[clamp(2.2rem,8vw,7rem)]">Есть идея<br/>для карты?</h2>
-  <div className="mt-8 flex flex-wrap items-center gap-6">
-    <${Btn} v="dark" cls="px-9 py-5 text-lg" onClick=${()=>openTerminal(0)}>Перейти в кабинет и заказать<//>
-    <p className="font-mono text-sm font-semibold max-w-xs">Предоплата 50%, остальные 50% при передаче карты.</p>
-  </div>
-</section>`;
-const Footer=()=>html`<footer className="px-4 md:px-8 pt-12 pb-24 flex flex-wrap justify-between gap-4 font-mono text-xs text-mute"><span>Msbuilders, студия строительства в Minecraft</span><span>${IP}</span><span>Не аффилирована с Mojang и Microsoft</span></footer>`;
-
-/* ===== v2: единая навигация, 4 новые страницы ===== */
-const {MotionConfig,useInView,animate}=Motion;
-const PAGES=[['home','Главная'],['portfolio','Портфолио'],['server','Сервер'],['chats','Чаты'],['about','О нас']];
-const nav=p=>dispatchEvent(new CustomEvent('nav',{detail:p}));
-const cp=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){try{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}catch(_){}}};
-const useLock=(on,close)=>useEffect(()=>{if(!on)return;const k=e=>e.key==='Escape'&&close();addEventListener('keydown',k);const o=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{removeEventListener('keydown',k);document.body.style.overflow=o}},[on]);
-const NOW=()=>new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-const Pg=({children})=>html`<main className="relative px-4 md:px-8 pt-[7.5rem] md:pt-28 pb-16">${children}</main>`;
-const H2='font-display font-black text-3xl md:text-5xl leading-tight';
-function Acc({items,tone}){
-  const [o,setO]=useState(0);
-  return html`<div className="rounded-xl overflow-hidden border border-white/[0.08] divide-y divide-white/[0.08] bg-panel">${items.map(([q,a],i)=>html`<div key=${q}>
-    <button onClick=${()=>setO(o===i?-1:i)} aria-expanded=${o===i} className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-display font-black text-sm md:text-base hover:bg-milk/5"><span>${q}</span><${motion.span} animate=${{rotate:o===i?45:0}} className=${'text-2xl leading-none '+(tone==='fire'?'text-fire':'text-gold')}>+<//></button>
-    <${AnimatePresence} initial=${false}>${o===i&&html`<${motion.div} initial=${{height:0,opacity:0}} animate=${{height:'auto',opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.25}} className="overflow-hidden"><p className="px-5 pb-5 text-milk/80 max-w-2xl leading-relaxed">${a}</p><//>`}<//></div>`)}</div>`;
-}
-
-/* ---------- верхняя панель ---------- */
-function Header({page,user}){
-  return html`<header style=${{paddingTop:'calc(env(safe-area-inset-top,0px) + 10px)'}} className="fixed top-0 inset-x-0 z-50 px-4 md:px-8 pb-2.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-4 gap-y-2 bg-panel/85 backdrop-blur border-b border-white/[0.08]">
-    <button onClick=${()=>nav('home')} aria-label="Msbuilders, на главную" className="flex items-center gap-2.5 font-display font-black text-sm tracking-tight"><span className="w-5 h-5 rounded-md bg-gold border-2 border-milk inline-block"></span>Msbuilders</button>
-    <nav aria-label="Страницы" className="order-3 md:order-2 w-full md:w-auto overflow-x-auto flex gap-1 p-1 rounded-full border border-white/10">${PAGES.map(([k,t])=>html`<button key=${k} onClick=${()=>nav(k)} aria-current=${page===k?'page':undefined} className=${'relative px-3.5 md:px-5 py-1.5 rounded-full text-sm font-bold whitespace-nowrap transition-colors '+(page===k?'text-ink':'text-milk/80 hover:text-milk')}>${page===k&&html`<${motion.span} layoutId="navpill" transition=${SP} className=${'absolute inset-0 rounded-full '+(k==='server'?'bg-fire':'bg-gold')}/>`}<span className="relative">${t}</span></button>`)}</nav>
-    <span className="order-2 md:order-3"><${Btn} v="fire" arrow=${false} cls="px-4 py-2 text-sm" onClick=${()=>openTerminal(0)}>${user?html`<span className="flex items-center gap-2"><${Head} nick=${user} s=${20}/>${user}</span>`:'Личный кабинет'}<//></span>
-  </header>`;
-}
-const Home=()=>html`<${React.Fragment}><${Rail}/><${Hud}/><main><${Hero}/><${Marquee}/><${Works}/><${Process}/><${Server}/><${Final}/></main><//>`;
-
-/* ---------- Портфолио: архив построек ---------- */
-const PM=[['1.20.4','Парящие острова','9 недель','Axiom, WorldEdit, Blender','M'],['1.20.1','Горный разлом','4 недели','Axiom, WorldEdit','S'],['1.21','Глубинные пласты','13 недель','WorldEdit, Blender, Axiom','S'],['1.20.4','Океанский архипелаг','22 недели','WorldPainter, WorldEdit, Axiom','L'],['1.21','Ресурспак, все биомы','7 недель','Blender, Blockbench','S'],['1.20.4','Космос и Энд','7 недель','Axiom, Blender','M'],['1.20.1','Пещеры и Нижний мир','10 недель','WorldEdit, Axiom','S'],['1.21','Пустоши, бадленд','15 недель','WorldPainter, WorldEdit','L']];
-const PW=WORKS.map((w,i)=>({...w,i,v:PM[i][0],b:PM[i][1],tm:PM[i][2],tl:PM[i][3].split(', '),sc:PM[i][4]}));
-const SCL=[['all','Любой масштаб'],['S','до 600 блоков'],['M','600–1200'],['L','от 1500']];
-const SZ=['md:col-span-8 md:row-span-3','md:col-span-4 md:row-span-2','md:col-span-4 md:row-span-1','md:col-span-3 md:row-span-2','md:col-span-5 md:row-span-2','md:col-span-4 md:row-span-2','md:col-span-7 md:row-span-2','md:col-span-5 md:row-span-2'];
-function PCard({w,k,onOpen}){
-  const big=k%8===0,sm=k%8===2;
-  return html`<${motion.button} layout initial=${{opacity:0,scale:.92}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.9}} transition=${{type:'spring',stiffness:260,damping:26}} onClick=${onOpen} className=${'relative overflow-hidden text-left rounded-xl border border-white/[0.08] bg-panel hover:border-gold/70 transition-colors col-span-12 row-span-2 '+SZ[k%8]}>
-    <${Plan} seed=${w.i*5+3} mode=${w.c} cols=${big?36:24} rows=${big?20:14}/>
-    ${!sm&&html`<div className="absolute inset-x-0 top-0 flex justify-between p-3 font-mono text-[11px]"><span className="bg-panel rounded-md px-2 py-1 border border-white/10">${FILT.find(f=>f[0]===w.c)[1]}</span><span className="bg-gold text-ink rounded-md px-2 py-1 font-semibold">${w.s}</span></div>`}
-    <div className="absolute inset-x-0 bottom-0 bg-panel/90 border-t border-white/[0.08] p-3 md:p-4"><h3 className=${'font-display font-black leading-tight '+(big?'text-2xl md:text-4xl':'text-base md:text-lg')}>${w.t}</h3>${big&&html`<p className="mt-2 text-sm text-mute max-w-lg">${w.n}</p>`}</div>
-  <//>`;
-}
-function Case({w,onClose}){
-  const rows=[['Размер в блоках',w.c==='models'?w.s+' в ресурспаке':w.s],['Версия игры','Minecraft '+w.v],['Биом',w.b],['Сроки стройки',w.tm+', '+w.h+' работы'],['Координаты',w.xyz]];
-  return html`<${motion.div} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} onClick=${onClose} style=${{paddingTop:'calc(env(safe-area-inset-top,0px) + 16px)',paddingBottom:'calc(env(safe-area-inset-bottom,0px) + 16px)'}} className="fixed inset-0 z-[60] bg-ink/85 backdrop-blur-sm flex overflow-y-auto px-4">
-    <${motion.div} role="dialog" aria-modal="true" aria-label=${w.t} onClick=${e=>e.stopPropagation()} initial=${{y:60,scale:.95,opacity:0}} animate=${{y:0,scale:1,opacity:1}} exit=${{y:30,scale:.97,opacity:0}} transition=${SP} className="m-auto w-full max-w-4xl rounded-xl border border-white/[0.08] bg-panel hard grid md:grid-cols-2 overflow-hidden">
-      <div className="relative min-h-[220px] md:min-h-[460px] border-b md:border-b-0 md:border-r border-white/[0.08]"><${Plan} seed=${w.i*5+3} mode=${w.c} cols=${30} rows=${24}/></div>
-      <div className="p-5 md:p-8 flex flex-col gap-5">
-        <div className="flex items-start justify-between gap-3"><span className="font-mono text-xs bg-gold text-ink rounded-md px-2 py-1 font-semibold">${FILT.find(f=>f[0]===w.c)[1]}</span>
-          <button onClick=${onClose} aria-label="Закрыть" className="w-9 h-9 rounded-full border-2 border-milk grid place-items-center hover:bg-fire hover:text-ink transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-        <div><h2 className="font-display font-black text-2xl md:text-3xl leading-tight">${w.t}</h2><p className="mt-3 text-milk/80 leading-relaxed">${w.n}</p></div>
-        <dl className="font-mono text-sm grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5">${rows.map(([k,v])=>html`<${React.Fragment} key=${k}><dt className="text-mute">${k}</dt><dd>${v}</dd><//>`)}<dt className="text-mute">Инструменты</dt><dd className="flex flex-wrap gap-1.5">${w.tl.map(t=>html`<span key=${t} className="border border-white/15 rounded-md px-2 py-0.5 text-xs">${t}</span>`)}</dd></dl>
-        <div className="mt-auto"><${Btn} onClick=${()=>{onClose();openTerminal(1)}}>Заказать похожую карту<//></div>
       </div>
-    <//>
-  <//>`;
-}
-function PortfolioPage(){
-  const [f,setF]=useState('all'),[s,setS]=useState('all'),[sel,setSel]=useState(null);
-  const list=PW.filter(w=>(f==='all'||w.c===f)&&(s==='all'||w.sc===s));
-  useLock(sel!==null,()=>setSel(null));
-  return html`<${Pg}>
-    <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
-      <h1 className="font-display font-black uppercase leading-[.9] text-[clamp(2.6rem,10vw,9rem)]"><span className="block stroke">Архив</span><span className="block text-gold">построек</span></h1>
-      <p className="font-mono text-sm text-mute text-right">показано<br/><span className="font-display font-black text-6xl text-fire tabular-nums">${list.length}</span><span className="text-3xl text-milk/30">/${PW.length}</span></p>
+
     </div>
-    <div className="flex flex-col gap-3 mb-8">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Категория">${FILT.map(([k,t])=>html`<${motion.button} key=${k} onClick=${()=>setF(k)} whileTap=${{scale:.9}} transition=${SP} aria-pressed=${f===k} className="chip">${t}<//>`)}</div>
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Масштаб карты"><span className="font-mono text-xs text-mute mr-1">масштаб карты</span>${SCL.map(([k,t])=>html`<${motion.button} key=${k} onClick=${()=>setS(k)} whileTap=${{scale:.9}} transition=${SP} aria-pressed=${s===k} className="chip font-mono !border-dashed">${t}<//>`)}</div>
-    </div>
-    <div className="grid grid-cols-12 grid-flow-dense auto-rows-[130px] md:auto-rows-[150px] gap-4"><${AnimatePresence} mode="popLayout">${list.map((w,k)=>html`<${PCard} key=${w.t} w=${w} k=${k} onOpen=${()=>setSel(w.i)}/>`)}<//></div>
-    ${!list.length&&html`<div className="rounded-xl border border-dashed border-white/20 p-10 text-center"><p className="font-display font-black text-xl">Таких построек в архиве пока нет</p><p className="text-mute mt-2">Сбросьте фильтры или закажите такую карту у нас.</p><div className="mt-5 flex justify-center gap-3"><${Btn} v="ghost" arrow=${false} onClick=${()=>{setF('all');setS('all')}}>Сбросить фильтры<//><${Btn} onClick=${()=>openTerminal(1)}>Заказать карту<//></div></div>`}
-    <${AnimatePresence}>${sel!==null&&html`<${Case} key="case" w=${PW[sel]} onClose=${()=>setSel(null)}/>`}<//>
-  <//>`;
-}
 
-/* ---------- Сервер: игровой портал ---------- */
-function useOnline(){const [n,setN]=useState(47);useEffect(()=>{const t=setInterval(()=>setN(o=>Math.max(30,Math.min(72,o+Math.round(Math.random()*6-3)))),2600);return()=>clearInterval(t)},[]);return n}
-const SM2=[['Выживание+','/warp world','terra',11,27,'Карта 2000×2000 с нашим терраформингом, кастомными мобами и экономикой игроков.'],['Данжи','/warp dungeons','dungeon',5,8,'Кооперативные подземелья: боссы, ключи и добыча по уровням.'],['Творчество','/warp plots','lobby',7,12,'Личные плоты с WorldEdit. Стройте и показывайте работы сообществу.'],['Арены','/warp arena','spawn',3,6,'PvP-арены и мини-игры на картах студии, сезонный рейтинг.']];
-function Modes(){
-  const [a,setA]=useState(0),[c,setC]=useState('');
-  return html`<div className="flex flex-col md:flex-row gap-3 md:h-[420px]">${SM2.map(([n,cmd,m,sd,pl,d],i)=>{const on=a===i;return html`<${motion.div} key=${n} tabIndex="0" animate=${{flexGrow:on?4:1}} transition=${SP} onMouseEnter=${()=>setA(i)} onFocus=${()=>setA(i)} onClick=${()=>setA(i)} className=${'relative overflow-hidden rounded-xl border-2 bg-panel min-h-[200px] md:basis-0 md:min-w-0 cursor-pointer '+(on?'border-fire':'border-white/10')}>
-      <${Plan} seed=${sd} mode=${m}/>
-      <div className=${'absolute inset-0 p-4 flex flex-col justify-between '+(on?'bg-gradient-to-t from-panel via-panel/70 to-transparent':'bg-panel/50')}>
-        <h3 className=${'font-display font-black text-xl md:text-3xl '+(on?'text-fire':'md:[writing-mode:vertical-rl] md:rotate-180')}>${n}</h3>
-        <div className=${on?'':'md:hidden'}><p className="font-mono text-xs"><span className="bg-fire text-ink px-1.5 py-0.5 font-bold">${pl} в игре</span></p><p className="mt-2 text-sm text-milk/90 max-w-sm">${d}</p>
-          <button onClick=${e=>{e.stopPropagation();cp(cmd);setC(cmd);setTimeout(()=>setC(''),1500)}} className="mt-3 font-mono text-sm border-2 border-milk px-3 py-1.5 hover:bg-fire hover:text-ink hover:border-fire transition-colors">${c===cmd?'Скопировано':cmd}</button></div>
-      </div><//>`})}</div>`;
-}
-const PRF=['Цветной ник','Набор /kit','Дома','WorldEdit на плотах','/fly в хабе','Питомец на заказ-модели','Приоритетный вход'];
-const PRM=[[1,1,'3',0,0,0,0],[1,1,'6',1,1,0,1],[1,1,'12',1,1,1,1]];
-const RULES=[['Не ломаем чужое','Приваты и плоты охраняются. Гриферство, кражи и обход привата ведут к бану.'],['Играем честно','Читы, X-ray и дюпы запрещены. Нашли баг — отправьте тикет в «Чатах», это не наказуемо.'],['Уважаем друг друга','Без оскорблений, спама и рекламы чужих серверов, в игре и в чате сообщества.'],['Большие фермы и схемы','Крупные фермы и тактовые схемы согласуйте с модераторами, чтобы не просел TPS.'],['Донат и возвраты','Привилегии выдаются автоматически после покупки в кабинете. Если не пришла — откройте тикет.']];
-function ServerPage(){
-  const n=useOnline(),[d,setD]=useState(0);
-  const copy=()=>{cp(IP);setD(k=>k+1);setTimeout(()=>setD(0),1800)};
-  return html`<${React.Fragment}>
-    <section style=${{backgroundColor:'#F97316'}} className="relative text-ink border-b border-white/10 pt-[7.5rem] md:pt-28 pb-14 px-4 md:px-8 overflow-hidden">
-      <div className="absolute inset-x-0 bottom-0 h-3" style=${{backgroundImage:'repeating-linear-gradient(135deg,#16171B 0 14px,transparent 14px 28px)'}}></div>
-      <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-semibold"><span className="bg-ink text-milk rounded-full px-3 py-1.5 flex items-center gap-2"><i className="live w-2 h-2 rounded-full bg-gold inline-block"></i>онлайн ${n} из 100</span><span className="bg-ink text-milk rounded-full px-3 py-1.5">вход: Java 1.20.4–1.21.x</span><span className="bg-ink text-milk rounded-full px-3 py-1.5">ping 23 мс</span></div>
-      <h1 className="font-display font-black uppercase leading-[.9] mt-6 text-[clamp(2.4rem,9vw,8rem)]">Заходи<br/>и строй</h1>
-      <${motion.button} onClick=${copy} whileTap=${{scale:.97}} whileHover=${{x:-4,y:-4}} transition=${SP} aria-live="polite" className="relative mt-8 block w-full text-left bg-milk rounded-xl border-2 border-ink hard-f px-5 md:px-8 py-5 md:py-7">
-        <span className="block font-mono text-xs text-ink/60">нажмите на адрес, чтобы скопировать его</span>
-        <span className="block font-display font-black text-[clamp(1.4rem,6.4vw,5.6rem)] leading-none mt-2 break-all">${IP}</span>
-        <${AnimatePresence}>${d>0&&html`<${motion.span} key="ok" initial=${{scale:.4,rotate:-20,opacity:0}} animate=${{scale:1,rotate:-6,opacity:1}} exit=${{opacity:0}} transition=${SP} className="absolute right-4 top-4 bg-gold rounded-md border-2 border-ink px-3 py-1 font-display font-black text-sm">Скопировано<//>`}<//>
-      <//>
-    </section>
-    <section className="px-4 md:px-8 py-16"><h2 className=${H2+' uppercase mb-8'}>Режимы <span className="text-fire">сервера</span></h2><${Modes}/></section>
-    <section className="px-4 md:px-8 pb-16"><h2 className=${H2+' uppercase mb-8'}>Привилегии</h2>
-      <div className="overflow-x-auto"><div className="min-w-[680px] grid grid-cols-[1.5fr_1fr_1fr_1fr] rounded-xl overflow-hidden border border-white/[0.08] bg-panel text-sm">
-        <div className="p-4 border-b border-white/[0.08] font-mono text-xs text-mute self-end">что входит</div>
-        ${PRIV.map(([nm,pr],i)=>html`<div key=${nm} className=${'p-4 border-b border-l border-white/[0.08] '+(i===2?'bg-fire text-ink':'')}><p className="font-display font-black text-xl">${nm}</p><p className="font-mono mt-1">${fmt(pr)}</p></div>`)}
-        ${PRF.map((r,ri)=>html`<${React.Fragment} key=${r}><div className="p-4 border-b border-[var(--line)] text-milk/80">${r}</div>${PRM.map((p,i)=>html`<div key=${i} className=${'p-4 border-b border-l border-white/[0.08] font-mono '+(i===2?'bg-fire/15':'')+' border-b-[var(--line)]'}>${p[ri]===1?html`<span className="text-gold font-bold">✓</span>`:p[ri]===0?html`<span className="text-milk/30">—</span>`:p[ri]}</div>`)}<//>`)}
-        <div></div>${PRIV.map(([nm],i)=>html`<div key=${nm} className="p-4 border-l border-white/[0.08]"><${Btn} v=${i===2?'fire':'gold'} arrow=${false} cls="px-4 py-2.5 text-xs" onClick=${()=>openTerminal(2)}>Купить в кабинете<//></div>`)}
-      </div></div></section>
-    <section className="px-4 md:px-8 pb-16 grid lg:grid-cols-12 gap-8"><div className="lg:col-span-4"><h2 className=${H2+' uppercase'}>Правила</h2><p className="mt-4 text-mute max-w-xs">Коротко о главном. Не нашли ответ — напишите в тикет.</p><div className="mt-5"><${Btn} v="ghost" onClick=${()=>nav('chats')}>Открыть чаты<//></div></div><div className="lg:col-span-8"><${Acc} tone="fire" items=${RULES}/></div></section>
-  <//>`;
-}
+  </footer>
 
-/* ---------- Чаты: центр связи ---------- */
-const GR=['Заказы студии','Поддержка сервера','Общий чат комьюнити'];
-const REPLY=[['Принял, внесу в следующий отчёт.','Спасибо, посмотрю после проверки чанков.','Хорошо, уточню по смете и вернусь.'],['Передал тикет модератору, ответим в течение часа.','Логи проверили: воспроизвести не удалось. Пришлите время и координаты.'],['хаха, согласен','о, у меня такой же билд, скинь схематику','кто на данжи через 10 минут?']];
-const NICKS=['Delta_Ter','Poly_Vox','Lumen_R','Max_Arch'];
-const C0=[
- {id:'o1',g:0,n:'Хаб «Нулевой меридиан»',w:'Builder_Max',on:1,un:0,pin:['MS-4217',3],m:[{f:'Builder_Max',t:'Рельеф готов, скриншоты в кабинете. Спорных мест два: набережная и мост.',tm:'10:42'},{f:'me',t:'Мост оставьте, набережную сделайте шире.',tm:'10:51'}]},
- {id:'o2',g:0,n:'Данж «Глубокая смена»',w:'Delta_Ter',on:0,un:2,pin:['MS-3980',1],m:[{f:'Delta_Ter',t:'Смета готова. Если всё устраивает, переходим к предоплате.',tm:'вчера'}]},
- {id:'s1',g:1,n:'Портал в лобби не работает',w:'Поддержка',on:1,un:1,tag:'открыт',m:[{f:'Поддержка',t:'Здравствуйте! На каком режиме вы застряли и какие координаты видите в F3?',tm:'09:15'}]},
- {id:'s2',g:1,n:'Builder+ не выдался после оплаты',w:'Поддержка',on:1,un:0,tag:'решён',m:[{f:'me',t:'Оплатил Builder+, на сервере всё ещё Игрок.',tm:'вт'},{f:'Поддержка',t:'Привилегию выдали вручную, перезайдите на сервер.',tm:'вт'}]},
- {id:'c1',g:2,n:'общий-чат',w:'Комьюнити',on:1,un:2,m:[{f:'Poly_Vox',t:'кто на данжи через десять минут?',tm:'12:01'},{f:'Lumen_R',t:'я с вами, только возьму зелья',tm:'12:02'}]},
- {id:'c2',g:2,n:'новости-студии',w:'Msbuilders',on:1,un:0,ro:1,m:[{f:'Msbuilders',t:'Сдали «Архипелаг Стекло»: фьорды можно обойти на сервере по /warp world.',tm:'пн'}]}];
-function ChatsPage({user}){
-  const me=user||'Steve_Builder';
-  const [cs,setCs]=useState(C0),[a,setA]=useState('o1'),[v,setV]=useState('list'),[d,setD]=useState(''),[fl,setFl]=useState([]),[ty,setTy]=useState(''),[nt,setNt]=useState(false),[sub,setSub]=useState('');
-  const el=useRef(null),fi=useRef(null),aR=useRef(a);aR.current=a;
-  const c=cs.find(x=>x.id===a);
-  const upd=(id,fn)=>setCs(l=>l.map(x=>x.id===id?fn(x):x));
-  useEffect(()=>{el.current&&(el.current.scrollTop=el.current.scrollHeight)},[c.m.length,ty,a,v]);
-  useEffect(()=>{const L=[['Delta_Ter','новый фьорд у спавна огонь'],['Lumen_R','скиньте координаты, сниму рендер'],['Poly_Vox','кто видел нового моба из бестиария?'],['Max_Arch','хаб в игре лучше, чем на чертеже']];let i=0;const t=setInterval(()=>{const [f,tx]=L[i++%L.length];setCs(l=>l.map(x=>x.id==='c1'?{...x,m:[...x.m,{f,t:tx,tm:NOW()}],un:aR.current==='c1'?0:x.un+1}:x))},8000);return()=>clearInterval(t)},[]);
-  const open=id=>{setA(id);setV('chat');upd(id,x=>({...x,un:0}))};
-  const send=()=>{const t=d.trim();if((!t&&!fl.length)||c.ro)return;const id=a,g=c.g,w=c.w,img=fl.length>0;
-    upd(id,x=>({...x,m:[...x.m,{f:'me',t:t||'Референсы во вложении',tm:NOW(),im:fl}]}));setD('');setFl([]);setTy(id);
-    setTimeout(()=>{const P=REPLY[g];const r=img&&g!==2?'Референсы получил, прикрепил к задаче.':P[Math.floor(Math.random()*P.length)];
-      upd(id,x=>({...x,m:[...x.m,{f:g===2?NICKS[Math.floor(Math.random()*4)]:w,t:r,tm:NOW()}]}));setTy('')},1300)};
-  const pick=e=>{const n=[...e.target.files].map(f=>({u:URL.createObjectURL(f),n:f.name}));setFl(o=>[...o,...n].slice(0,4));e.target.value=''};
-  const mk=()=>{const t=sub.trim();if(t.length<4)return;const id='s'+Date.now();setCs(l=>[...l,{id,g:1,n:t,w:'Поддержка',on:1,un:0,tag:'открыт',m:[{f:'Поддержка',t:'Тикет создан. Опишите проблему и приложите скриншот: ответим в течение часа.',tm:NOW()}]}]);setNt(false);setSub('');setA(id);setV('chat')};
-  return html`<${Pg}>
-    <div className="flex flex-wrap items-end justify-between gap-4 mb-6"><h1 className=${H2}>Центр связи</h1><p className="font-mono text-xs text-mute max-w-sm">Заказы, тикеты и общий чат в одном окне. Ответы приходят сюда же.</p></div>
-    <div className="grid md:grid-cols-[330px_1fr] h-[calc(100dvh-13rem)] min-h-[560px] rounded-xl border border-white/[0.08] bg-panel hard overflow-hidden">
-      <aside className=${'flex-col min-h-0 border-white/[0.08] md:border-r '+(v==='chat'?'hidden md:flex':'flex')}>
-        <div className="px-4 py-3 border-b border-white/[0.08] font-mono text-xs flex items-center justify-between"><span className="text-gold">msb@chats:~$ ls</span><span className="text-mute">${cs.reduce((s,x)=>s+x.un,0)} новых</span></div>
-        <div className="overflow-y-auto flex-1">${GR.map((g,gi)=>html`<div key=${g}>
-          <div className="sticky top-0 z-10 bg-panel px-4 py-2 flex items-center justify-between border-b border-[var(--line)] font-mono text-[11px] text-mute"><span>${g}</span>${gi===1&&html`<button onClick=${()=>setNt(!nt)} aria-expanded=${nt} className="text-gold hover:text-fire font-semibold">+ Новый тикет</button>`}</div>
-          ${gi===1&&nt&&html`<div className="p-3 flex gap-2 border-b border-[var(--line)]"><input autoFocus value=${sub} onChange=${e=>setSub(e.target.value.slice(0,48))} onKeyDown=${e=>e.key==='Enter'&&mk()} placeholder="Тема: что случилось?" className=${INP+' !p-2'}/><button onClick=${mk} className="chip bg-gold text-ink !py-1">Создать</button></div>`}
-          ${cs.filter(x=>x.g===gi).map(x=>html`<button key=${x.id} onClick=${()=>open(x.id)} aria-current=${a===x.id} className=${'w-full flex items-center gap-3 px-4 py-3 text-left border-b border-[var(--line)] '+(a===x.id?'bg-gold/10 shadow-[inset_3px_0_0_#FBBF24]':'hover:bg-milk/5')}>
-            <span className="relative shrink-0"><${Head} nick=${x.w} s=${38}/><i className=${'absolute -right-1 -bottom-1 w-3 h-3 rounded-full border-2 border-panel '+(x.on?'bg-gold':'bg-milk/30')}></i></span>
-            <span className="min-w-0 flex-1"><span className="flex justify-between gap-2"><b className="truncate text-sm">${x.n}</b>${x.un>0&&html`<span className="bg-fire text-ink font-mono text-[11px] font-bold px-1.5 rounded-full">${x.un}</span>`}</span><span className="block truncate text-xs text-mute font-mono mt-0.5">${x.tag?'['+x.tag+'] ':''}${x.m[x.m.length-1].t}</span></span></button>`)}</div>`)}</div>
-      </aside>
-      <section className=${'flex-col min-h-0 '+(v==='list'?'hidden md:flex':'flex')}>
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.08]"><button onClick=${()=>setV('list')} className="md:hidden font-mono text-gold text-lg" aria-label="К списку диалогов">←</button><${Head} nick=${c.w} s=${36}/>
-          <div className="min-w-0 flex-1"><p className="font-display font-black text-sm truncate">${c.n}</p><p className="font-mono text-[11px] text-mute flex items-center gap-1.5"><i className=${'w-2 h-2 rounded-full '+(c.on?'bg-gold live':'bg-milk/30')}></i>${c.w}${c.on?' в сети':' был(а) недавно'}</p></div>
-          ${c.tag&&html`<span className=${'font-mono text-[11px] rounded-md px-2 py-1 '+(c.tag==='открыт'?'bg-fire text-ink':'border border-white/15 text-mute')}>${c.tag}</span>`}</div>
-        ${c.pin&&html`<div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 border-b border-fire/60 bg-fire/10 font-mono text-xs"><span className="text-fire font-semibold">закреплено: ${c.pin[0]}</span><span>этап: ${STG[c.pin[1]]}</span><span className="flex-1 min-w-[80px] h-1.5 rounded-full overflow-hidden bg-white/10 relative"><${motion.i} className="absolute inset-y-0 left-0 bg-gold" initial=${false} animate=${{width:c.pin[1]/5*100+'%'}}/></span><button onClick=${()=>openTerminal(0)} className="text-gold hover:underline underline-offset-4">Открыть в кабинете</button></div>`}
-        <div ref=${el} className="flex-1 min-h-0 overflow-y-auto px-4 py-4 flex flex-col gap-3 font-mono text-sm" aria-live="polite">${c.m.map((m,i)=>html`<${motion.div} key=${a+i} initial=${{opacity:0,x:-10}} animate=${{opacity:1,x:0}} className="max-w-[46rem]">
-          <p className=${m.f==='me'?'text-gold':(c.g===0&&m.f===c.w)?'text-fire':'text-milk'}><span className="text-mute">[${m.tm}] </span>${m.f==='me'?me:m.f}<span className="text-mute"> › </span></p>
-          <p className="text-milk/90 break-words pl-3 border-l-2 border-[var(--line)] mt-0.5">${m.t}</p>
-          ${m.im&&m.im.length>0&&html`<div className="flex flex-wrap gap-2 mt-2 pl-3">${m.im.map(f=>html`<img key=${f.u} src=${f.u} alt=${f.n} className="h-24 rounded-lg border border-white/[0.08] object-cover"/>`)}</div>`}<//>`)}
-          ${ty===a&&html`<p className="text-mute text-xs">${c.w} печатает<span className="live">…</span></p>`}</div>
-        ${c.ro?html`<p className="px-4 py-3 border-t border-white/[0.08] font-mono text-xs text-mute">Канал только для чтения: новости публикует студия.</p>`:html`<div className="border-t border-white/[0.08] p-3">
-          ${fl.length>0&&html`<div className="flex gap-3 mb-2 flex-wrap">${fl.map(f=>html`<span key=${f.u} className="relative"><img src=${f.u} alt=${f.n} className="h-14 rounded-lg border-2 border-gold object-cover"/><button onClick=${()=>setFl(o=>o.filter(y=>y!==f))} aria-label="Убрать вложение" className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-fire text-ink text-xs font-bold leading-none">×</button></span>`)}</div>`}
-          <div className="flex items-center gap-2"><input ref=${fi} type="file" accept="image/*" multiple hidden onChange=${pick}/>
-            <button onClick=${()=>fi.current.click()} aria-label="Прикрепить референс или скриншот" className="w-11 h-11 shrink-0 grid place-items-center border-2 border-white/20 rounded-xl hover:bg-gold hover:text-ink transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7"/></svg></button>
-            <input value=${d} onChange=${e=>setD(e.target.value)} onKeyDown=${e=>e.key==='Enter'&&send()} placeholder="Сообщение или референс" aria-label="Сообщение" className=${INP+' font-mono'}/>
-            <${Btn} arrow=${false} cls="px-5 py-3 text-sm" onClick=${send}>Отправить<//></div></div>`}
-      </section>
-    </div>
-  <//>`;
-}
+  <!-- MODAL -->
 
-/* ---------- О нас: манифест и команда ---------- */
-function Count({to,suf='',live}){
-  const ref=useRef(null),iv=useInView(ref,{once:true}),[n,setN]=useState(0),[k,setK]=useState(0);
-  useEffect(()=>{if(!iv)return;const c=animate(0,to,{duration:1.8,ease:'easeOut',onUpdate:x=>setN(Math.round(x))});return()=>c.stop()},[iv]);
-  useEffect(()=>{if(!live||!iv)return;const t=setInterval(()=>setK(x=>x+Math.ceil(Math.random()*40)),1000);return()=>clearInterval(t)},[iv]);
-  return html`<span ref=${ref} className="tabular-nums">${(n+k).toLocaleString('ru-RU')}${suf}</span>`;
-}
-const TH=[['Мы не доверяем генератору','Каждый холм, фьорд и арка нарисованы рукой. Так карта запоминается, а не просто занимает место.'],['Строим для игрока, а не для скриншота','Маршруты, высоты и входы мы проходим сами, прежде чем сдать карту.'],['Показываем процесс','Отчёты на каждом этапе, правки до того, как они станут дорогими, и весь заказ в вашем кабинете.']];
-const ST=[[112,'','проектов сдано'],[38400000,'','блоков уложено, счёт идёт',1],[5,' лет','в студии'],[96,'%','клиентов возвращаются']];
-const TEAM=[['Max_Arch','Архитектор','Рисует чертёж, высоты и входы раньше, чем появится первый блок.','Axiom'],['Delta_Ter','Терраформер','Лепит рельеф кистями и вручную, без следов генератора.','WorldEdit'],['Poly_Vox','3D-моделлер','Делает мобов, предметы и декор под ваш ресурспак.','Blender'],['Lumen_R','Рендер-артист','Ставит свет и камеры, собирает обложки и трейлеры карт.','Blender']];
-const PIPE=[['Чертёж','Axiom','Архитектор собирает план на клетках: масштаб, высоты, входы. Согласуем с вами до первого блока.'],['Рельеф','WorldEdit','Терраформеры лепят поверхность кистями и вручную: фьорды, склоны, скальные арки.'],['Модели','Blender','Моделлеры делают мобов, предметы и декор и упаковывают их в ресурспак.'],['Рендер и сдача','Blender','Ставим свет и камеры, собираем обложки и передаём мир или схематику.']];
-const FAQ=[['Сколько стоит карта?','Цена зависит от размера и детализации. После заявки согласуем смету: половина вносится до старта, вторая при передаче.'],['Как быстро вы строите?','Малые постройки от 4 недель, крупный терраформинг от 15. Точный срок называем в смете.'],['Что я получу в итоге?','Архив мира или схематику litematic/WorldEdit, а если были модели, то и ресурспак.'],['Можно ли вносить правки?','Да. На каждом этапе вы утверждаете отчёт или просите правки, пока работа не стала дорогой.'],['С какими версиями вы работаете?','С Java 1.20–1.21. Bedrock возможен по запросу, обсудим в заявке.']];
-function AboutPage(){
-  const [p,setP]=useState(0);
-  return html`<${React.Fragment}>
-    <section className="bg-panel text-milk px-4 md:px-8 pt-[7.5rem] md:pt-32 pb-16 border-b border-white/[0.08]">
-      <h1 className="font-display font-black uppercase leading-[.92] tracking-tight text-[clamp(2.2rem,8.6vw,8rem)]"><${Line}>Почему мы<//><${Line} delay=${.1} cls="text-fire">строим не<//><${Line} delay=${.2}>как все<//></h1>
-      <div className="grid md:grid-cols-3 gap-8 md:gap-10 mt-14 border-t border-white/[0.08] pt-8">${TH.map(([h,t])=>html`<div key=${h}><h2 className="font-display font-black text-xl leading-tight">${h}</h2><p className="mt-3 text-lg leading-relaxed text-mute">${t}</p></div>`)}</div>
-    </section>
-    <section className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.08] border-b border-white/[0.08]">${ST.map(([n,s,l,lv])=>html`<div key=${l} className="bg-panel p-6 md:p-8"><p className="font-display font-black text-lg sm:text-2xl md:text-3xl text-gold"><${Count} to=${n} suf=${s} live=${lv}/></p><p className="mt-2 text-sm text-mute">${l}</p></div>`)}</section>
-    <section className="px-4 md:px-8 py-20"><h2 className=${H2+' mb-10'}>Кто строит ваш мир</h2>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${TEAM.map(([nk,r,b,t],i)=>html`<article key=${nk} className=${'rounded-xl overflow-hidden border border-white/[0.08] bg-panel '+(i%2?'lg:mt-10':'')}>
-        <div className=${'h-2 '+(i%2?'bg-fire':'bg-gold')}></div>
-        <div className="p-5 flex flex-col gap-4"><${motion.div} whileHover=${{y:-6,rotate:-3}} transition=${SP} className="self-start"><${Head} nick=${nk} s=${96}/><//>
-          <div><h3 className="font-display font-black text-lg">${r}</h3><p className="font-mono text-xs text-gold mt-1">${nk}</p></div>
-          <p className="text-sm text-mute leading-relaxed">${b}</p><span className="self-start font-mono text-xs rounded-md border border-white/15 px-2 py-1">${t}</span></div></article>`)}</div></section>
-    <section className="px-4 md:px-8 pb-20 grid lg:grid-cols-12 gap-8 items-start">
-      <div className="lg:col-span-4"><h2 className=${H2}>Пайплайн и инструменты</h2><p className="mt-4 text-mute max-w-sm">Выберите этап, чтобы увидеть, чем мы на нём работаем.</p>
-        <div className="mt-6 flex flex-col rounded-xl overflow-hidden border border-white/[0.08] bg-panel" role="tablist">${PIPE.map(([s,t],i)=>html`<button key=${s} role="tab" aria-selected=${p===i} onClick=${()=>setP(i)} className=${'relative flex items-center gap-4 px-4 py-3 text-left font-display font-black text-sm border-white/[0.08] '+(i?'border-t ':'')+(p===i?'text-ink':'text-milk/80 hover:bg-milk/5')}>${p===i&&html`<${motion.span} layoutId="pipe" transition=${SP} className="absolute inset-0 bg-gold"/>`}<span className="relative font-mono text-xs">${i+1}</span><span className="relative">${s}</span></button>`)}</div></div>
-      <div className="lg:col-span-8 rounded-xl border border-white/[0.08] bg-panel hard p-6 md:p-10 min-h-[320px] overflow-hidden"><${AnimatePresence} mode="wait"><${motion.div} key=${p} initial=${{opacity:0,x:40}} animate=${{opacity:1,x:0}} exit=${{opacity:0,x:-40}} transition=${{duration:.2}}>
-        <p className="font-display font-black uppercase leading-none stroke text-[clamp(2.4rem,9vw,7rem)] break-words">${PIPE[p][1]}</p><p className="mt-6 text-lg leading-relaxed max-w-xl">${PIPE[p][2]}</p>
-        <div className="mt-6 flex flex-wrap gap-2 font-mono text-xs">${['Axiom','WorldEdit','Blender'].map(t=>html`<span key=${t} className=${'px-3 py-1.5 rounded-md border-2 transition-colors '+(t===PIPE[p][1]?'bg-fire border-fire text-ink font-bold':'border-white/10 text-mute')}>${t}</span>`)}</div><//><//></div></section>
-    <section className="px-4 md:px-8 pb-16 grid lg:grid-cols-12 gap-8"><div className="lg:col-span-4"><h2 className=${H2}>Частые вопросы</h2></div><div className="lg:col-span-8"><${Acc} items=${FAQ}/></div></section>
-  <//>`;
-}
+  <dialog
+    id="modal"
+    class="modal"
+    aria-labelledby="modalTitle"
+  >
+    <div id="modalContent"></div>
+  </dialog>
 
-function App(){
-  const [pg,setPg]=useState('home'),[user,setUser]=useState(null),[t0,setT0]=useState(0);
-  const go=p=>{setPg(p);scrollTo(0,0)};
-  const toCab=(n,t)=>{setUser(u=>n||u||'Steve_Builder');setT0(t||0);go('cab')};
-  useEffect(()=>{const h=e=>go(e.detail);addEventListener('nav',h);return()=>removeEventListener('nav',h)},[]);
-  const body=pg==='home'?html`<${Home}/>`:pg==='portfolio'?html`<${PortfolioPage}/>`:pg==='server'?html`<${ServerPage}/>`:pg==='chats'?html`<${ChatsPage} user=${user}/>`:pg==='about'?html`<${AboutPage}/>`
-    :html`<div className="pt-[6.5rem] md:pt-[3.75rem]"><${Dash} nick=${user} initTab=${t0} onHome=${()=>go('home')} onLogout=${()=>{setUser(null);go('home')}}/></div>`;
-  return html`<${MotionConfig} reducedMotion="user">
-    <${Header} page=${pg} user=${user}/>
-    <${AnimatePresence} mode="wait" initial=${false} onExitComplete=${()=>scrollTo(0,0)}>
-      <${motion.div} key=${pg==='cab'?'c'+t0:pg} initial=${{opacity:0,y:28}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:-18}} transition=${{duration:.28,ease:[.2,.8,.2,1]}}>${body}${pg!=='cab'&&html`<${Footer}/>`}<//>
-    <//>
-    <${AuthModal} logged=${!!user} onAuth=${toCab}/>
-  <//>`;
-}
-ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
-</script>
+  <!-- TOASTS -->
+
+  <div
+    id="toasts"
+    class="toasts"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <noscript>
+    Для работы сайта необходимо включить JavaScript.
+  </noscript>
+
 </body>
 </html>
