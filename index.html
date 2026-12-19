@@ -3900,6 +3900,33 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 .guide-copy p:nth-child(n+2) { display: none; }
 
 .guide-body .button { margin-top: 2px; }
+
+/* V19 — крупнее заголовок раздела, карточки 2×2 вместо пустых полос */
+.guide .section-title {
+  font-size: clamp(40px, 6.4vw, 104px);
+  line-height: 1;
+}
+
+.guide .section-description {
+  max-width: 600px;
+  font-size: clamp(15px, 1.3vw, 19px);
+}
+
+@media (min-width: 900px) {
+  .guide-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 44px);
+  }
+
+  .guide-row {
+    min-height: clamp(260px, 21vw, 330px);
+    padding: clamp(28px, 3vw, 44px);
+  }
+
+  /* одинаковая высота описаний, чтобы названия стояли на одном уровне */
+  .guide-copy { min-height: calc(15px * 1.7 * 3); }
+}
   </style>
 </head>
 
