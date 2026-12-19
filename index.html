@@ -3722,6 +3722,81 @@ a.gbtn.action:active { transform: translate(2px, 2px); }
     inset 14px 14px 30px rgba(255,255,255,.05),
     inset -18px -18px 36px rgba(0,0,0,.30);
 }
+
+/* ======================================================
+   V11 — без плавного света, пиксельный узор, тише эффект
+   ====================================================== */
+
+.entry.profile { background-color: #3490cf; }
+
+.hero,
+.entry.server,
+.entry.shop,
+.entry.profile { background-image: none; }
+
+/* только чёткая пиксельная фаска, без размытия */
+.hero,
+.entry,
+.hero:hover,
+.entry:hover,
+.hero:active,
+.entry:active {
+  box-shadow:
+    inset 5px 5px 0 rgba(255,255,255,.26),
+    inset -5px -5px 0 rgba(0,0,0,.22);
+}
+
+.guide-row {
+  box-shadow:
+    inset 4px 4px 0 rgba(255,255,255,.07),
+    inset -4px -4px 0 rgba(0,0,0,.28);
+}
+
+/* пиксельный градиент: четыре полосы по диагонали, плотность узора меняется ступенями */
+.dz {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.dz.z1 {
+  background: conic-gradient(rgba(255,255,255,.075) 25%, transparent 0 50%, rgba(255,255,255,.075) 0 75%, transparent 0) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(to bottom right, #000 0 26%, transparent 26%);
+  mask-image: linear-gradient(to bottom right, #000 0 26%, transparent 26%);
+}
+
+.dz.z2 {
+  background: conic-gradient(rgba(255,255,255,.075) 25%, transparent 0) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(to bottom right, transparent 0 26%, #000 26% 44%, transparent 44%);
+  mask-image: linear-gradient(to bottom right, transparent 0 26%, #000 26% 44%, transparent 44%);
+}
+
+.dz.z3 {
+  background: conic-gradient(rgba(0,0,0,.09) 25%, transparent 0) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(to bottom right, transparent 0 56%, #000 56% 76%, transparent 76%);
+  mask-image: linear-gradient(to bottom right, transparent 0 56%, #000 56% 76%, transparent 76%);
+}
+
+.dz.z4 {
+  background: conic-gradient(rgba(0,0,0,.09) 25%, transparent 0 50%, rgba(0,0,0,.09) 0 75%, transparent 0) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(to bottom right, transparent 0 76%, #000 76%);
+  mask-image: linear-gradient(to bottom right, transparent 0 76%, #000 76%);
+}
+
+/* эффект справа снизу — тише */
+.fx i { background: rgba(255,255,255,.3); }
+.fx u { background: rgba(255,255,255,.18); }
+
+@keyframes px-rise {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  15%  { opacity: .55; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+
+@keyframes px-core {
+  0%, 100% { opacity: .35; }
+  50% { opacity: .7; }
+}
   </style>
 </head>
 
@@ -5266,7 +5341,7 @@ function fx(seed = 1, count = 9) {
 
   const sizes = [6, 8, 8, 12];
 
-  const core = "<u></u><u></u><u></u>";
+  const core = "<s class=\"dz z1\"></s><s class=\"dz z2\"></s><s class=\"dz z3\"></s><s class=\"dz z4\"></s><u></u><u></u><u></u>";
 
   const sparks = Array.from({ length: count }, () => {
     const x = (3 + Math.pow(rnd(), 1.5) * 47).toFixed(1);
