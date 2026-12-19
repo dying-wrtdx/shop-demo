@@ -3987,6 +3987,23 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 @media (min-width: 900px) {
   .guide .guide-list { gap: clamp(20px, 2.2vw, 30px); }
 }
+
+/* ======================================================
+   V22 — бенто-сетка главной на 10% меньше (десктоп)
+   ====================================================== */
+@media (min-width: 901px) {
+  .hero-wrap,
+  .entry-grid {
+    width: 90%;
+    margin-inline: auto;
+  }
+
+  .hero { min-height: clamp(207px, 20.7vw, 342px); }
+  .entry { min-height: clamp(135px, 11.7vw, 189px); }
+
+  .hero-title { font-size: clamp(23px, 5.4vw, 86px); }
+  .entry-title { font-size: clamp(16px, 1.8vw, 29px); }
+}
   </style>
 </head>
 
