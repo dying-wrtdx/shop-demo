@@ -3927,6 +3927,21 @@ html.smooth-scroll { scroll-behavior: auto !important; }
   /* одинаковая высота описаний, чтобы названия стояли на одном уровне */
   .guide-copy { min-height: calc(15px * 1.7 * 3); }
 }
+
+/* V20 — снова список: узкая колонка по центру, карточки ниже */
+@media (min-width: 900px) {
+  .guide-list {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: none;
+    max-width: 960px;
+    margin-inline: auto;
+    gap: clamp(26px, 3vw, 40px);
+  }
+
+  .guide-row { min-height: clamp(210px, 17vw, 250px); }
+  .guide-copy { min-height: 0; }
+}
   </style>
 </head>
 
