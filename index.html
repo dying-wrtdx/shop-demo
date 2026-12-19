@@ -3942,6 +3942,51 @@ html.smooth-scroll { scroll-behavior: auto !important; }
   .guide-row { min-height: clamp(210px, 17vw, 250px); }
   .guide-copy { min-height: 0; }
 }
+
+/* ======================================================
+   V21 — общая подложка за карточками раздела (цвет футера, пиксельные углы)
+   ====================================================== */
+
+.guide-panel {
+  max-width: 1080px;
+  margin-inline: auto;
+  filter: drop-shadow(7px 7px 0 var(--black));
+}
+
+.guide .guide-list {
+  --c: 8px;
+  --c2: 16px;
+
+  max-width: none;
+  margin-inline: 0;
+  padding: clamp(18px, 3vw, 40px);
+
+  background: var(--panel);
+  filter: none;
+  box-shadow:
+    inset 5px 5px 0 rgba(255,255,255,.06),
+    inset -5px -5px 0 rgba(0,0,0,.35);
+
+  clip-path: polygon(
+    var(--c2) 0, calc(100% - var(--c2)) 0,
+    calc(100% - var(--c2)) var(--c), calc(100% - var(--c)) var(--c),
+    calc(100% - var(--c)) var(--c2), 100% var(--c2),
+    100% calc(100% - var(--c2)), calc(100% - var(--c)) calc(100% - var(--c2)),
+    calc(100% - var(--c)) calc(100% - var(--c)), calc(100% - var(--c2)) calc(100% - var(--c)),
+    calc(100% - var(--c2)) 100%, var(--c2) 100%,
+    var(--c2) calc(100% - var(--c)), var(--c) calc(100% - var(--c)),
+    var(--c) calc(100% - var(--c2)), 0 calc(100% - var(--c2)),
+    0 var(--c2), var(--c) var(--c2),
+    var(--c) var(--c), var(--c2) var(--c)
+  );
+}
+
+/* карточки внутри подложки: без собственной тени, чуть светлее подложки */
+.guide-list .guide-row { box-shadow: inset 4px 4px 0 rgba(255,255,255,.07), inset -4px -4px 0 rgba(0,0,0,.25); }
+
+@media (min-width: 900px) {
+  .guide .guide-list { gap: clamp(20px, 2.2vw, 30px); }
+}
   </style>
 </head>
 
@@ -5560,6 +5605,7 @@ function homePage() {
 
       </div>
 
+      <div class="guide-panel">
       <div class="guide-list">
 
         ${guide.map((item, index) => `
@@ -5585,6 +5631,7 @@ function homePage() {
           </article>
         `).join("")}
 
+      </div>
       </div>
 
     </section>
