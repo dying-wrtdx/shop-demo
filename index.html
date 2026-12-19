@@ -3674,6 +3674,54 @@ a.gbtn.action:active { transform: translate(2px, 2px); }
     font-size: 14px;
   }
 }
+
+/* ======================================================
+   V10 — светлый текст, внутренний свет и тень на карточках
+   ====================================================== */
+
+.hero { background-color: #4a4f9e; }
+.entry.server { background-color: #1f938f; }
+.entry.shop { background-color: #b38a3f; }
+.entry.profile { background-color: #236aa0; }
+
+.hero,
+.entry.server,
+.entry.shop,
+.entry.profile {
+  color: var(--white);
+
+  /* свет слева сверху, тень справа снизу */
+  background-image:
+    radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.30), rgba(255,255,255,0) 58%),
+    linear-gradient(315deg, rgba(0,0,0,.28), rgba(0,0,0,0) 52%);
+}
+
+.hero,
+.entry,
+.hero:hover,
+.entry:hover,
+.hero:active,
+.entry:active {
+  box-shadow:
+    inset 5px 5px 0 rgba(255,255,255,.30),
+    inset -5px -5px 0 rgba(0,0,0,.26),
+    inset 18px 18px 36px rgba(255,255,255,.22),
+    inset -22px -22px 44px rgba(0,0,0,.34);
+}
+
+.hero-title,
+.entry-title {
+  color: var(--white);
+  text-shadow: 0 3px 0 rgba(0,0,0,.28);
+}
+
+.guide-row {
+  box-shadow:
+    inset 4px 4px 0 rgba(255,255,255,.07),
+    inset -4px -4px 0 rgba(0,0,0,.28),
+    inset 14px 14px 30px rgba(255,255,255,.05),
+    inset -18px -18px 36px rgba(0,0,0,.30);
+}
   </style>
 </head>
 
@@ -5268,9 +5316,9 @@ function homePage() {
     </div>
 
     <section class="entry-grid">
-      ${entryCard("server", "Сервер")}
       ${entryCard("shop", "Магазин")}
       ${entryCard("profile", "Профиль")}
+      ${entryCard("server", "Сервер")}
     </section>
 
     <section class="guide">
