@@ -24,6 +24,16 @@
   >
   <meta property="og:type" content="website">
 
+  <link
+    rel="preload"
+    as="image"
+    type="image/webp"
+    href="assets/builders-960.webp"
+    imagesrcset="assets/builders-480.webp 480w, assets/builders-960.webp 960w, assets/builders-1262.webp 1262w"
+    imagesizes="(max-width: 600px) 68vw, (max-width: 900px) 55vw, 700px"
+    fetchpriority="high"
+  >
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
 
   <link
@@ -3615,6 +3625,55 @@ a.gbtn.action:active { transform: translate(2px, 2px); }
 @media (max-width: 800px) {
   .guide-body { grid-template-columns: 1fr; align-items: start; }
 }
+
+/* ======================================================
+   V9 — иллюстрация на карточке «Строители»
+   ====================================================== */
+
+.hero-photo {
+  position: absolute;
+  right: 1.2%;
+  bottom: 0;
+  z-index: 1;
+  display: block;
+  height: 94%;
+  aspect-ratio: 1262 / 647;
+  max-width: 62%;
+  pointer-events: none;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+@media (max-width: 900px) {
+  .hero { min-height: 300px; }
+  .hero-photo { height: 76%; }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 345px;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .hero-photo {
+    right: 0;
+    height: auto;
+    width: 92%;
+    max-width: none;
+  }
+
+  .hero .button.large {
+    padding: 15px 18px;
+    font-size: 14px;
+  }
+}
   </style>
 </head>
 
@@ -5184,6 +5243,19 @@ function homePage() {
     >
 
       ${fx(3, 34)}
+
+      <picture class="hero-photo">
+        <img
+          src="assets/builders-960.webp"
+          srcset="assets/builders-480.webp 480w, assets/builders-960.webp 960w, assets/builders-1262.webp 1262w"
+          sizes="(max-width: 600px) 68vw, (max-width: 900px) 55vw, 700px"
+          width="1262"
+          height="647"
+          alt="Два строителя в касках с чертежом"
+          decoding="async"
+          fetchpriority="high"
+        >
+      </picture>
 
       <h1 class="hero-title">Строители</h1>
 
