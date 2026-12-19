@@ -3840,6 +3840,66 @@ html.smooth-scroll { scroll-behavior: auto !important; }
   text-shadow: 0 2px 0 rgba(0,0,0,.28), 0 0 14px rgba(0,0,0,.18);
 }
 .hero-title { text-shadow: 4px 4px 0 rgba(0,0,0,.30); }
+
+/* ======================================================
+   V18 — «Как всё устроено»: заголовок по центру, карточки по центру
+   ====================================================== */
+
+.guide .section-heading {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.guide .section-heading .stack { align-items: center; text-align: center; }
+.guide .section-title { text-align: center; }
+.guide .section-description { max-width: 520px; margin: 0 auto; text-align: center; }
+
+.guide-row {
+  --tone: #ffd84a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  min-height: clamp(230px, 22vw, 300px);
+}
+
+.guide-row[data-tone="builders"] { --tone: #8d93ee; }
+.guide-row[data-tone="server"]   { --tone: #45c9c2; }
+.guide-row[data-tone="shop"]     { --tone: #e6b85c; }
+.guide-row[data-tone="profile"]  { --tone: #63b8f2; }
+
+.guide-head { align-items: center; gap: 0; }
+
+.guide-title {
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1.05;
+  color: #fff;
+  transition: color .25s;
+}
+
+.guide-row:hover .guide-title,
+.guide-row:focus-within .guide-title { color: var(--tone); }
+
+.guide-body { display: flex; flex-direction: column; align-items: center; gap: 18px; grid-template-columns: none; }
+
+.guide-copy { max-width: 560px; gap: 0; }
+
+.guide-copy p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #c3c3cf;
+}
+
+/* краткое описание: только первый абзац */
+.guide-copy p:nth-child(n+2) { display: none; }
+
+.guide-body .button { margin-top: 2px; }
   </style>
 </head>
 
@@ -5445,10 +5505,6 @@ function homePage() {
 
         <div class="stack">
 
-          <span class="eyebrow gold-text">
-            04 раздела / 01 платформа
-          </span>
-
           <h2 class="section-title">
             Как всё<br>устроено
           </h2>
@@ -5465,10 +5521,9 @@ function homePage() {
       <div class="guide-list">
 
         ${guide.map((item, index) => `
-          <article class="guide-row" style="--accent:${item.color}">
+          <article class="guide-row" data-tone="${item.route}" style="--accent:${item.color}">
 
             <div class="guide-head">
-              <span class="guide-number">/ 0${index + 1}</span>
               <h3 class="guide-title">${item.title}</h3>
             </div>
 
