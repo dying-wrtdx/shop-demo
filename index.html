@@ -4061,6 +4061,72 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 }
 
 .hero:focus-visible { outline: 4px solid var(--white); outline-offset: 6px; }
+
+/* ======================================================
+   V24 — верхняя навигация: пиксельные углы, цвета карточек главной
+   ====================================================== */
+
+.nav-link[data-page="home"]      { --tone: #ffd84a; --on-tone: #111; }
+.nav-link[data-page="builders"],
+.nav-link[data-page="portfolio"] { --tone: #4a4f9e; --on-tone: #fff; }
+.nav-link[data-page="shop"]      { --tone: #896729; --on-tone: #fff; }
+.nav-link[data-page="server"]    { --tone: #137a77; --on-tone: #fff; }
+.nav-link[data-page="chats"]     { --tone: #1f73ac; --on-tone: #fff; }
+.nav-link[data-page="about"]     { --tone: #ffd84a; --on-tone: #111; }
+
+/* пиксельное скругление: фон + четыре полоски того же цвета, углы выкушены */
+.nav-link {
+  border-radius: 0;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+
+.nav-link:hover:not(.active),
+.nav-link:focus-visible:not(.active) {
+  background: var(--tone);
+  color: var(--on-tone);
+  box-shadow:
+    0 -3px 0 0 var(--tone),
+    0 3px 0 0 var(--tone),
+    -3px 0 0 0 var(--tone),
+    3px 0 0 0 var(--tone);
+}
+
+@media (min-width: 1051px) {
+  .nav-link:hover:not(.active) { background: var(--tone); }
+
+  .nav-link.active { color: var(--on-tone); }
+
+  .nav-pill {
+    transition:
+      transform .38s cubic-bezier(.3,1.4,.5,1),
+      width .38s cubic-bezier(.3,1.4,.5,1),
+      background .25s,
+      opacity .2s;
+    box-shadow:
+      0 -3px 0 0 var(--black),
+      0 3px 0 0 var(--black),
+      -3px 0 0 0 var(--black),
+      3px 0 0 0 var(--black),
+      inset -3px -3px 0 0 rgba(0,0,0,.18);
+  }
+
+  .navigation[data-route="home"] .nav-pill      { background: #ffd84a; }
+  .navigation[data-route="builders"] .nav-pill,
+  .navigation[data-route="portfolio"] .nav-pill { background: #4a4f9e; }
+  .navigation[data-route="shop"] .nav-pill      { background: #896729; }
+  .navigation[data-route="server"] .nav-pill    { background: #137a77; }
+  .navigation[data-route="chats"] .nav-pill     { background: #1f73ac; }
+  .navigation[data-route="about"] .nav-pill     { background: #ffd84a; }
+}
+
+/* мобильное меню: активный пункт тоже в цвет карточки */
+@media (max-width: 1050px) {
+  .nav-link.active {
+    background: var(--tone);
+    color: var(--on-tone);
+    border-color: var(--black);
+  }
+}
   </style>
 </head>
 
@@ -5447,9 +5513,11 @@ function renderHeader() {
     nav.innerHTML =
       '<span class="nav-pill" aria-hidden="true"></span>' +
       pages.map(([key, title]) =>
-        `<a href="#${key}" class="nav-link">${title}</a>`
+        `<a href="#${key}" class="nav-link" data-page="${key}">${title}</a>`
       ).join("");
   }
+
+  nav.dataset.route = route;
 
   nav.querySelectorAll(".nav-link").forEach((link, i) => {
     const active = pages[i][0] === route;
