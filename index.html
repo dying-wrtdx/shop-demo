@@ -3824,6 +3824,9 @@ a.gbtn.action:active { transform: translate(2px, 2px); }
 @media (min-width: 601px) and (max-width: 900px) {
   .hero-photo { right: 5%; height: 82%; }
 }
+
+/* плавная прокрутка управляется скриптом */
+html.smooth-scroll { scroll-behavior: auto !important; }
   </style>
 </head>
 
@@ -8429,6 +8432,113 @@ window.addEventListener("resize", placeNavPill);
 document.fonts?.ready.then(placeNavPill);
 
 $("#year").textContent = new Date().getFullYear();
+
+
+/* ======================================================
+   Плавная прокрутка: инерция, мягкость, размытие в движении
+   ====================================================== */
+
+(function initSmoothScroll() {
+  if (!canHover || reduceMotion) return;
+
+  document.documentElement.classList.add("smooth-scroll");
+
+  const app = document.getElementById("app");
+  const EASE = 7.5;      // выше — быстрее догоняет цель (меньше инерции)
+  const STEP = 0.9;      // множитель шага колеса
+  const MAX_BLUR = 1.2;  // px, размытие на максимальной скорости
+
+  let current = window.scrollY;
+  let target = current;
+  let last = current;
+  let raf = 0;
+  let prevTime = 0;
+
+  const maxScroll = () =>
+    Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+  const clamp = value => Math.min(maxScroll(), Math.max(0, value));
+
+  function insideScrollable(node) {
+    while (node && node !== document.body && node.nodeType === 1) {
+      const style = getComputedStyle(node);
+
+      if (
+        /(auto|scroll)/.test(style.overflowY) &&
+        node.scrollHeight > node.clientHeight + 1
+      ) {
+        return true;
+      }
+
+      node = node.parentElement;
+    }
+
+    return false;
+  }
+
+  function setBlur(amount) {
+    if (!app) return;
+    app.style.filter = amount > 0.15 ? `blur(${amount.toFixed(2)}px)` : "";
+  }
+
+  function frame(time) {
+    const dt = Math.min(0.05, (time - (prevTime || time)) / 1000 || 0.016);
+    prevTime = time;
+
+    const before = current;
+    current += (target - current) * (1 - Math.exp(-EASE * dt));
+
+    if (Math.abs(target - current) < 0.25) current = target;
+
+    window.scrollTo(0, current);
+    last = window.scrollY;
+
+    const speed = Math.abs(current - before) / Math.max(dt, 0.001);
+    setBlur(Math.min(MAX_BLUR, speed / 900));
+
+    if (current !== target) {
+      raf = requestAnimationFrame(frame);
+    } else {
+      raf = 0;
+      prevTime = 0;
+      setBlur(0);
+    }
+  }
+
+  window.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.defaultPrevented) return;
+    if (document.querySelector("dialog[open]")) return;
+    if (insideScrollable(event.target)) return;
+
+    event.preventDefault();
+
+    const unit = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? window.innerHeight : 1;
+
+    if (!raf) {
+      current = window.scrollY;
+      target = current;
+    }
+
+    target = clamp(target + event.deltaY * unit * STEP);
+
+    if (!raf) raf = requestAnimationFrame(frame);
+  }, { passive: false });
+
+  // прокрутка не нами (клавиши, полоса прокрутки, смена страницы): синхронизируемся
+  window.addEventListener("scroll", () => {
+    if (Math.abs(window.scrollY - last) < 2) return;
+
+    cancelAnimationFrame(raf);
+    raf = 0;
+    prevTime = 0;
+    current = target = last = window.scrollY;
+    setBlur(0);
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    target = clamp(target);
+  });
+})();
 
 window.addEventListener("hashchange", render);
 
