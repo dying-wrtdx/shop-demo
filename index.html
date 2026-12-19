@@ -3827,6 +3827,19 @@ a.gbtn.action:active { transform: translate(2px, 2px); }
 
 /* плавная прокрутка управляется скриптом */
 html.smooth-scroll { scroll-behavior: auto !important; }
+
+/* V17 — читаемый белый текст на карточках: глубже фон, мягкая тень под буквами */
+.hero { background-color: #4a4f9e; }
+.entry.server { background-color: #137a77; }
+.entry.shop { background-color: #896729; }
+.entry.profile { background-color: #1f73ac; }
+
+.hero-title,
+.entry-title {
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0,0,0,.28), 0 0 14px rgba(0,0,0,.18);
+}
+.hero-title { text-shadow: 4px 4px 0 rgba(0,0,0,.30); }
   </style>
 </head>
 
