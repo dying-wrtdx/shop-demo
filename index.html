@@ -8446,7 +8446,7 @@ $("#year").textContent = new Date().getFullYear();
   const app = document.getElementById("app");
   const EASE = 7.5;      // выше — быстрее догоняет цель (меньше инерции)
   const STEP = 0.9;      // множитель шага колеса
-  const MAX_BLUR = 1.2;  // px, размытие на максимальной скорости
+  const MAX_BLUR = 0;    // размытие в движении отключено
 
   let current = window.scrollY;
   let target = current;
