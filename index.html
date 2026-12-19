@@ -4030,7 +4030,10 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 }
 
 .hero,
-.entry { transition: translate .25s cubic-bezier(.2,.9,.3,1.3); }
+.entry {
+  translate: var(--px, 0px) var(--py, 0px);
+  transition: translate .22s cubic-bezier(.2,.8,.3,1);
+}
 
 .hero-title,
 .entry-title,
@@ -4039,8 +4042,11 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 .hero-photo img { transition: transform .4s cubic-bezier(.2,.9,.3,1.2); transform-origin: 85% 100%; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* карточка не прыгает в угол, а следует за курсором (см. скрипт ниже) */
   .hero:hover,
-  .entry:hover { translate: 0 -5px; }
+  .entry:hover,
+  .hero.interactive:hover,
+  .entry.interactive:hover { transform: none; }
 
   .hero:hover::after,
   .entry:hover::after { animation: card-shine 1.2s cubic-bezier(.4,.1,.3,1) 1 forwards; }
@@ -8596,6 +8602,20 @@ function queueHud() {
   if (!hudFrame) hudFrame = requestAnimationFrame(paintHud);
 }
 
+let hotFollow = null;
+const FOLLOW_MAX = 9; // px: насколько карточка тянется за курсором
+
+function resetFollow(card) {
+  if (!card) return;
+  card.style.removeProperty("--px");
+  card.style.removeProperty("--py");
+}
+
+document.documentElement.addEventListener("mouseleave", () => {
+  resetFollow(hotFollow);
+  hotFollow = null;
+});
+
 document.addEventListener("pointermove", event => {
   if (!canHover || event.pointerType === "touch") return;
 
@@ -8627,6 +8647,22 @@ document.addEventListener("pointermove", event => {
         (event.clientY - rect.top - rect.height / 2) * .2 + "px"
       );
     }
+  }
+
+  const follow = event.target.closest?.(".hero, .entry") || null;
+
+  if (follow !== hotFollow) {
+    resetFollow(hotFollow);
+    hotFollow = follow;
+  }
+
+  if (follow && !reduceMotion) {
+    const rect = follow.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - .5;
+    const ny = (event.clientY - rect.top) / rect.height - .5;
+
+    follow.style.setProperty("--px", (nx * 2 * FOLLOW_MAX).toFixed(1) + "px");
+    follow.style.setProperty("--py", (ny * 2 * FOLLOW_MAX).toFixed(1) + "px");
   }
 
   const card = event.target.closest?.(".tilt") || null;
