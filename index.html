@@ -4243,7 +4243,8 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 .guide-title { font-size: clamp(20px, 1.9vw, 28px); }
 
 .guide-copy { max-width: none; min-height: 0; }
-.guide-copy p { font-size: 13px; line-height: 1.6; }
+.guide-copy p { font-size: 15px; line-height: 1.65; color: #d3d4de; }
+.guide .section-description { font-size: 17px; }
 
 .guide-body { gap: 14px; }
 
@@ -4253,7 +4254,8 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 
 @media (min-width: 1000px) {
   .guide .guide-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .guide-row { justify-content: space-between; }
+  .guide-row { justify-content: flex-start; }
+  .guide-copy { min-height: calc(15px * 1.65 * 5); }
 }
 
 @media (min-width: 901px) {
