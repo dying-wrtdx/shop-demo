@@ -4261,6 +4261,417 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 @media (min-width: 901px) {
   .guide-panel { width: 90%; }
 }
+
+/* ======================================================
+   V24 — пиксельная ID-карточка игрока
+   Все размеры внутри карточки в cqw: она масштабируется целиком.
+   ====================================================== */
+
+.idc-wrap {
+  width: min(100%, 640px);
+  margin-inline: auto;
+  filter: drop-shadow(7px 7px 0 var(--black));
+}
+
+.idc {
+  --c: 6px;
+  --c2: 12px;
+  --ink: #19191d;
+  --paper: #fff9ed;
+  --dim: #6d6a78;
+  --rank: var(--blue);
+
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1.586;
+  overflow: hidden;
+
+  color: var(--ink);
+  background: var(--paper);
+
+  clip-path: polygon(
+    var(--c2) 0, calc(100% - var(--c2)) 0,
+    calc(100% - var(--c2)) var(--c), calc(100% - var(--c)) var(--c),
+    calc(100% - var(--c)) var(--c2), 100% var(--c2),
+    100% calc(100% - var(--c2)), calc(100% - var(--c)) calc(100% - var(--c2)),
+    calc(100% - var(--c)) calc(100% - var(--c)), calc(100% - var(--c2)) calc(100% - var(--c)),
+    calc(100% - var(--c2)) 100%, var(--c2) 100%,
+    var(--c2) calc(100% - var(--c)), var(--c) calc(100% - var(--c)),
+    var(--c) calc(100% - var(--c2)), 0 calc(100% - var(--c2)),
+    0 var(--c2), var(--c) var(--c2),
+    var(--c) var(--c), var(--c2) var(--c)
+  );
+}
+
+/* растровая «голограмма» справа, как на настоящих карточках */
+.idc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(25,25,29,.16) 1.2px, transparent 1.7px) 0 0 / 7px 7px;
+  -webkit-mask-image: linear-gradient(105deg, transparent 45%, #000 95%);
+  mask-image: linear-gradient(105deg, transparent 45%, #000 95%);
+}
+
+.idc > * { position: relative; z-index: 1; }
+
+.idc-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: clamp(7px, 1.5cqw, 10px);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* верхняя полоса: цвет ранга, прорезь под ремешок */
+.idc-band {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4.4cqw 4cqw 1.2cqw;
+  background: var(--rank);
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.25);
+
+  font-family: var(--mono);
+  font-size: clamp(8px, 1.8cqw, 12px);
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.idc-slot {
+  position: absolute;
+  top: 1.3cqw;
+  left: 50%;
+  width: 14cqw;
+  height: max(8px, 2.2cqw);
+  transform: translateX(-50%);
+  background: var(--bg);
+  box-shadow: inset 0 3px 0 rgba(0,0,0,.55);
+  clip-path: polygon(
+    2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px,
+    100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px),
+    0 calc(100% - 2px), 0 2px, 2px 2px
+  );
+}
+
+.idc-nickrow {
+  min-width: 0;
+  padding: 1.8cqw 4cqw 0;
+}
+
+.idc-nick {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-family: var(--display);
+  font-size: clamp(16px, 5.6cqw, 38px);
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+
+.idc-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 22cqw minmax(0, 1fr);
+  align-items: center;
+  gap: 4cqw;
+  min-height: 0;
+  padding: 1.4cqw 4cqw;
+}
+
+/* голова: сетка 8×8, у каждого угла убран один крупный пиксель */
+.idc-head,
+.idc-head-in {
+  --b: 12.5%;
+
+  clip-path: polygon(
+    var(--b) 0, calc(100% - var(--b)) 0,
+    calc(100% - var(--b)) var(--b), 100% var(--b),
+    100% calc(100% - var(--b)), calc(100% - var(--b)) calc(100% - var(--b)),
+    calc(100% - var(--b)) 100%, var(--b) 100%,
+    var(--b) calc(100% - var(--b)), 0 calc(100% - var(--b)),
+    0 var(--b), var(--b) var(--b)
+  );
+}
+
+.idc-head {
+  aspect-ratio: 1;
+  padding: 1.2cqw;
+  background: var(--ink);
+}
+
+.idc-head-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #d9d2c3;
+}
+
+.idc-head-in .avatar,
+.idc-head-in img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.idc-head-in img {
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.idc-head-in img.ok { opacity: 1; }
+
+.idc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8cqw;
+  min-width: 0;
+}
+
+.idc-fields {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2cqw;
+}
+
+.idc-value {
+  display: inline-block;
+  margin-top: .6cqw;
+  font-family: var(--display);
+  font-size: clamp(10px, 2.9cqw, 18px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.idc-rank { box-shadow: inset 0 -.9cqw 0 var(--rank); }
+
+.idc-xp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.idc-xp-num,
+.idc-xp-next {
+  font-family: var(--mono);
+  font-size: clamp(7px, 1.6cqw, 11px);
+  font-weight: 700;
+}
+
+.idc-xp-next { margin-top: .8cqw; color: var(--dim); }
+
+.idc-bar {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 2px;
+  height: clamp(10px, 2.6cqw, 17px);
+  margin-top: .8cqw;
+  padding: 3px;
+  background: var(--ink);
+}
+
+.idc-bar i { background: #3a3a46; }
+.idc-bar i.on { background: var(--rank); }
+
+.idc-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: max(6px, 1.6cqw);
+}
+
+/* плитка соцсети: рамка из четырёх полосок — углы «выкушены» как у кнопок */
+.idc-social {
+  --s: clamp(20px, 5.6cqw, 34px);
+
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--s);
+  height: var(--s);
+  padding: calc(var(--s) * .24);
+
+  background: var(--brand, #999);
+  color: #fff;
+
+  box-shadow:
+    0 -2px 0 0 var(--ink),
+    0 2px 0 0 var(--ink),
+    -2px 0 0 0 var(--ink),
+    2px 0 0 0 var(--ink),
+    inset -3px -3px 0 0 rgba(0,0,0,.25),
+    inset 3px 3px 0 0 rgba(255,255,255,.3);
+
+  transition: transform .12s;
+}
+
+a.idc-social:hover { transform: translateY(-2px); }
+
+.idc-social svg { width: 100%; height: 100%; }
+
+.idc-social.off {
+  background: #e9e2d1;
+  color: #c4bba6;
+  box-shadow:
+    0 -2px 0 0 #c4bba6,
+    0 2px 0 0 #c4bba6,
+    -2px 0 0 0 #c4bba6,
+    2px 0 0 0 #c4bba6;
+}
+
+.idc-foot {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 1cqw 4cqw 2.4cqw;
+}
+
+.idc-barcode {
+  flex: none;
+  width: 20cqw;
+  height: 6cqw;
+  color: var(--ink);
+}
+
+.idc-sign {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 6cqw;
+  color: #2a2f7a;
+}
+
+.idc-sign svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: miter;
+  shape-rendering: crispEdges;
+  overflow: visible;
+}
+
+.idc-sign .idc-label {
+  position: absolute;
+  left: 0;
+  bottom: -2.2cqw;
+  font-size: clamp(6px, 1.2cqw, 8px);
+}
+
+.idc-stamp {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 10cqw;
+  aspect-ratio: 1;
+
+  border: max(2px, .5cqw) solid #4a4f9e;
+  color: #4a4f9e;
+  opacity: .75;
+  transform: rotate(-14deg);
+
+  font-family: var(--mono);
+  font-size: clamp(6px, 1.5cqw, 10px);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  pointer-events: none;
+}
+
+.idc .idc-portfolio {
+  flex: none;
+  margin-left: auto;
+  min-height: 0;
+  padding: 1.5cqw 2.6cqw;
+  gap: 1.2cqw;
+  font-size: clamp(9px, 2cqw, 13px);
+}
+
+.idc-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 1.3cqw 4cqw;
+  background: var(--ink);
+  color: var(--rank);
+
+  font-family: var(--mono);
+  font-size: clamp(7px, 1.7cqw, 11px);
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.idc-pips { display: flex; gap: max(3px, .7cqw); }
+
+.idc-pips i {
+  width: max(6px, 1.6cqw);
+  aspect-ratio: 1;
+  background: #3a3a46;
+}
+
+.idc-pips i.on { background: var(--rank); }
+
+/* страница игрока и вкладка в кабинете */
+.player-page {
+  display: grid;
+  gap: 32px;
+}
+
+.player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.player-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.idc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 700px) {
+  .idc-form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .idc-wrap { filter: drop-shadow(4px 4px 0 var(--black)); }
+
+  .idc {
+    --c: 4px;
+    --c2: 8px;
+    aspect-ratio: auto;
+  }
+
+  .idc-main { grid-template-columns: 30cqw minmax(0, 1fr); padding-block: 3cqw; }
+  .idc-foot { flex-wrap: wrap; padding-bottom: 4cqw; }
+  .idc-barcode { width: 30cqw; height: 9cqw; }
+  .idc-sign { height: 9cqw; }
+  .idc-stamp { display: none; }
+}
   </style>
 </head>
 
@@ -5715,6 +6126,16 @@ function getRoute() {
     .replace(/^#/, "")
     .split("?")[0];
 
+  if (value.startsWith("player/")) {
+    try {
+      playerParam = decodeURIComponent(value.slice(7));
+    } catch {
+      playerParam = "";
+    }
+
+    return "player";
+  }
+
   const available = [
     ...pages.map(page => page[0]),
     "profile",
@@ -5758,12 +6179,14 @@ function render() {
     server: serverPage,
     chats: chatsPage,
     about: aboutPage,
-    profile: profilePage
+    profile: profilePage,
+    player: playerPage
   };
 
-  const title =
-    pages.find(page => page[0] === route)?.[1] ||
-    "Личный кабинет";
+  const title = route === "player"
+    ? "Профиль " + playerParam
+    : pages.find(page => page[0] === route)?.[1] ||
+      "Личный кабинет";
 
   document.title = route === "home"
     ? "Msbuilders — платформа Minecraft-строителей"
@@ -6984,6 +7407,681 @@ function logout() {
 }
 
 /* ======================================================
+   PLAYER ID CARD
+   Публичный профиль игрока в виде пиксельной ID-карточки.
+   Данные читаются и пишутся только через loadPlayerProfile /
+   savePlayerProfile: с появлением сервера менять нужно будет
+   только эти две функции.
+   ====================================================== */
+
+let playerParam = "";
+
+const NICK_PATTERN = /^[A-Za-z0-9_]{3,16}$/;
+
+/* Пороги опыта временные — потом их заменит опыт из Discord-бота. */
+const RANKS = [
+  { name: "Строитель I",   xp: 0,     color: "var(--blue)"   },
+  { name: "Строитель II",  xp: 500,   color: "var(--green)"  },
+  { name: "Строитель III", xp: 1500,  color: "var(--yellow)" },
+  { name: "Зодчий",        xp: 3500,  color: "var(--orange)" },
+  { name: "Архитектор",    xp: 7000,  color: "var(--pink)"   },
+  { name: "Мастер",        xp: 12000, color: "var(--purple)" },
+  { name: "Грандмастер",   xp: 20000, color: "var(--red)"    }
+];
+
+const SOCIALS = [
+  {
+    key: "telegram",
+    name: "Telegram",
+    color: "#2aabee",
+    hosts: ["t.me", "telegram.me"],
+    base: "https://t.me/",
+    hint: "@ник или t.me/ник",
+    glyph: [
+      "..........#",
+      "........###",
+      "......#####",
+      "....#######",
+      "..#########",
+      "...###.####",
+      "....#..####",
+      ".......###."
+    ]
+  },
+  {
+    key: "discord",
+    name: "Discord",
+    color: "#5865f2",
+    hosts: ["discord.gg", "discord.com", "discordapp.com"],
+    base: "https://discord.gg/",
+    hint: "discord.gg/код-приглашения",
+    glyph: [
+      ".##...##.",
+      "#########",
+      "##.###.##",
+      "##.###.##",
+      "#########",
+      ".##.#.##.",
+      "..#...#.."
+    ]
+  },
+  {
+    key: "patreon",
+    name: "Patreon",
+    color: "#ff424d",
+    hosts: ["patreon.com"],
+    base: "https://www.patreon.com/",
+    hint: "patreon.com/ник",
+    glyph: [
+      "#...####.",
+      "#..######",
+      "#.#######",
+      "#.#######",
+      "#.#######",
+      "#..######",
+      "#...####.",
+      "#........"
+    ]
+  },
+  {
+    key: "boosty",
+    name: "Boosty",
+    color: "#f15f2c",
+    hosts: ["boosty.to"],
+    base: "https://boosty.to/",
+    hint: "boosty.to/ник",
+    glyph: [
+      "...####.",
+      "..####..",
+      ".####...",
+      "#######.",
+      "..####..",
+      "..###...",
+      ".###....",
+      ".##....."
+    ]
+  },
+  {
+    key: "youtube",
+    name: "YouTube",
+    color: "#e52d27",
+    hosts: ["youtube.com", "youtu.be"],
+    base: "https://www.youtube.com/@",
+    hint: "@канал или ссылка на канал",
+    glyph: [
+      ".#####.",
+      "#######",
+      "##.####",
+      "##..###",
+      "##.####",
+      "#######",
+      ".#####."
+    ]
+  }
+];
+
+/* Возвращает безопасный https-адрес, "" для пустого ввода
+   или null, если ссылка не похожа на нужную соцсеть. */
+function normalizeSocial(social, raw) {
+  let text = String(raw ?? "").trim();
+
+  if (!text) return "";
+  if (text.length > 200) return null;
+
+  if (/^@?[A-Za-z0-9_-]{2,64}$/.test(text)) {
+    return social.base + text.replace(/^@/, "");
+  }
+
+  if (!/^https?:\/\//i.test(text)) text = "https://" + text;
+
+  let url;
+
+  try {
+    url = new URL(text);
+  } catch {
+    return null;
+  }
+
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+
+  if (!social.hosts.some(h => host === h || host.endsWith("." + h))) {
+    return null;
+  }
+
+  url.protocol = "https:";
+
+  return url.href;
+}
+
+function defaultProfile() {
+  return {
+    xp: 0,
+    issued: "",
+    telegram: "",
+    discord: "",
+    patreon: "",
+    boosty: "",
+    youtube: ""
+  };
+}
+
+function cleanProfile(raw) {
+  const out = defaultProfile();
+
+  if (!raw || typeof raw !== "object") return out;
+
+  out.xp = Math.max(0, Math.min(999999, Math.floor(Number(raw.xp) || 0)));
+
+  out.issued = /^\d{4}-\d{2}-\d{2}$/.test(raw.issued) ? raw.issued : "";
+
+  SOCIALS.forEach(social => {
+    out[social.key] = normalizeSocial(social, raw[social.key]) || "";
+  });
+
+  return out;
+}
+
+function loadPlayerProfile(nick) {
+  const saved = readStorage("msb-profile-" + nick, null);
+
+  return {
+    profile: cleanProfile(saved),
+    exists: Boolean(saved)
+  };
+}
+
+function savePlayerProfile(nick, profile) {
+  return saveStorage("msb-profile-" + nick, profile);
+}
+
+function rankInfo(xp) {
+  let index = 0;
+
+  RANKS.forEach((rank, i) => {
+    if (xp >= rank.xp) index = i;
+  });
+
+  const rank = RANKS[index];
+  const next = RANKS[index + 1] || null;
+
+  const progress = next
+    ? (xp - rank.xp) / (next.xp - rank.xp)
+    : 1;
+
+  return {
+    index,
+    rank,
+    next,
+    progress: Math.min(1, Math.max(0, progress))
+  };
+}
+
+function nickHash(nick, salt = 7) {
+  return [...String(nick)].reduce(
+    (a, c) => (a * 31 + c.charCodeAt(0)) >>> 0,
+    salt
+  );
+}
+
+function cardNumber(nick) {
+  const a = String(nickHash(nick) % 10000).padStart(4, "0");
+  const b = String(nickHash(nick, 13) % 10000).padStart(4, "0");
+
+  return `MSB-${a}-${b}`;
+}
+
+function todayISO() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, "0");
+
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function portfolioHref(nick) {
+  return "#portfolio?author=" + encodeURIComponent(nick);
+}
+
+function profileUrl(nick) {
+  return location.href.split("#")[0] +
+    "#player/" + encodeURIComponent(nick);
+}
+
+function pixelGlyph(rows) {
+  let rects = "";
+
+  rows.forEach((line, y) => {
+    [...line].forEach((cell, x) => {
+      if (cell === "#") {
+        rects += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+      }
+    });
+  });
+
+  return `
+    <svg
+      viewBox="0 0 ${rows[0].length} ${rows.length}"
+      shape-rendering="crispEdges"
+      fill="currentColor"
+      aria-hidden="true"
+    >${rects}</svg>
+  `;
+}
+
+function barcode(nick) {
+  let h = nickHash(nick, 29);
+  let x = 0;
+  let bars = "";
+
+  for (let i = 0; i < 34; i++) {
+    h = (Math.imul(h, 1103515245) + 12345) >>> 0;
+
+    const w = 1 + ((h >>> 16) % 3);
+
+    if (i % 2 === 0) {
+      bars += `<rect x="${x}" y="0" width="${w}" height="16"/>`;
+    }
+
+    x += w;
+  }
+
+  return `
+    <svg
+      class="idc-barcode"
+      viewBox="0 0 ${x} 16"
+      preserveAspectRatio="none"
+      shape-rendering="crispEdges"
+      fill="currentColor"
+      aria-hidden="true"
+    >${bars}</svg>
+  `;
+}
+
+function signature(nick) {
+  let h = nickHash(nick, 41);
+  let path = "";
+
+  for (let i = 0; i <= 10; i++) {
+    h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+
+    const y = 4 + ((h >>> 20) % 14);
+
+    path += (i ? " L" : "M") + (i * 6) + " " + y;
+  }
+
+  return `
+    <svg viewBox="0 0 60 24" preserveAspectRatio="none" aria-hidden="true">
+      <path d="${path}" />
+      <path d="M4 21 L52 21" />
+    </svg>
+  `;
+}
+
+function playerHead(nick) {
+  const n = esc(nick);
+
+  return `
+    <div class="idc-head">
+      <div class="idc-head-in">
+        ${avatar(nick, 64)}
+        <img
+          src="https://minotar.net/helm/${n}/128.png"
+          alt="Голова игрока ${n}"
+          loading="lazy"
+          decoding="async"
+          onload="this.classList.add('ok')"
+          onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='https://mc-heads.net/avatar/${n}/128'}"
+        >
+      </div>
+    </div>
+  `;
+}
+
+function socialLinks(profile) {
+  return `
+    <div class="idc-socials">
+      ${SOCIALS.map(social => {
+        const url = profile[social.key];
+
+        if (!url) {
+          return `
+            <span
+              class="idc-social off"
+              style="--brand:${social.color}"
+              title="${social.name}: не указано"
+              aria-hidden="true"
+            >${pixelGlyph(social.glyph)}</span>
+          `;
+        }
+
+        return `
+          <a
+            class="idc-social"
+            style="--brand:${social.color}"
+            href="${esc(url)}"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            title="${social.name}"
+            aria-label="${social.name}"
+          >${pixelGlyph(social.glyph)}</a>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function idCard(nick, profile) {
+  const SEGMENTS = 20;
+
+  const { rank, next, progress, index } = rankInfo(profile.xp);
+
+  const filled = next ? Math.round(progress * SEGMENTS) : SEGMENTS;
+  const percent = next ? Math.round(progress * 100) : 100;
+
+  const fmt = value => Number(value).toLocaleString("ru-RU");
+
+  const issued = profile.issued
+    ? profile.issued.split("-").reverse().join(".")
+    : "—";
+
+  const bar = Array.from({ length: SEGMENTS }, (_, i) =>
+    `<i class="${i < filled ? "on" : ""}"></i>`
+  ).join("");
+
+  const pips = RANKS.map((_, i) =>
+    `<i class="${i <= index ? "on" : ""}"></i>`
+  ).join("");
+
+  return `
+    <div class="idc-wrap">
+      <article
+        class="idc"
+        style="--rank:${rank.color}"
+        aria-label="ID-карточка игрока ${esc(nick)}"
+      >
+
+        <div class="idc-band">
+          <span class="idc-slot" aria-hidden="true"></span>
+          <span>Msbuilders · ID-карта</span>
+          <span>№ ${cardNumber(nick)}</span>
+        </div>
+
+        <div class="idc-nickrow">
+          <span class="idc-label">Никнейм</span>
+          <h2 class="idc-nick">${esc(nick)}</h2>
+        </div>
+
+        <div class="idc-main">
+
+          ${playerHead(nick)}
+
+          <div class="idc-info">
+
+            <div class="idc-fields">
+
+              <div>
+                <span class="idc-label">Ранг</span>
+                <strong class="idc-value idc-rank">${rank.name}</strong>
+              </div>
+
+              <div>
+                <span class="idc-label">Выдана</span>
+                <strong class="idc-value">${issued}</strong>
+              </div>
+
+            </div>
+
+            <div>
+
+              <div class="idc-xp-head">
+                <span class="idc-label">Уровень строительства</span>
+
+                <span class="idc-xp-num">
+                  ${next
+                    ? `${fmt(profile.xp)} / ${fmt(next.xp)} XP`
+                    : `${fmt(profile.xp)} XP`}
+                </span>
+              </div>
+
+              <div
+                class="idc-bar"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="${percent}"
+                aria-label="Прогресс ранга"
+              >${bar}</div>
+
+              <p class="idc-xp-next">
+                ${next
+                  ? `До ранга «${next.name}»: ${fmt(next.xp - profile.xp)} XP`
+                  : "Высший ранг достигнут"}
+              </p>
+
+            </div>
+
+            ${socialLinks(profile)}
+
+          </div>
+
+        </div>
+
+        <div class="idc-foot">
+
+          ${barcode(nick)}
+
+          <div class="idc-sign">
+            ${signature(nick)}
+            <span class="idc-label">Подпись</span>
+          </div>
+
+          <span class="idc-stamp" aria-hidden="true">MSB<br>OFFICIAL</span>
+
+          <a class="button yellow small idc-portfolio" href="${portfolioHref(nick)}">
+            Портфолио
+            ${icon("arrow", 16)}
+          </a>
+
+        </div>
+
+        <div class="idc-strip">
+          <span>${IP.toUpperCase()}</span>
+          <span class="idc-pips" aria-hidden="true">${pips}</span>
+        </div>
+
+      </article>
+    </div>
+  `;
+}
+
+function playerPage() {
+  const nick = playerParam;
+
+  if (!NICK_PATTERN.test(nick)) {
+    return `
+      ${pageIntro(
+        "ID-КАРТОЧКА",
+        "Игрок не найден",
+        "Проверьте ссылку: никнейм состоит из латинских букв, цифр и «_», от 3 до 16 символов.",
+        "orange"
+      )}
+
+      <div>
+        <a class="button yellow" href="#builders">
+          К каталогу строителей
+        </a>
+      </div>
+    `;
+  }
+
+  const { profile, exists } = loadPlayerProfile(nick);
+
+  const own = user === nick;
+
+  return `
+    <div class="player-page">
+
+      <div>
+        ${pageIntro(
+          "ID-КАРТОЧКА",
+          "Профиль игрока",
+          "Публичная карточка игрока платформы Msbuilders.",
+          "green"
+        )}
+      </div>
+
+      ${idCard(nick, profile)}
+
+      <div class="player-actions">
+
+        ${own ? `
+          <button class="button green small" data-action="edit-id-card">
+            Настроить карточку
+          </button>
+        ` : ""}
+
+        <button
+          class="button dark small"
+          data-action="copy-profile-link"
+          data-value="${esc(nick)}"
+        >
+          ${icon("copy", 16)}
+          Скопировать ссылку
+        </button>
+
+      </div>
+
+      ${exists ? "" : `
+        <p class="player-note">Этот игрок ещё не заполнил профиль.</p>
+      `}
+
+    </div>
+  `;
+}
+
+function idCardPanel() {
+  const { profile } = loadPlayerProfile(user);
+
+  return `
+    <h1 class="section-title">ID-карточка</h1>
+
+    <div id="idPreview">
+      ${idCard(user, profile)}
+    </div>
+
+    <div class="player-actions">
+
+      <a class="button yellow small" href="#player/${encodeURIComponent(user)}">
+        Публичная страница
+        ${icon("arrow", 16)}
+      </a>
+
+      <button
+        class="button dark small"
+        data-action="copy-profile-link"
+        data-value="${esc(user)}"
+      >
+        ${icon("copy", 16)}
+        Скопировать ссылку
+      </button>
+
+    </div>
+
+    <form id="idForm" class="card card-pad stack">
+
+      <h2 class="card-title">Ссылки на карточке</h2>
+
+      <p class="muted small-text">
+        Можно вставить полную ссылку или короткий ник. Пустые поля
+        остаются на карточке серыми.
+      </p>
+
+      <div class="idc-form-grid">
+
+        ${SOCIALS.map(social => `
+          <label class="field">
+
+            <span>${social.name}</span>
+
+            <input
+              type="text"
+              name="${social.key}"
+              value="${esc(profile[social.key])}"
+              placeholder="${esc(social.hint)}"
+              maxlength="200"
+              autocomplete="off"
+            >
+
+          </label>
+        `).join("")}
+
+      </div>
+
+      <label class="field">
+
+        <span>Опыт строителя (тестовое поле — позже его будет выдавать Discord-бот)</span>
+
+        <input
+          type="number"
+          name="xp"
+          min="0"
+          max="999999"
+          value="${profile.xp}"
+        >
+
+      </label>
+
+      <div>
+        <button type="submit" class="button green">
+          Сохранить карточку
+        </button>
+      </div>
+
+    </form>
+  `;
+}
+
+/* Читает форму настроек; bad — соцсети с некорректной ссылкой. */
+function readIdForm(form) {
+  const data = new FormData(form);
+  const draft = defaultProfile();
+  const bad = [];
+
+  SOCIALS.forEach(social => {
+    const url = normalizeSocial(social, data.get(social.key));
+
+    if (url === null) {
+      bad.push(social);
+    } else {
+      draft[social.key] = url;
+    }
+  });
+
+  draft.xp = Math.max(
+    0,
+    Math.min(999999, Math.floor(Number(data.get("xp")) || 0))
+  );
+
+  return { draft, bad };
+}
+
+function updateIdPreview(form) {
+  const box = $("#idPreview");
+
+  if (!box || !user) return;
+
+  const { draft } = readIdForm(form);
+
+  draft.issued = loadPlayerProfile(user).profile.issued;
+
+  const oldHead = box.querySelector(".idc-head");
+
+  box.innerHTML = idCard(user, draft);
+
+  /* голову не перерисовываем, чтобы картинка не мигала при вводе */
+  if (oldHead) box.querySelector(".idc-head").replaceWith(oldHead);
+}
+
+/* ======================================================
    PROFILE
    ====================================================== */
 
@@ -7043,14 +8141,16 @@ function profilePage() {
   }
 
   const tabs = [
+    ["idcard", "ID-карточка"],
     ["orders", "Мои заказы"],
     ["new", "Новый заказ"],
     ["purchases", "Мои покупки"],
-    ["player", "Игровой профиль"],
+    ["player", "Баланс и привилегии"],
     ["studio", "Моя витрина"]
   ];
 
   const content = {
+    idcard: idCardPanel,
     orders: ordersPanel,
     new: orderForm,
     purchases: purchasesPanel,
@@ -7519,7 +8619,7 @@ function purchasesPanel() {
 function playerPanel() {
   return `
     <h1 class="section-title">
-      Игровой профиль
+      Баланс и привилегии
     </h1>
 
     <div class="grid-3">
@@ -8224,6 +9324,18 @@ document.addEventListener("click", event => {
       render();
       break;
 
+    case "edit-id-card":
+      requireUser(() => {
+        dashboardTab = "idcard";
+        go("profile");
+      });
+      break;
+
+    case "copy-profile-link":
+      copyText(profileUrl(value));
+      burst(button);
+      break;
+
     case "next-order": {
       const order = account.orders.find(
         item => item.id === button.dataset.order
@@ -8398,6 +9510,10 @@ document.addEventListener("input", event => {
     searchQuery = event.target.value;
     refreshCatalog();
   }
+
+  if (event.target.form?.id === "idForm") {
+    updateIdPreview(event.target.form);
+  }
 });
 
 document.addEventListener("change", event => {
@@ -8518,6 +9634,28 @@ document.addEventListener("submit", event => {
     saveAccount();
 
     toast("Настройки витрины сохранены");
+    return;
+  }
+
+  if (form.id === "idForm") {
+    const { draft, bad } = readIdForm(form);
+
+    if (bad.length) {
+      toast("Проверьте ссылку: " + bad.map(s => s.name).join(", "), true);
+      return;
+    }
+
+    draft.issued =
+      loadPlayerProfile(user).profile.issued || todayISO();
+
+    if (!savePlayerProfile(user, draft)) {
+      toast("Не удалось сохранить данные браузера.", true);
+      return;
+    }
+
+    updateIdPreview(form);
+
+    toast("ID-карточка сохранена");
     return;
   }
 
