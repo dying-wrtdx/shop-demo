@@ -4263,29 +4263,32 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 }
 
 /* ======================================================
-   V24 — пиксельная ID-карточка игрока
-   Все размеры внутри карточки в cqw: она масштабируется целиком.
+   V25 — ID-карточка игрока по наброску пользователя
+   Размеры считаются от --u (1cqw): карточка масштабируется целиком.
+   Контейнер — .idc-wrap, поэтому на узком экране меняются только --u и сетка.
    ====================================================== */
 
 .idc-wrap {
-  width: min(100%, 640px);
-  margin-inline: auto;
+  container-type: inline-size;
+  width: 100%;
   filter: drop-shadow(7px 7px 0 var(--black));
 }
 
 .idc {
-  --c: 6px;
-  --c2: 12px;
+  --u: 1cqw;
+  --c: 8px;
+  --c2: 16px;
   --ink: #19191d;
   --paper: #fff9ed;
   --dim: #6d6a78;
   --rank: var(--blue);
 
-  container-type: inline-size;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  aspect-ratio: 1.586;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 21) minmax(0, 1fr);
+  gap: calc(var(--u) * 3.4);
+  align-items: center;
+  padding: calc(var(--u) * 3) calc(var(--u) * 3.4);
   overflow: hidden;
 
   color: var(--ink);
@@ -4312,9 +4315,9 @@ html.smooth-scroll { scroll-behavior: auto !important; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(25,25,29,.16) 1.2px, transparent 1.7px) 0 0 / 7px 7px;
-  -webkit-mask-image: linear-gradient(105deg, transparent 45%, #000 95%);
-  mask-image: linear-gradient(105deg, transparent 45%, #000 95%);
+  background: radial-gradient(circle, rgba(25,25,29,.15) 1.2px, transparent 1.7px) 0 0 / 7px 7px;
+  -webkit-mask-image: linear-gradient(105deg, transparent 50%, #000 98%);
+  mask-image: linear-gradient(105deg, transparent 50%, #000 98%);
 }
 
 .idc > * { position: relative; z-index: 1; }
@@ -4322,190 +4325,194 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 .idc-label {
   display: block;
   font-family: var(--mono);
-  font-size: clamp(7px, 1.5cqw, 10px);
+  font-size: clamp(8px, calc(var(--u) * 1.15), 12px);
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--dim);
 }
 
-/* верхняя полоса: цвет ранга, прорезь под ремешок */
-.idc-band {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4.4cqw 4cqw 1.2cqw;
-  background: var(--rank);
-  box-shadow: inset 0 -4px 0 rgba(0,0,0,.25);
+/* ---------- слева: 3D-скин игрока ---------- */
 
-  font-family: var(--mono);
-  font-size: clamp(8px, 1.8cqw, 12px);
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.idc-slot {
-  position: absolute;
-  top: 1.3cqw;
-  left: 50%;
-  width: 14cqw;
-  height: max(8px, 2.2cqw);
-  transform: translateX(-50%);
-  background: var(--bg);
-  box-shadow: inset 0 3px 0 rgba(0,0,0,.55);
+.idc-skin,
+.idc-skin-view {
   clip-path: polygon(
-    2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px,
-    100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px),
-    calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px),
-    0 calc(100% - 2px), 0 2px, 2px 2px
+    var(--n) 0, calc(100% - var(--n)) 0,
+    calc(100% - var(--n)) var(--n), 100% var(--n),
+    100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)),
+    calc(100% - var(--n)) 100%, var(--n) 100%,
+    var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)),
+    0 var(--n), var(--n) var(--n)
   );
 }
 
-.idc-nickrow {
-  min-width: 0;
-  padding: 1.8cqw 4cqw 0;
-}
+.idc-skin {
+  --n: max(6px, calc(var(--u) * 1.4));
 
-.idc-nick {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  font-family: var(--display);
-  font-size: clamp(16px, 5.6cqw, 38px);
-  letter-spacing: -.03em;
-  line-height: 1.2;
-}
-
-.idc-main {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 22cqw minmax(0, 1fr);
-  align-items: center;
-  gap: 4cqw;
-  min-height: 0;
-  padding: 1.4cqw 4cqw;
-}
-
-/* голова: сетка 8×8, у каждого угла убран один крупный пиксель */
-.idc-head,
-.idc-head-in {
-  --b: 12.5%;
-
-  clip-path: polygon(
-    var(--b) 0, calc(100% - var(--b)) 0,
-    calc(100% - var(--b)) var(--b), 100% var(--b),
-    100% calc(100% - var(--b)), calc(100% - var(--b)) calc(100% - var(--b)),
-    calc(100% - var(--b)) 100%, var(--b) 100%,
-    var(--b) calc(100% - var(--b)), 0 calc(100% - var(--b)),
-    0 var(--b), var(--b) var(--b)
-  );
-}
-
-.idc-head {
-  aspect-ratio: 1;
-  padding: 1.2cqw;
+  width: 100%;
+  aspect-ratio: .62;
+  padding: 4px;
   background: var(--ink);
 }
 
-.idc-head-in {
+.idc-skin-view {
+  --n: max(4px, calc(var(--u) * 1));
+
   position: relative;
   width: 100%;
   height: 100%;
-  background: #d9d2c3;
+  overflow: hidden;
+
+  background-color: #cfe6f7;
+  background-color: color-mix(in srgb, var(--rank) 42%, var(--paper));
+  background-image: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,0) 55%);
 }
 
-.idc-head-in .avatar,
-.idc-head-in img {
+/* пиксельная тень под фигурой */
+.idc-skin-view::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 8.5%;
+  height: 3%;
+  background: rgba(25,25,29,.2);
+  clip-path: polygon(
+    15% 0, 85% 0, 85% 33%, 100% 33%, 100% 66%, 85% 66%,
+    85% 100%, 15% 100%, 15% 66%, 0 66%, 0 33%, 15% 33%
+  );
+}
+
+.idc-skin-canvas {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.idc-skin-canvas:active { cursor: grabbing; }
+
+.idc-skin-canvas:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -8px;
+}
+
+/* плоская голова — пока нет WebGL */
+.idc-skin-flat {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 22%;
+  aspect-ratio: 1;
+}
+
+.idc-skin-flat .avatar {
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
 }
 
-.idc-head-in img {
-  opacity: 0;
-  transition: opacity .2s;
+.idc-skin.live .idc-skin-flat,
+.idc-skin:not(.live) .idc-skin-hint { display: none; }
+
+.idc-skin-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.5%;
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+
+  font-family: var(--mono);
+  font-size: clamp(8px, calc(var(--u) * 1.05), 11px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: rgba(25,25,29,.62);
+
+  transition: opacity .3s;
 }
 
-.idc-head-in img.ok { opacity: 1; }
+.idc-skin.touched .idc-skin-hint { opacity: 0; }
 
-.idc-info {
+/* ---------- справа: данные ---------- */
+
+.idc-body {
   display: flex;
   flex-direction: column;
-  gap: 1.8cqw;
+  gap: calc(var(--u) * 1.8);
   min-width: 0;
 }
 
-.idc-fields {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 2cqw;
-}
-
-.idc-value {
-  display: inline-block;
-  margin-top: .6cqw;
-  font-family: var(--display);
-  font-size: clamp(10px, 2.9cqw, 18px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -.02em;
-}
-
-.idc-rank { box-shadow: inset 0 -.9cqw 0 var(--rank); }
-
-.idc-xp-head {
+.idc-top {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
+  align-items: center;
+  gap: calc(var(--u) * 2);
 }
 
-.idc-xp-num,
-.idc-xp-next {
+.idc-nick {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-family: var(--display);
+  font-size: clamp(20px, calc(var(--u) * 3.6), 52px);
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+
+/* статус = ранг игрока */
+.idc-status {
+  flex: none;
+  padding: calc(var(--u) * .9) calc(var(--u) * 1.8);
+  background: var(--rank);
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.22), inset 0 3px 0 rgba(255,255,255,.35);
+
   font-family: var(--mono);
-  font-size: clamp(7px, 1.6cqw, 11px);
-  font-weight: 700;
+  font-size: clamp(10px, calc(var(--u) * 1.5), 18px);
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  clip-path: polygon(
+    4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+    0 calc(100% - 4px), 0 4px, 4px 4px
+  );
 }
-
-.idc-xp-next { margin-top: .8cqw; color: var(--dim); }
-
-.idc-bar {
-  display: grid;
-  grid-template-columns: repeat(20, 1fr);
-  gap: 2px;
-  height: clamp(10px, 2.6cqw, 17px);
-  margin-top: .8cqw;
-  padding: 3px;
-  background: var(--ink);
-}
-
-.idc-bar i { background: #3a3a46; }
-.idc-bar i.on { background: var(--rank); }
 
 .idc-socials {
   display: flex;
   flex-wrap: wrap;
-  gap: max(6px, 1.6cqw);
+  align-items: center;
+  gap: calc(var(--u) * 1.3);
+  min-height: calc(var(--u) * 3.6);
 }
 
-/* плитка соцсети: рамка из четырёх полосок — углы «выкушены» как у кнопок */
-.idc-social {
-  --s: clamp(20px, 5.6cqw, 34px);
-
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: var(--s);
-  height: var(--s);
-  padding: calc(var(--s) * .24);
+/* кнопка соцсети: рамка из четырёх полосок — углы «выкушены», как у кнопок сайта */
+a.idc-social {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * .9);
+  padding: calc(var(--u) * .7) calc(var(--u) * 1.5) calc(var(--u) * .7) calc(var(--u) * .8);
 
   background: var(--brand, #999);
   color: #fff;
+  text-shadow: 1px 1px 0 rgba(0,0,0,.35);
+
+  font-family: var(--mono);
+  font-size: clamp(9px, calc(var(--u) * 1.3), 14px);
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
 
   box-shadow:
     0 -2px 0 0 var(--ink),
@@ -4520,113 +4527,181 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 
 a.idc-social:hover { transform: translateY(-2px); }
 
-.idc-social svg { width: 100%; height: 100%; }
-
-.idc-social.off {
-  background: #e9e2d1;
-  color: #c4bba6;
-  box-shadow:
-    0 -2px 0 0 #c4bba6,
-    0 2px 0 0 #c4bba6,
-    -2px 0 0 0 #c4bba6,
-    2px 0 0 0 #c4bba6;
-}
-
-.idc-foot {
-  display: flex;
-  align-items: center;
-  gap: 3cqw;
-  padding: 1cqw 4cqw 2.4cqw;
-}
-
-.idc-barcode {
+.idc-social svg {
   flex: none;
-  width: 20cqw;
-  height: 6cqw;
-  color: var(--ink);
+  width: clamp(14px, calc(var(--u) * 2.2), 24px);
+  height: clamp(14px, calc(var(--u) * 2.2), 24px);
 }
 
-.idc-sign {
-  position: relative;
+.idc-nolinks {
+  font-family: var(--mono);
+  font-size: clamp(9px, calc(var(--u) * 1.2), 13px);
+  color: var(--dim);
+}
+
+.idc-about-row {
+  display: flex;
+  align-items: stretch;
+  gap: calc(var(--u) * 1.6);
+}
+
+.idc-about {
   flex: 1;
   min-width: 0;
-  height: 6cqw;
-  color: #2a2f7a;
+  min-height: calc(var(--u) * 8.6);
+  margin: 0;
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 1.6);
+
+  background: rgba(25,25,29,.06);
+  box-shadow: inset 0 0 0 max(2px, calc(var(--u) * .28)) var(--ink);
+
+  font-size: clamp(12px, calc(var(--u) * 1.55), 18px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.idc-sign svg {
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linejoin: miter;
-  shape-rendering: crispEdges;
-  overflow: visible;
+.idc-about.empty {
+  color: var(--dim);
+  font-style: italic;
 }
 
-.idc-sign .idc-label {
-  position: absolute;
-  left: 0;
-  bottom: -2.2cqw;
-  font-size: clamp(6px, 1.2cqw, 8px);
-}
-
-.idc-stamp {
+/* квадрат справа от описания: уровень игрока */
+.idc-badge {
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 10cqw;
-  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 8.6);
+  min-height: calc(var(--u) * 8.6);
 
-  border: max(2px, .5cqw) solid #4a4f9e;
-  color: #4a4f9e;
-  opacity: .75;
-  transform: rotate(-14deg);
+  background: var(--rank);
+  box-shadow:
+    0 -2px 0 0 var(--ink),
+    0 2px 0 0 var(--ink),
+    -2px 0 0 0 var(--ink),
+    2px 0 0 0 var(--ink),
+    inset -4px -4px 0 0 rgba(0,0,0,.2),
+    inset 4px 4px 0 0 rgba(255,255,255,.35);
+}
 
+.idc-badge span {
   font-family: var(--mono);
-  font-size: clamp(6px, 1.5cqw, 10px);
+  font-size: clamp(8px, calc(var(--u) * 1.1), 12px);
   font-weight: 800;
-  line-height: 1.15;
-  text-align: center;
+  letter-spacing: .1em;
+}
 
-  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
-  pointer-events: none;
+.idc-badge strong {
+  font-family: var(--display);
+  font-size: clamp(16px, calc(var(--u) * 3.6), 46px);
+  line-height: 1;
+}
+
+.idc-xp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.idc-xp-num,
+.idc-xp-next {
+  font-family: var(--mono);
+  font-size: clamp(9px, calc(var(--u) * 1.3), 14px);
+  font-weight: 700;
+}
+
+.idc-xp-next { margin: calc(var(--u) * .7) 0 0; color: var(--dim); }
+
+.idc-bar {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 2px;
+  height: clamp(12px, calc(var(--u) * 2.6), 30px);
+  margin-top: calc(var(--u) * .7);
+  padding: 3px;
+  background: var(--ink);
+}
+
+.idc-bar i { background: #3a3a46; }
+.idc-bar i.on { background: var(--rank); }
+
+.idc-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
 }
 
 .idc .idc-portfolio {
   flex: none;
-  margin-left: auto;
   min-height: 0;
-  padding: 1.5cqw 2.6cqw;
-  gap: 1.2cqw;
-  font-size: clamp(9px, 2cqw, 13px);
+  padding: calc(var(--u) * 1.3) calc(var(--u) * 2.8);
+  gap: calc(var(--u) * 1.2);
+  font-size: clamp(11px, calc(var(--u) * 1.8), 20px);
 }
 
-.idc-strip {
+.idc-code {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 1.3cqw 4cqw;
-  background: var(--ink);
-  color: var(--rank);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--u) * .5);
+  min-width: 0;
+}
 
+.idc-barcode {
+  width: calc(var(--u) * 28);
+  height: calc(var(--u) * 5.2);
+  color: var(--ink);
+}
+
+.idc-code-num {
   font-family: var(--mono);
-  font-size: clamp(7px, 1.7cqw, 11px);
-  font-weight: 800;
-  letter-spacing: .14em;
+  font-size: clamp(8px, calc(var(--u) * 1.05), 11px);
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--dim);
 }
 
-.idc-pips { display: flex; gap: max(3px, .7cqw); }
+/* узкая карточка: скин сверху, всё остальное под ним */
+@container (max-width: 760px) {
+  .idc {
+    --u: 1.7cqw;
+    --c: 6px;
+    --c2: 12px;
 
-.idc-pips i {
-  width: max(6px, 1.6cqw);
-  aspect-ratio: 1;
-  background: #3a3a46;
+    grid-template-columns: 1fr;
+    gap: calc(var(--u) * 2.4);
+    padding: calc(var(--u) * 2.4);
+  }
+
+  .idc-skin {
+    width: min(58%, 230px);
+    margin-inline: auto;
+  }
+
+  .idc-bottom { flex-wrap: wrap; }
 }
 
-.idc-pips i.on { background: var(--rank); }
+@container (max-width: 520px) {
+  a.idc-social span { display: none; }
+  a.idc-social { padding: calc(var(--u) * .8); }
+  .idc-barcode { width: calc(var(--u) * 24); }
+}
+
+/* страница игрока: карточка на всю ширину, по 130px слева и справа */
+@media (min-width: 901px) {
+  .container.page-wide {
+    width: calc(100% - 260px);
+    max-width: none;
+  }
+}
 
 /* страница игрока и вкладка в кабинете */
 .player-page {
@@ -4653,24 +4728,21 @@ a.idc-social:hover { transform: translateY(-2px); }
   gap: 16px;
 }
 
+.idc-skin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.idc-file { cursor: pointer; }
+
 @media (max-width: 700px) {
   .idc-form-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
   .idc-wrap { filter: drop-shadow(4px 4px 0 var(--black)); }
-
-  .idc {
-    --c: 4px;
-    --c2: 8px;
-    aspect-ratio: auto;
-  }
-
-  .idc-main { grid-template-columns: 30cqw minmax(0, 1fr); padding-block: 3cqw; }
-  .idc-foot { flex-wrap: wrap; padding-bottom: 4cqw; }
-  .idc-barcode { width: 30cqw; height: 9cqw; }
-  .idc-sign { height: 9cqw; }
-  .idc-stamp { display: none; }
 }
   </style>
 </head>
@@ -6193,12 +6265,14 @@ function render() {
     : title + " — Msbuilders";
 
   app.innerHTML = `
-    <div class="container page">
+    <div class="container page${route === "player" ? " page-wide" : ""}">
       ${renderers[route]()}
     </div>
   `;
 
   drawCanvases(app);
+
+  mountSkinViewers(app);
 
   window.scrollTo({
     top: 0,
@@ -7561,9 +7635,26 @@ function defaultProfile() {
     discord: "",
     patreon: "",
     boosty: "",
-    youtube: ""
+    youtube: "",
+    desc: "",
+    skin: ""
   };
 }
+
+const DESC_MAX = 200;
+
+const cleanDesc = value =>
+  String(value ?? "").replace(/\s+/g, " ").trim().slice(0, DESC_MAX);
+
+/* Принимаем только PNG из data URL, который сами же и сохраняли */
+const cleanSkin = value => {
+  const text = String(value ?? "");
+
+  return /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(text) &&
+    text.length <= 60000
+    ? text
+    : "";
+};
 
 function cleanProfile(raw) {
   const out = defaultProfile();
@@ -7577,6 +7668,9 @@ function cleanProfile(raw) {
   SOCIALS.forEach(social => {
     out[social.key] = normalizeSocial(social, raw[social.key]) || "";
   });
+
+  out.desc = cleanDesc(raw.desc);
+  out.skin = cleanSkin(raw.skin);
 
   return out;
 }
@@ -7696,77 +7790,714 @@ function barcode(nick) {
   `;
 }
 
-function signature(nick) {
-  let h = nickHash(nick, 41);
-  let path = "";
+/* ------------------------------------------------------
+   3D-СКИН
+   Модель Minecraft из 12 боксов (тело и внешний слой), чистый WebGL.
+   Скин: свой (PNG, хранится в профиле) или по нику — через сервисы,
+   которые отдают скины из Minecraft с разрешением CORS.
+   Пока скин грузится или недоступен, показывается скин-заглушка по нику.
+   ------------------------------------------------------ */
 
-  for (let i = 0; i <= 10; i++) {
-    h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+const skinSources = new Map();  /* ник -> загруженный скин (data URL) или "" */
+const skinViewers = new Map();  /* ник -> живой просмотрщик */
+const skinCache = new Map();    /* ник -> Promise со скином по нику */
 
-    const y = 4 + ((h >>> 20) % 14);
+const SKIN_URLS = nick => {
+  const n = encodeURIComponent(nick);
 
-    path += (i ? " L" : "M") + (i * 6) + " " + y;
+  return [
+    "https://minotar.net/skin/" + n,
+    "https://mc-heads.net/skin/" + n
+  ];
+};
+
+const SKIN_VERT = `
+  attribute vec3 aPos;
+  attribute vec2 aUV;
+  attribute vec3 aNrm;
+
+  uniform mat4 uMVP;
+  uniform mat3 uRot;
+
+  varying vec2 vUV;
+  varying float vLight;
+
+  void main() {
+    gl_Position = uMVP * vec4(aPos, 1.0);
+    vUV = aUV;
+
+    vec3 n = normalize(uRot * aNrm);
+    vLight = 0.68 + 0.32 * max(dot(n, normalize(vec3(-0.35, 0.55, 0.75))), 0.0);
   }
+`;
 
-  return `
-    <svg viewBox="0 0 60 24" preserveAspectRatio="none" aria-hidden="true">
-      <path d="${path}" />
-      <path d="M4 21 L52 21" />
-    </svg>
-  `;
+const SKIN_FRAG = `
+  precision mediump float;
+
+  uniform sampler2D uTex;
+
+  varying vec2 vUV;
+  varying float vLight;
+
+  void main() {
+    vec4 c = texture2D(uTex, vUV);
+
+    if (c.a < 0.5) discard;
+
+    gl_FragColor = vec4(c.rgb * vLight, 1.0);
+  }
+`;
+
+function loadImage(src, timeout = 7000) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+
+    const timer = setTimeout(() => {
+      img.src = "";
+      reject(new Error("timeout"));
+    }, timeout);
+
+    img.crossOrigin = "anonymous";
+
+    img.onload = () => {
+      clearTimeout(timer);
+      resolve(img);
+    };
+
+    img.onerror = () => {
+      clearTimeout(timer);
+      reject(new Error("load"));
+    };
+
+    img.src = src;
+  });
 }
 
-function playerHead(nick) {
-  const n = esc(nick);
+/* Приводит картинку к канвасу 64×64.
+   Старые скины 64×32 достраиваются зеркальной левой рукой и ногой.
+   null — если размер не подходит. */
+function normalizeSkin(img) {
+  const w = img.naturalWidth || img.width;
+  const h = img.naturalHeight || img.height;
 
-  return `
-    <div class="idc-head">
-      <div class="idc-head-in">
-        ${avatar(nick, 64)}
-        <img
-          src="https://minotar.net/helm/${n}/128.png"
-          alt="Голова игрока ${n}"
-          loading="lazy"
-          decoding="async"
-          onload="this.classList.add('ok')"
-          onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='https://mc-heads.net/avatar/${n}/128'}"
-        >
-      </div>
-    </div>
-  `;
+  if (w !== 64 || (h !== 64 && h !== 32)) return null;
+
+  const c = document.createElement("canvas");
+
+  c.width = 64;
+  c.height = 64;
+
+  const g = c.getContext("2d", { willReadFrequently: true });
+
+  g.imageSmoothingEnabled = false;
+  g.drawImage(img, 0, 0);
+
+  if (h === 32) {
+    const flip = (sx, sy, cw, ch, dx, dy) => {
+      g.save();
+      g.translate(dx + cw, dy);
+      g.scale(-1, 1);
+      g.drawImage(c, sx, sy, cw, ch, 0, 0, cw, ch);
+      g.restore();
+    };
+
+    flip(4, 16, 4, 4, 20, 48);
+    flip(8, 16, 4, 4, 24, 48);
+    flip(0, 20, 4, 12, 24, 52);
+    flip(4, 20, 4, 12, 20, 52);
+    flip(8, 20, 4, 12, 16, 52);
+    flip(12, 20, 4, 12, 28, 52);
+    flip(44, 16, 4, 4, 36, 48);
+    flip(48, 16, 4, 4, 40, 48);
+    flip(40, 20, 4, 12, 40, 52);
+    flip(44, 20, 4, 12, 36, 52);
+    flip(48, 20, 4, 12, 32, 52);
+    flip(52, 20, 4, 12, 44, 52);
+  }
+
+  return c;
+}
+
+function fetchSkin(nick) {
+  if (!skinCache.has(nick)) {
+    skinCache.set(nick, (async () => {
+      for (const src of SKIN_URLS(nick)) {
+        try {
+          const skin = normalizeSkin(await loadImage(src));
+
+          if (skin) return skin;
+        } catch {
+          /* пробуем следующий источник */
+        }
+      }
+
+      skinCache.delete(nick);
+
+      return null;
+    })());
+  }
+
+  return skinCache.get(nick);
+}
+
+/* Скин-заглушка: те же цвета и лицо, что у плоского аватара по нику */
+function fallbackSkin(nick) {
+  const hash = nickHash(nick);
+
+  const hair = ["#50301d", "#292833", "#b16a30", "#dbb44a", "#65418a", "#a04432"][hash % 6];
+  const skin = ["#d99b75", "#efbf99", "#b97e5f", "#e9b282"][(hash >>> 3) % 4];
+  const shirt = ["#3aa6c9", "#5aa03a", "#c9733a", "#8a55c9", "#c9433a"][(hash >>> 5) % 5];
+  const pants = ["#3b3f8f", "#4a4a52", "#5a3b2a"][(hash >>> 7) % 3];
+
+  const c = document.createElement("canvas");
+
+  c.width = 64;
+  c.height = 64;
+
+  const g = c.getContext("2d", { willReadFrequently: true });
+
+  const fill = (x, y, w, h, color) => {
+    g.fillStyle = color;
+    g.fillRect(x, y, w, h);
+  };
+
+  fill(0, 0, 32, 16, skin);
+  fill(8, 0, 8, 8, hair);
+  fill(24, 8, 8, 8, hair);
+  fill(0, 8, 8, 3, hair);
+  fill(16, 8, 8, 3, hair);
+
+  const face = [
+    "HHHHHHHH",
+    "HHHHHHHH",
+    "HSSSSSSH",
+    "SWESSWES",
+    "SSSSSSSS",
+    "SSSNSSSS",
+    "SSMMMMSS",
+    "SSSSSSSS"
+  ];
+
+  const palette = {
+    H: hair,
+    S: skin,
+    W: "#ffffff",
+    E: "#4547aa",
+    N: "#ab7159",
+    M: "#844231"
+  };
+
+  face.forEach((row, y) => {
+    [...row].forEach((ch, x) => fill(8 + x, 8 + y, 1, 1, palette[ch]));
+  });
+
+  fill(16, 16, 24, 16, shirt);
+
+  fill(40, 16, 16, 16, skin);
+  fill(40, 16, 16, 8, shirt);
+  fill(32, 48, 16, 16, skin);
+  fill(32, 48, 16, 8, shirt);
+
+  fill(0, 16, 16, 16, pants);
+  fill(0, 30, 16, 2, "#4a4a52");
+  fill(16, 48, 16, 16, pants);
+  fill(16, 62, 16, 2, "#4a4a52");
+
+  return c;
+}
+
+/* Тонкие руки (Alex): последний столбец лицевой стороны руки прозрачный */
+function isSlimSkin(c) {
+  const g = c.getContext("2d", { willReadFrequently: true });
+
+  const filled = (x, y, w, h) => {
+    const data = g.getImageData(x, y, w, h).data;
+
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i]) return true;
+    }
+
+    return false;
+  };
+
+  return (
+    !filled(47, 20, 1, 12) &&
+    !filled(39, 52, 1, 12) &&
+    filled(44, 20, 3, 12) &&
+    filled(36, 52, 3, 12)
+  );
+}
+
+/* Вершины: x y z, u v, нормаль. Размеры в пикселях скина, y вверх,
+   персонаж смотрит на камеру (+z), его правая сторона — это −x. */
+function buildSkinGeometry(slim) {
+  const aw = slim ? 3 : 4;
+
+  /* [w, h, d, центр x y z, u, v в скине, припуск для внешнего слоя] */
+  const parts = [
+    [8, 8, 8, 0, 10, 0, 0, 0, 0],
+    [8, 8, 8, 0, 10, 0, 32, 0, .5],
+    [8, 12, 4, 0, 0, 0, 16, 16, 0],
+    [8, 12, 4, 0, 0, 0, 16, 32, .25],
+    [aw, 12, 4, -(4 + aw / 2), 0, 0, 40, 16, 0],
+    [aw, 12, 4, -(4 + aw / 2), 0, 0, 40, 32, .25],
+    [aw, 12, 4, 4 + aw / 2, 0, 0, 32, 48, 0],
+    [aw, 12, 4, 4 + aw / 2, 0, 0, 48, 48, .25],
+    [4, 12, 4, -2, -12, 0, 0, 16, 0],
+    [4, 12, 4, -2, -12, 0, 0, 32, .25],
+    [4, 12, 4, 2, -12, 0, 16, 48, 0],
+    [4, 12, 4, 2, -12, 0, 0, 48, .25]
+  ];
+
+  const verts = [];
+  const idx = [];
+
+  parts.forEach(([w, h, d, cx, cy, cz, u, v, g]) => {
+    const x0 = cx - w / 2 - g;
+    const x1 = cx + w / 2 + g;
+    const y0 = cy - h / 2 - g;
+    const y1 = cy + h / 2 + g;
+    const z0 = cz - d / 2 - g;
+    const z1 = cz + d / 2 + g;
+
+    /* углы: левый верхний, правый верхний, левый нижний, правый нижний
+       (как лицо видно снаружи), нормаль, область скина */
+    const faces = [
+      [[x0, y1, z1], [x1, y1, z1], [x0, y0, z1], [x1, y0, z1], [0, 0, 1], [u + d, v + d, w, h]],
+      [[x1, y1, z0], [x0, y1, z0], [x1, y0, z0], [x0, y0, z0], [0, 0, -1], [u + d + w + d, v + d, w, h]],
+      [[x0, y1, z0], [x0, y1, z1], [x0, y0, z0], [x0, y0, z1], [-1, 0, 0], [u, v + d, d, h]],
+      [[x1, y1, z1], [x1, y1, z0], [x1, y0, z1], [x1, y0, z0], [1, 0, 0], [u + d + w, v + d, d, h]],
+      [[x0, y1, z0], [x1, y1, z0], [x0, y1, z1], [x1, y1, z1], [0, 1, 0], [u + d, v, w, d]],
+      [[x0, y0, z1], [x1, y0, z1], [x0, y0, z0], [x1, y0, z0], [0, -1, 0], [u + d + w, v, w, d]]
+    ];
+
+    faces.forEach(([tl, tr, bl, br, n, [px, py, pw, ph]]) => {
+      const e = .02;
+
+      const uv = [
+        [px + e, py + e],
+        [px + pw - e, py + e],
+        [px + e, py + ph - e],
+        [px + pw - e, py + ph - e]
+      ];
+
+      const base = verts.length / 8;
+
+      [tl, tr, bl, br].forEach((p, i) => {
+        verts.push(p[0], p[1], p[2], uv[i][0] / 64, uv[i][1] / 64, n[0], n[1], n[2]);
+      });
+
+      idx.push(base, base + 1, base + 2, base + 2, base + 1, base + 3);
+    });
+  });
+
+  return {
+    verts: new Float32Array(verts),
+    idx: new Uint16Array(idx)
+  };
+}
+
+/* Матрицы 4×4 в порядке столбцов, как требует WebGL */
+function mat4Mul(a, b) {
+  const out = new Array(16);
+
+  for (let c = 0; c < 4; c++) {
+    for (let r = 0; r < 4; r++) {
+      let sum = 0;
+
+      for (let k = 0; k < 4; k++) sum += a[k * 4 + r] * b[c * 4 + k];
+
+      out[c * 4 + r] = sum;
+    }
+  }
+
+  return out;
+}
+
+const mat4Translate = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+
+const mat4RotY = a => {
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+
+  return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1];
+};
+
+const mat4RotX = a => {
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+
+  return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1];
+};
+
+function mat4Perspective(fovy, aspect, near, far) {
+  const f = 1 / Math.tan(fovy / 2);
+
+  return [
+    f / aspect, 0, 0, 0,
+    0, f, 0, 0,
+    0, 0, (far + near) / (near - far), -1,
+    0, 0, 2 * far * near / (near - far), 0
+  ];
+}
+
+/* Создаёт просмотрщик. null — если в браузере нет WebGL. */
+function createSkinViewer(nick) {
+  const canvas = document.createElement("canvas");
+
+  canvas.className = "idc-skin-canvas";
+  canvas.tabIndex = 0;
+  canvas.setAttribute("role", "img");
+
+  canvas.setAttribute(
+    "aria-label",
+    `3D-модель скина игрока ${nick}. Потяните мышью или нажимайте стрелки, чтобы повернуть`
+  );
+
+  const gl = canvas.getContext("webgl", {
+    alpha: true,
+    antialias: true,
+    premultipliedAlpha: true
+  });
+
+  if (!gl) return null;
+
+  const compile = (type, source) => {
+    const shader = gl.createShader(type);
+
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(shader) || "shader");
+    }
+
+    return shader;
+  };
+
+  const program = gl.createProgram();
+
+  try {
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, SKIN_VERT));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, SKIN_FRAG));
+    gl.linkProgram(program);
+
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      throw new Error("link");
+    }
+  } catch {
+    return null;
+  }
+
+  gl.useProgram(program);
+
+  const vbo = gl.createBuffer();
+  const ibo = gl.createBuffer();
+  const tex = gl.createTexture();
+
+  const aPos = gl.getAttribLocation(program, "aPos");
+  const aUV = gl.getAttribLocation(program, "aUV");
+  const aNrm = gl.getAttribLocation(program, "aNrm");
+  const uMVP = gl.getUniformLocation(program, "uMVP");
+  const uRot = gl.getUniformLocation(program, "uRot");
+  const uTex = gl.getUniformLocation(program, "uTex");
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+
+  gl.enableVertexAttribArray(aPos);
+  gl.enableVertexAttribArray(aUV);
+  gl.enableVertexAttribArray(aNrm);
+
+  gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 32, 0);
+  gl.vertexAttribPointer(aUV, 2, gl.FLOAT, false, 32, 12);
+  gl.vertexAttribPointer(aNrm, 3, gl.FLOAT, false, 32, 20);
+
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+  gl.uniform1i(uTex, 0);
+  gl.enable(gl.DEPTH_TEST);
+
+  const viewer = {
+    canvas,
+    dead: false,
+    touched: false,
+    visible: true,
+    key: "",
+    token: 0,
+    yaw: -.55,
+    pitch: .12,
+    idleAt: performance.now() - 1500,
+    drag: null,
+    slim: null,
+    count: 0,
+    raf: 0
+  };
+
+  const setSkin = skin => {
+    const slim = isSlimSkin(skin);
+
+    if (slim !== viewer.slim) {
+      viewer.slim = slim;
+
+      const geometry = buildSkinGeometry(slim);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, geometry.verts, gl.STATIC_DRAW);
+
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, geometry.idx, gl.STATIC_DRAW);
+
+      viewer.count = geometry.idx.length;
+    }
+
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, skin);
+  };
+
+  const draw = () => {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+
+    if (!w || !h || !viewer.count) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.round(w * dpr);
+    const ph = Math.round(h * dpr);
+
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw;
+      canvas.height = ph;
+    }
+
+    gl.viewport(0, 0, pw, ph);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const fov = 26 * Math.PI / 180;
+    const t = Math.tan(fov / 2);
+    const aspect = w / h;
+
+    /* фигура целиком влезает и по высоте, и по ширине (вместе с руками) */
+    const dist = Math.max(33 / (2 * t * .80), 9.6 / (t * aspect));
+
+    const rot = mat4Mul(mat4RotX(viewer.pitch), mat4RotY(viewer.yaw));
+
+    const model = mat4Mul(rot, mat4Translate(0, 1.75, 0));
+    const view = mat4Translate(0, 0, -dist);
+    const proj = mat4Perspective(fov, aspect, 10, 300);
+
+    const mvp = mat4Mul(proj, mat4Mul(view, model));
+
+    gl.uniformMatrix4fv(uMVP, false, new Float32Array(mvp));
+
+    gl.uniformMatrix3fv(uRot, false, new Float32Array([
+      rot[0], rot[1], rot[2],
+      rot[4], rot[5], rot[6],
+      rot[8], rot[9], rot[10]
+    ]));
+
+    gl.drawElements(gl.TRIANGLES, viewer.count, gl.UNSIGNED_SHORT, 0);
+  };
+
+  let last = performance.now();
+
+  const frame = now => {
+    if (viewer.dead) return;
+
+    viewer.raf = requestAnimationFrame(frame);
+
+    const dt = Math.min(.05, (now - last) / 1000);
+
+    last = now;
+
+    if (document.hidden || !viewer.visible || !canvas.isConnected) return;
+
+    /* без касаний фигура медленно поворачивается сама */
+    if (!viewer.drag && !reduceMotion && now - viewer.idleAt > 2500) {
+      viewer.yaw += dt * .5;
+    }
+
+    draw();
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    viewer.visible = entries[entries.length - 1].isIntersecting;
+  });
+
+  observer.observe(canvas);
+
+  const wake = () => {
+    viewer.idleAt = performance.now();
+  };
+
+  const touch = () => {
+    viewer.touched = true;
+    canvas.closest(".idc-skin")?.classList.add("touched");
+  };
+
+  const clampPitch = value => Math.max(-.65, Math.min(.65, value));
+
+  canvas.addEventListener("pointerdown", event => {
+    viewer.drag = { x: event.clientX, y: event.clientY };
+
+    canvas.setPointerCapture(event.pointerId);
+    touch();
+    wake();
+
+    event.preventDefault();
+  });
+
+  canvas.addEventListener("pointermove", event => {
+    if (!viewer.drag) return;
+
+    viewer.yaw += (event.clientX - viewer.drag.x) * .012;
+    viewer.pitch = clampPitch(viewer.pitch + (event.clientY - viewer.drag.y) * .008);
+
+    viewer.drag.x = event.clientX;
+    viewer.drag.y = event.clientY;
+
+    wake();
+  });
+
+  const endDrag = () => {
+    viewer.drag = null;
+    wake();
+  };
+
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+  canvas.addEventListener("lostpointercapture", endDrag);
+
+  canvas.addEventListener("keydown", event => {
+    const step = {
+      ArrowLeft: [-.2, 0],
+      ArrowRight: [.2, 0],
+      ArrowUp: [0, -.1],
+      ArrowDown: [0, .1]
+    }[event.key];
+
+    if (!step) return;
+
+    viewer.yaw += step[0];
+    viewer.pitch = clampPitch(viewer.pitch + step[1]);
+
+    touch();
+    wake();
+
+    event.preventDefault();
+  });
+
+  canvas.addEventListener("webglcontextlost", event => {
+    event.preventDefault();
+    viewer.dead = true;
+  });
+
+  /* Какой скин показывать: свой (upload) или по нику */
+  viewer.setSource = (key, upload) => {
+    if (key === viewer.key) return;
+
+    const first = !viewer.key;
+
+    viewer.key = key;
+
+    const token = ++viewer.token;
+
+    if (first) setSkin(fallbackSkin(nick));
+
+    const apply = skin => {
+      if (skin && token === viewer.token && !viewer.dead) setSkin(skin);
+    };
+
+    if (upload) {
+      loadImage(upload)
+        .then(normalizeSkin)
+        .then(skin => skin ? apply(skin) : fetchSkin(nick).then(apply))
+        .catch(() => {});
+    } else {
+      fetchSkin(nick).then(apply);
+    }
+  };
+
+  viewer.destroy = () => {
+    if (viewer.dead && !viewer.raf) return;
+
+    viewer.dead = true;
+
+    cancelAnimationFrame(viewer.raf);
+    viewer.raf = 0;
+
+    observer.disconnect();
+
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  };
+
+  viewer.raf = requestAnimationFrame(frame);
+
+  return viewer;
+}
+
+/* Вставляет просмотрщики в карточки на странице. Если карточку перерисовали
+   (предпросмотр в кабинете), тот же canvas переезжает в новую разметку,
+   поэтому поворот не сбрасывается и WebGL не создаётся заново. */
+function mountSkinViewers(root = document) {
+  root.querySelectorAll(".idc-skin[data-nick]").forEach(box => {
+    const nick = box.dataset.nick;
+    const view = box.querySelector(".idc-skin-view");
+    const upload = skinSources.get(nick) || "";
+    const key = upload ? "u" + upload.length + ":" + upload.slice(-32) : "n";
+
+    let viewer = skinViewers.get(nick);
+
+    if (!viewer || viewer.dead) {
+      viewer?.destroy();
+      viewer = createSkinViewer(nick);
+
+      if (!viewer) return;
+
+      skinViewers.set(nick, viewer);
+    }
+
+    if (viewer.canvas.parentNode !== view) view.appendChild(viewer.canvas);
+
+    box.classList.add("live");
+    box.classList.toggle("touched", viewer.touched);
+
+    viewer.setSource(key, upload);
+  });
+
+  skinViewers.forEach((viewer, nick) => {
+    if (!viewer.canvas.isConnected) {
+      viewer.destroy();
+      skinViewers.delete(nick);
+    }
+  });
 }
 
 function socialLinks(profile) {
-  return `
-    <div class="idc-socials">
-      ${SOCIALS.map(social => {
-        const url = profile[social.key];
+  const list = SOCIALS.filter(social => profile[social.key]);
 
-        if (!url) {
-          return `
-            <span
-              class="idc-social off"
-              style="--brand:${social.color}"
-              title="${social.name}: не указано"
-              aria-hidden="true"
-            >${pixelGlyph(social.glyph)}</span>
-          `;
-        }
+  if (!list.length) {
+    return `<span class="idc-nolinks">Соцсети не указаны</span>`;
+  }
 
-        return `
-          <a
-            class="idc-social"
-            style="--brand:${social.color}"
-            href="${esc(url)}"
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            title="${social.name}"
-            aria-label="${social.name}"
-          >${pixelGlyph(social.glyph)}</a>
-        `;
-      }).join("")}
-    </div>
-  `;
+  return list.map(social => `
+    <a
+      class="idc-social"
+      style="--brand:${social.color}"
+      href="${esc(profile[social.key])}"
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+      aria-label="${social.name}"
+    >
+      ${pixelGlyph(social.glyph)}
+      <span>${social.name}</span>
+    </a>
+  `).join("");
 }
 
 function idCard(nick, profile) {
@@ -7781,15 +8512,13 @@ function idCard(nick, profile) {
 
   const issued = profile.issued
     ? profile.issued.split("-").reverse().join(".")
-    : "—";
+    : "";
 
   const bar = Array.from({ length: SEGMENTS }, (_, i) =>
     `<i class="${i < filled ? "on" : ""}"></i>`
   ).join("");
 
-  const pips = RANKS.map((_, i) =>
-    `<i class="${i <= index ? "on" : ""}"></i>`
-  ).join("");
+  skinSources.set(nick, profile.skin || "");
 
   return `
     <div class="idc-wrap">
@@ -7799,93 +8528,83 @@ function idCard(nick, profile) {
         aria-label="ID-карточка игрока ${esc(nick)}"
       >
 
-        <div class="idc-band">
-          <span class="idc-slot" aria-hidden="true"></span>
-          <span>Msbuilders · ID-карта</span>
-          <span>№ ${cardNumber(nick)}</span>
+        <div class="idc-skin" data-nick="${esc(nick)}">
+          <div class="idc-skin-view">
+            <div class="idc-skin-flat">${avatar(nick, 64)}</div>
+            <span class="idc-skin-hint" aria-hidden="true">Потяните, чтобы повернуть</span>
+          </div>
         </div>
 
-        <div class="idc-nickrow">
-          <span class="idc-label">Никнейм</span>
-          <h2 class="idc-nick">${esc(nick)}</h2>
-        </div>
+        <div class="idc-body">
 
-        <div class="idc-main">
+          <div class="idc-top">
+            <h2 class="idc-nick">${esc(nick)}</h2>
+            <span class="idc-status">${rank.name}</span>
+          </div>
 
-          ${playerHead(nick)}
+          <div class="idc-socials">${socialLinks(profile)}</div>
 
-          <div class="idc-info">
+          <div class="idc-about-row">
 
-            <div class="idc-fields">
+            <p class="idc-about${profile.desc ? "" : " empty"}">${
+              profile.desc
+                ? esc(profile.desc)
+                : "Игрок пока ничего не рассказал о себе."
+            }</p>
 
-              <div>
-                <span class="idc-label">Ранг</span>
-                <strong class="idc-value idc-rank">${rank.name}</strong>
-              </div>
-
-              <div>
-                <span class="idc-label">Выдана</span>
-                <strong class="idc-value">${issued}</strong>
-              </div>
-
+            <div
+              class="idc-badge"
+              title="Уровень ${index + 1} из ${RANKS.length}"
+            >
+              <span>УР.</span>
+              <strong>${index + 1}</strong>
             </div>
 
-            <div>
+          </div>
 
-              <div class="idc-xp-head">
-                <span class="idc-label">Уровень строительства</span>
+          <div class="idc-xp">
 
-                <span class="idc-xp-num">
-                  ${next
-                    ? `${fmt(profile.xp)} / ${fmt(next.xp)} XP`
-                    : `${fmt(profile.xp)} XP`}
-                </span>
-              </div>
+            <div class="idc-xp-head">
+              <span class="idc-label">Уровень строительства</span>
 
-              <div
-                class="idc-bar"
-                role="progressbar"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="${percent}"
-                aria-label="Прогресс ранга"
-              >${bar}</div>
-
-              <p class="idc-xp-next">
+              <span class="idc-xp-num">
                 ${next
-                  ? `До ранга «${next.name}»: ${fmt(next.xp - profile.xp)} XP`
-                  : "Высший ранг достигнут"}
-              </p>
-
+                  ? `${fmt(profile.xp)} / ${fmt(next.xp)} XP`
+                  : `${fmt(profile.xp)} XP`}
+              </span>
             </div>
 
-            ${socialLinks(profile)}
+            <div
+              class="idc-bar"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="${percent}"
+              aria-label="Прогресс ранга"
+            >${bar}</div>
+
+            <p class="idc-xp-next">
+              ${next
+                ? `До ранга «${next.name}»: ${fmt(next.xp - profile.xp)} XP`
+                : "Высший ранг достигнут"}
+            </p>
 
           </div>
 
-        </div>
+          <div class="idc-bottom">
 
-        <div class="idc-foot">
+            <a class="button yellow idc-portfolio" href="${portfolioHref(nick)}">
+              Портфолио
+              ${icon("arrow", 16)}
+            </a>
 
-          ${barcode(nick)}
+            <div class="idc-code">
+              ${barcode(nick)}
+              <span class="idc-code-num">${cardNumber(nick)}${issued ? " · " + issued : ""}</span>
+            </div>
 
-          <div class="idc-sign">
-            ${signature(nick)}
-            <span class="idc-label">Подпись</span>
           </div>
 
-          <span class="idc-stamp" aria-hidden="true">MSB<br>OFFICIAL</span>
-
-          <a class="button yellow small idc-portfolio" href="${portfolioHref(nick)}">
-            Портфолио
-            ${icon("arrow", 16)}
-          </a>
-
-        </div>
-
-        <div class="idc-strip">
-          <span>${IP.toUpperCase()}</span>
-          <span class="idc-pips" aria-hidden="true">${pips}</span>
         </div>
 
       </article>
@@ -8018,6 +8737,42 @@ function idCardPanel() {
 
       <label class="field">
 
+        <span>О себе (до ${DESC_MAX} символов)</span>
+
+        <textarea
+          name="desc"
+          rows="3"
+          maxlength="${DESC_MAX}"
+          placeholder="Чем строите, во что играете, чем гордитесь"
+        >${esc(profile.desc)}</textarea>
+
+      </label>
+
+      <div>
+
+        <span class="field-label">Скин игрока</span>
+
+        <input type="hidden" name="skin" value="${esc(profile.skin)}">
+
+        <div class="idc-skin-controls">
+
+          <label class="button dark small idc-file">
+            Загрузить скин (PNG)
+            <input type="file" id="skinFile" accept="image/png" hidden>
+          </label>
+
+          <button type="button" class="button dark small" data-action="skin-clear">
+            Убрать свой скин
+          </button>
+
+        </div>
+
+        <p id="skinStatus" class="muted small-text">${skinStatusText(profile.skin)}</p>
+
+      </div>
+
+      <label class="field">
+
         <span>Опыт строителя (тестовое поле — позже его будет выдавать Discord-бот)</span>
 
         <input
@@ -8061,6 +8816,9 @@ function readIdForm(form) {
     Math.min(999999, Math.floor(Number(data.get("xp")) || 0))
   );
 
+  draft.desc = cleanDesc(data.get("desc"));
+  draft.skin = cleanSkin(data.get("skin"));
+
   return { draft, bad };
 }
 
@@ -8073,12 +8831,50 @@ function updateIdPreview(form) {
 
   draft.issued = loadPlayerProfile(user).profile.issued;
 
-  const oldHead = box.querySelector(".idc-head");
-
   box.innerHTML = idCard(user, draft);
 
-  /* голову не перерисовываем, чтобы картинка не мигала при вводе */
-  if (oldHead) box.querySelector(".idc-head").replaceWith(oldHead);
+  mountSkinViewers(box);
+}
+
+function skinStatusText(skin) {
+  return skin
+    ? "Используется загруженный вами скин. Не забудьте сохранить карточку."
+    : "Сейчас скин подтягивается по нику из Minecraft. Чтобы показать другой, загрузите PNG 64×64 или 64×32.";
+}
+
+async function handleSkinFile(file, form) {
+  if (!file) return;
+
+  if (file.size > 200 * 1024) {
+    toast("Файл слишком большой: скин должен весить до 200 КБ", true);
+    return;
+  }
+
+  if (file.type !== "image/png") {
+    toast("Нужен PNG-файл скина", true);
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+
+  try {
+    const skin = normalizeSkin(await loadImage(url));
+
+    if (!skin) {
+      toast("Скин должен быть PNG 64×64 или 64×32", true);
+      return;
+    }
+
+    form.elements.skin.value = skin.toDataURL("image/png");
+
+    $("#skinStatus").textContent = skinStatusText(form.elements.skin.value);
+
+    updateIdPreview(form);
+  } catch {
+    toast("Не удалось прочитать файл скина", true);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 
 /* ======================================================
@@ -9331,6 +10127,18 @@ document.addEventListener("click", event => {
       });
       break;
 
+    case "skin-clear": {
+      const form = $("#idForm");
+
+      if (form) {
+        form.elements.skin.value = "";
+        $("#skinStatus").textContent = skinStatusText("");
+        updateIdPreview(form);
+      }
+
+      break;
+    }
+
     case "copy-profile-link":
       copyText(profileUrl(value));
       burst(button);
@@ -9527,6 +10335,15 @@ document.addEventListener("change", event => {
   if (target.id === "priceFilter") {
     selectedPrice = target.value;
     refreshCatalog();
+  }
+
+  if (target.id === "skinFile") {
+    const file = target.files[0];
+    const form = target.form;
+
+    target.value = "";
+
+    handleSkinFile(file, form);
   }
 
   if (target.id === "studioUpload") {
