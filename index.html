@@ -5788,6 +5788,8 @@ function render() {
 
   initEffects(app, routeChanged);
 
+  if (route === "home") fitGuideGap();
+
   if (route === "chats") {
     scrollChat();
   }
@@ -5796,6 +5798,31 @@ function render() {
 /* ======================================================
    HOME
    ====================================================== */
+
+/* «Как всё устроено»: на первом экране видны только заголовок и подпись,
+   полоса с карточками начинается ниже сгиба и появляется при прокрутке */
+function fitGuideGap() {
+  const panel = document.querySelector(".guide-panel");
+
+  if (!panel || route !== "home") return;
+
+  panel.style.marginTop = "0px";
+
+  const top = panel.getBoundingClientRect().top + window.scrollY;
+  const need = Math.max(0, window.innerHeight + 60 - top);
+
+  panel.style.marginTop = need + "px";
+}
+
+let guideGapFrame = 0;
+
+function queueGuideGap() {
+  cancelAnimationFrame(guideGapFrame);
+  guideGapFrame = requestAnimationFrame(fitGuideGap);
+}
+
+window.addEventListener("resize", queueGuideGap);
+document.fonts?.ready.then(queueGuideGap);
 
 function fx(seed = 1, count = 9) {
   let a = seed * 9301 + 49297;
