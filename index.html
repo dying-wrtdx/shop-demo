@@ -4825,11 +4825,78 @@ a.idc-social:hover { transform: translateY(-2px); }
 .settings-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
 }
 
+/* Кнопки вкладок в стиле верхней навигации: тёмные пиксельные плашки,
+   при наведении приподнимаются, активная — цветная с чёрным контуром */
 .settings-tab {
-  padding: 11px 16px;
+  --tone: #4a4f9e;
+  --on-tone: #fff;
+  --n: 3px;
+  --rest: #2b2e37;
+
+  padding: 11px 13px;
+  border: 0;
+  border-radius: 0;
+  background: var(--rest);
+  color: #e8e9f0;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+  box-shadow:
+    0 calc(var(--n) * -1) 0 0 var(--rest),
+    0 var(--n) 0 0 var(--rest),
+    calc(var(--n) * -1) 0 0 0 var(--rest),
+    var(--n) 0 0 0 var(--rest),
+    inset 3px 3px 0 rgba(255,255,255,.12),
+    inset -3px -3px 0 rgba(0,0,0,.38);
+  transition:
+    transform .18s cubic-bezier(.2,.9,.3,1.3),
+    color .15s,
+    background .15s,
+    box-shadow .15s;
+}
+
+.settings-tab[data-value="links"] { --tone: #1f73ac; }
+.settings-tab[data-value="styles"] { --tone: #896729; }
+.settings-tab[data-value="portfolio"] { --tone: #4a4f9e; }
+.settings-tab[data-value="info"] { --tone: #137a77; }
+
+.settings-tab:hover:not(.active),
+.settings-tab:focus-visible:not(.active) {
+  background: var(--rest);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.settings-tab:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+.settings-tab.active {
+  background: var(--tone);
+  color: var(--on-tone);
+  transform: none;
+  text-shadow: 0 2px 0 rgba(0,0,0,.3);
+  box-shadow:
+    0 -3px 0 0 var(--black),
+    0 3px 0 0 var(--black),
+    -3px 0 0 0 var(--black),
+    3px 0 0 0 var(--black),
+    inset 3px 3px 0 rgba(255,255,255,.32),
+    inset -3px -3px 0 rgba(0,0,0,.28);
+}
+
+@media (max-width: 700px) {
+  .settings-tab {
+    padding: 10px 11px;
+    font-size: 12px;
+  }
 }
 
 .settings-pane {
@@ -9673,7 +9740,7 @@ function idCardPanel() {
           ${PROFILE_SETTINGS_TABS.map(([key, label]) => `
             <button
               type="button"
-              class="chip settings-tab ${activeTab === key ? "active" : ""}"
+              class="settings-tab ${activeTab === key ? "active" : ""}"
               data-action="profile-settings-tab"
               data-value="${key}"
               role="tab"
