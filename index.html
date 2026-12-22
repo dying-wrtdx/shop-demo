@@ -4513,84 +4513,6 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 
 .idc-skin.touched .idc-skin-hint { opacity: 0; }
 
-/* ---------- эффект при сильной раскрутке скина колесом ---------- */
-
-.idc-skin-fx {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.skin-fx-label {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  padding: 7px 11px;
-  background: var(--fx-bg, var(--yellow));
-  color: var(--ink);
-  border: 3px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  font-family: var(--mono);
-  font-size: clamp(12px, calc(var(--u) * 2.05), 22px);
-  font-weight: 800;
-  letter-spacing: .04em;
-  line-height: 1;
-  white-space: nowrap;
-  text-transform: uppercase;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(.3) rotate(-16deg);
-}
-
-.idc-skin-fx.show .skin-fx-label {
-  animation: skinFxLabel 1.15s cubic-bezier(.2, 1.4, .35, 1) both;
-}
-
-@keyframes skinFxLabel {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-20deg); }
-  18% { opacity: 1; transform: translate(-50%, -50%) scale(1.18) rotate(5deg); }
-  32% { transform: translate(-50%, -50%) scale(.96) rotate(-7deg); }
-  46% { transform: translate(-50%, -50%) scale(1.05) rotate(-4deg); }
-  76% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-5deg); }
-  100% { opacity: 0; transform: translate(-50%, -62%) scale(.9) rotate(-5deg); }
-}
-
-.skin-fx-bit {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--s, 8px);
-  height: var(--s, 8px);
-  margin: calc(var(--s, 8px) / -2);
-  background: var(--c, var(--yellow));
-  border: 2px solid var(--ink);
-  opacity: 0;
-}
-
-.idc-skin-fx.show .skin-fx-bit {
-  animation: skinFxBit .85s ease-out var(--delay, 0ms) both;
-}
-
-@keyframes skinFxBit {
-  0% { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0deg); }
-  15% { opacity: 1; }
-  100% {
-    opacity: 0;
-    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot, 180deg));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .idc-skin-fx.show .skin-fx-label { animation: skinFxFade 1s ease both; }
-  .idc-skin-fx.show .skin-fx-bit { display: none; }
-
-  @keyframes skinFxFade {
-    0%, 80% { opacity: 1; transform: translate(-50%, -50%) rotate(-5deg); }
-    100% { opacity: 0; transform: translate(-50%, -50%) rotate(-5deg); }
-  }
-}
-
 /* ---------- справа: данные ---------- */
 
 .idc-body {
@@ -8718,11 +8640,8 @@ function createSkinViewer(nick) {
     smoothAimX: 0,
     smoothAimY: 0,
     lookYaw: -SKIN_VIEW_YAW,
-    spinWindowStart: 0,
-    spinAccum: 0,
-    spinFxUntil: 0,
-    spinFxLast: -1,
-    spinFxTimer: 0
+    spinVel: 0,
+    spinHeat: 0
   };
 
   const setSkin = skin => {
@@ -8918,6 +8837,16 @@ function createSkinViewer(nick) {
 
     if (document.hidden || !viewer.visible || !canvas.isConnected) return;
 
+    /* инерция раскрутки колесом: модель продолжает вращаться и плавно замедляется */
+    if (viewer.spinVel) {
+      viewer.targetYaw += viewer.spinVel * dt;
+      viewer.spinVel *= Math.exp(-1.05 * dt);
+
+      if (Math.abs(viewer.spinVel) < .002) viewer.spinVel = 0;
+    }
+
+    viewer.spinHeat *= Math.exp(-3.2 * dt);
+
     /* плавное доведение поворота после перетаскивания */
     const turn = 1 - Math.exp(-10 * dt);
 
@@ -8965,6 +8894,8 @@ function createSkinViewer(nick) {
 
   canvas.addEventListener("pointerdown", event => {
     viewer.drag = { x: event.clientX, y: event.clientY };
+    viewer.spinVel = 0;
+    viewer.spinHeat = 0;
 
     try {
       canvas.setPointerCapture(event.pointerId);
@@ -9020,8 +8951,9 @@ function createSkinViewer(nick) {
   canvas.addEventListener("pointercancel", endDrag);
   canvas.addEventListener("lostpointercapture", endDrag);
 
-  /* Колесо мыши над рамкой: вниз — вращение вправо, вверх — влево.
-     При сильной раскрутке показываем прикольную надпись с искрами. */
+  /* Колесо мыши над рамкой: вниз — раскрутка вправо, вверх — влево.
+     Импульс копится в угловой скорости: модель можно закрутить сильно,
+     а потом она сама постепенно замедляется по инерции. */
   canvas.addEventListener("wheel", event => {
     if (event.ctrlKey) return;
 
@@ -9036,24 +8968,14 @@ function createSkinViewer(nick) {
     event.preventDefault();
     event.stopPropagation();
 
-    viewer.targetYaw += delta * .0032;
+    /* каждый следующий быстрый щелчок колеса поддаёт газу сильнее */
+    viewer.spinHeat = Math.min(1.4, viewer.spinHeat + Math.abs(delta) * .00085);
+
+    const impulse = delta * .0034 * (1 + viewer.spinHeat * 2.8);
+
+    viewer.spinVel = Math.max(-34, Math.min(34, viewer.spinVel + impulse));
 
     touch();
-
-    const now = performance.now();
-
-    if (now - viewer.spinWindowStart > 700) {
-      viewer.spinWindowStart = now;
-      viewer.spinAccum = 0;
-    }
-
-    viewer.spinAccum += Math.abs(delta) * .0032;
-
-    if (viewer.spinAccum >= 1.8 && now >= viewer.spinFxUntil) {
-      viewer.spinAccum = 0;
-      viewer.spinFxUntil = now + 3800 + Math.random() * 1800;
-      showSpinFx(viewer);
-    }
   }, { passive: false });
 
   canvas.addEventListener("keydown", event => {
@@ -9115,7 +9037,6 @@ function createSkinViewer(nick) {
 
     observer.disconnect();
     window.removeEventListener("pointermove", followPointer);
-    clearTimeout(viewer.spinFxTimer);
 
     gl.getExtension("WEBGL_lose_context")?.loseContext();
   };
@@ -9128,57 +9049,6 @@ function createSkinViewer(nick) {
 /* Вставляет просмотрщики в карточки на странице. Если карточку перерисовали
    (предпросмотр в кабинете), тот же canvas переезжает в новую разметку,
    поэтому поворот не сбрасывается и WebGL не создаётся заново. */
-/* Прикольная надпись и пиксельные искры при сильной раскрутке скина */
-const SPIN_FX = [
-  ["ВИХРЬ!", "var(--yellow)"],
-  ["КРУТИСЬ!", "var(--green)"],
-  ["ТУРБО!", "var(--blue)"],
-  ["УХ ТЫ!", "var(--orange)"],
-  ["ОГОНЬ!", "var(--orange)"],
-  ["ВЖУХ!", "var(--purple)"],
-  ["БАБАХ!", "var(--yellow)"],
-  ["СУПЕР!", "var(--green)"],
-  ["ЮЛА!", "var(--blue)"]
-];
-
-function showSpinFx(viewer) {
-  const box = viewer.canvas.closest(".idc-skin-view");
-
-  if (!box) return;
-
-  let fx = box.querySelector(".idc-skin-fx");
-
-  if (!fx) {
-    fx = document.createElement("div");
-    fx.className = "idc-skin-fx";
-    fx.setAttribute("aria-hidden", "true");
-    box.appendChild(fx);
-  }
-
-  let pick = Math.floor(Math.random() * SPIN_FX.length);
-
-  if (pick === viewer.spinFxLast) pick = (pick + 1) % SPIN_FX.length;
-
-  viewer.spinFxLast = pick;
-
-  const [label, color] = SPIN_FX[pick];
-  const colors = ["var(--yellow)", "var(--green)", "var(--blue)", "var(--orange)", "var(--purple)"];
-  const bits = Array.from({ length: 14 }, (_, i) => {
-    const angle = (Math.PI * 2 * i) / 14 + Math.random() * .35;
-    const dist = 46 + Math.random() * 55;
-    return `<i class="skin-fx-bit" style="--dx:${(Math.cos(angle) * dist).toFixed(1)}px;--dy:${(Math.sin(angle) * dist).toFixed(1)}px;--s:${5 + Math.round(Math.random() * 6)}px;--c:${colors[i % colors.length]};--rot:${Math.round(Math.random() * 220 - 110)}deg;--delay:${Math.round(Math.random() * 90)}ms"></i>`;
-  }).join("");
-
-  fx.style.setProperty("--fx-bg", color);
-  fx.innerHTML = `${bits}<span class="skin-fx-label">${label}</span>`;
-  fx.classList.remove("show");
-  void fx.offsetWidth;
-  fx.classList.add("show");
-
-  clearTimeout(viewer.spinFxTimer);
-  viewer.spinFxTimer = setTimeout(() => fx.classList.remove("show"), 1300);
-}
-
 function mountSkinViewers(root = document) {
   root.querySelectorAll(".idc-skin[data-nick]").forEach(box => {
     const nick = box.dataset.nick;
