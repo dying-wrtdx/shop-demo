@@ -4418,6 +4418,9 @@ html.smooth-scroll { scroll-behavior: auto !important; }
   border-radius: 4px;
 }
 
+/* у живой 3D-модели мягкая тень рисуется внутри WebGL-канваса */
+.idc-skin.live .idc-skin-view::after { display: none; }
+
 .idc-skin-canvas {
   position: absolute;
   inset: 0;
@@ -7851,35 +7854,197 @@ const SKIN_VERT = `
   attribute vec2 aUV;
   attribute vec3 aNrm;
 
-  uniform mat4 uMVP;
-  uniform mat3 uRot;
+  uniform mat4 uModel;
+  uniform mat4 uProjView;
+  uniform mat4 uWorldModel;
+  uniform mat3 uPartRot;
+  uniform vec3 uCamPos;
 
   varying vec2 vUV;
-  varying float vLight;
+  varying vec3 vNrm;
+  varying vec3 vView;
+
+  void main() {
+    /* вершина для кадра: модель повёрнута вместо камеры */
+    gl_Position = uProjView * (uModel * vec4(aPos, 1.0));
+
+    /* освещение считаем в мировых координатах модели:
+       свет и окружение стоят на месте, когда камера обходит персонажа */
+    vec4 wp = uWorldModel * vec4(aPos, 1.0);
+
+    vUV = aUV;
+    vNrm = normalize(uPartRot * aNrm);
+    vView = normalize(uCamPos - wp.xyz);
+  }
+`;
+
+/* Студийный свет как у эталонной модели: тёплый ключевой свет,
+   холодные заполняющий и контровой, мягкое окружение и тонмаппинг. */
+const SKIN_FRAG = `
+  precision highp float;
+
+  uniform sampler2D uTex;
+
+  varying vec2 vUV;
+  varying vec3 vNrm;
+  varying vec3 vView;
+
+  const vec3 KEY_DIR = vec3(0.64964253, 0.64278761, 0.40594171);
+  const vec3 FILL_DIR = vec3(0.66742381, 0.47673129, -0.57207755);
+  const vec3 RIM_DIR = vec3(-0.59761430, 0.35856858, -0.71713717);
+
+  const vec3 AMBIENT_COLOR = vec3(0.8714, 0.8879, 0.9387);
+  const vec3 HEMI_SKY = vec3(0.8070, 0.8550, 0.9387);
+  const vec3 HEMI_GROUND = vec3(0.0232, 0.0232, 0.0296);
+  const vec3 KEY_COLOR = vec3(1.0, 0.9216, 0.8388);
+  const vec3 FILL_COLOR = vec3(0.5776, 0.6584, 0.8714);
+  const vec3 RIM_COLOR = vec3(0.4793, 0.5776, 1.0);
+
+  vec3 srgbToLinear(vec3 c) {
+    return mix(
+      c / 12.92,
+      pow((c + 0.055) / 1.055, vec3(2.4)),
+      step(vec3(0.04045), c)
+    );
+  }
+
+  vec3 linearToSrgb(vec3 c) {
+    c = max(c, vec3(0.0));
+    return mix(
+      c * 12.92,
+      1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055,
+      step(vec3(0.0031308), c)
+    );
+  }
+
+  /* NeutralToneMapping (three.js) — без ухода цветов в серый */
+  vec3 neutralToneMap(vec3 color) {
+    const float startCompression = 0.76;
+    const float desaturation = 0.15;
+
+    float x = min(color.r, min(color.g, color.b));
+    float offset = x < 0.08 ? x - 6.25 * x * x : 0.04;
+    color -= vec3(offset);
+
+    float peak = max(color.r, max(color.g, color.b));
+    if (peak < startCompression) return color;
+
+    float d = 1.0 - startCompression;
+    float newPeak = 1.0 - d * d / (peak + d - startCompression);
+    color *= newPeak / peak;
+
+    float g = 1.0 - 1.0 / (desaturation * (peak - newPeak) + 1.0);
+    return mix(color, vec3(newPeak), g);
+  }
+
+  vec3 ggxSpec(vec3 N, vec3 V, vec3 L, vec3 lightColor, float intensity, vec3 F0, float roughness) {
+    float NdotL = max(dot(N, L), 0.0);
+    if (NdotL <= 0.0) return vec3(0.0);
+
+    vec3 H = normalize(L + V);
+    float NdotH = max(dot(N, H), 0.0);
+    float VdotH = max(dot(V, H), 0.0);
+    float NdotV = max(dot(N, V), 0.0001);
+
+    float a = roughness * roughness;
+    float a2 = a * a;
+    float denom = NdotH * NdotH * (a2 - 1.0) + 1.0;
+    float D = a2 / (3.14159265 * denom * denom);
+
+    float k = (roughness + 1.0) * (roughness + 1.0) / 8.0;
+    float G = (NdotL / (NdotL * (1.0 - k) + k)) *
+              (NdotV / (NdotV * (1.0 - k) + k));
+
+    vec3 F = F0 + (1.0 - F0) * pow(1.0 - VdotH, 5.0);
+    return lightColor * intensity * NdotL * D * G * F / (4.0 * NdotL * NdotV + 0.0001);
+  }
+
+  /* Приближение светлого студийного окружения (RoomEnvironment):
+     яркий верх, светлые стены и тёмный пол; масштаб подобран под
+     диффузную освещённость эталонной сцены */
+  vec3 envColor(vec3 dir) {
+    float up = dir.y * 0.5 + 0.5;
+    vec3 base = mix(
+      vec3(0.26, 0.28, 0.32),
+      vec3(0.68, 0.73, 0.82),
+      smoothstep(0.0, 1.0, up)
+    );
+
+    float keyPanel = pow(max(dot(dir, KEY_DIR), 0.0), 2.0) * 0.22;
+    float fillPanel = pow(max(dot(dir, FILL_DIR), 0.0), 2.0) * 0.09;
+
+    return (base + vec3(1.0, 0.97, 0.92) * keyPanel + vec3(0.80, 0.88, 1.0) * fillPanel) * 4.0;
+  }
+
+  void main() {
+    vec4 texel = texture2D(uTex, vUV);
+    if (texel.a < 0.5) discard;
+
+    vec3 albedo = srgbToLinear(texel.rgb);
+    vec3 N = normalize(vNrm);
+    vec3 V = normalize(vView);
+    float NdotV = max(dot(N, V), 0.0);
+
+    float keyN = max(dot(N, KEY_DIR), 0.0);
+    float fillN = max(dot(N, FILL_DIR), 0.0);
+    float rimN = max(dot(N, RIM_DIR), 0.0);
+    float hemiMix = N.y * 0.5 + 0.5;
+
+    vec3 irradiance =
+      AMBIENT_COLOR * 0.28 +
+      mix(HEMI_GROUND, HEMI_SKY, hemiMix) * 0.42 +
+      KEY_COLOR * (1.75 * keyN) +
+      FILL_COLOR * (0.32 * fillN) +
+      RIM_COLOR * (0.55 * rimN);
+
+    vec3 diffuse = albedo * irradiance / 3.14159265;
+
+    const float roughness = 0.32;
+    const float metalness = 0.08;
+    const float envInt = 0.62;
+
+    diffuse += albedo * envColor(N) * envInt;
+
+    vec3 F0 = mix(vec3(0.04), albedo, metalness);
+    vec3 spec =
+      ggxSpec(N, V, KEY_DIR, KEY_COLOR, 1.75, F0, roughness) +
+      ggxSpec(N, V, FILL_DIR, FILL_COLOR, 0.32, F0, roughness) +
+      ggxSpec(N, V, RIM_DIR, RIM_COLOR, 0.55, F0, roughness);
+
+    vec3 R = reflect(-V, N);
+    vec3 Fenv = F0 + (max(vec3(1.0 - roughness), F0) - F0) * pow(1.0 - NdotV, 5.0);
+    spec += envColor(R) * envInt * Fenv * 0.75;
+
+    vec3 color = neutralToneMap(diffuse + spec);
+
+    gl_FragColor = vec4(linearToSrgb(color), 1.0);
+  }
+`;
+
+const SHADOW_VERT = `
+  attribute vec3 aPos;
+  attribute vec2 aUV;
+
+  uniform mat4 uMVP;
+
+  varying vec2 vUV;
 
   void main() {
     gl_Position = uMVP * vec4(aPos, 1.0);
     vUV = aUV;
-
-    vec3 n = normalize(uRot * aNrm);
-    vLight = 0.68 + 0.32 * max(dot(n, normalize(vec3(-0.35, 0.55, 0.75))), 0.0);
   }
 `;
 
-const SKIN_FRAG = `
+const SHADOW_FRAG = `
   precision mediump float;
 
   uniform sampler2D uTex;
 
   varying vec2 vUV;
-  varying float vLight;
 
   void main() {
-    vec4 c = texture2D(uTex, vUV);
-
-    if (c.a < 0.5) discard;
-
-    gl_FragColor = vec4(c.rgb * vLight, 1.0);
+    float a = texture2D(uTex, vUV).a;
+    gl_FragColor = vec4(0.0, 0.0, 0.0, a);
   }
 `;
 
@@ -8064,24 +8229,25 @@ function isSlimSkin(c) {
 }
 
 /* Вершины: x y z, u v, нормаль. Размеры в пикселях скина, y вверх,
-   персонаж смотрит на камеру (+z), его правая сторона — это −x. */
+   персонаж смотрит на камеру (+z), его правая сторона — это −x.
+   Модель уже поднята так, что ступни на y = −16, макушка на y = 16. */
 function buildSkinGeometry(slim) {
   const aw = slim ? 3 : 4;
 
   /* [w, h, d, центр x y z, u, v в скине, припуск для внешнего слоя] */
   const parts = [
-    [8, 8, 8, 0, 10, 0, 0, 0, 0],
-    [8, 8, 8, 0, 10, 0, 32, 0, .5],
-    [8, 12, 4, 0, 0, 0, 16, 16, 0],
-    [8, 12, 4, 0, 0, 0, 16, 32, .25],
-    [aw, 12, 4, -(4 + aw / 2), 0, 0, 40, 16, 0],
-    [aw, 12, 4, -(4 + aw / 2), 0, 0, 40, 32, .25],
-    [aw, 12, 4, 4 + aw / 2, 0, 0, 32, 48, 0],
-    [aw, 12, 4, 4 + aw / 2, 0, 0, 48, 48, .25],
-    [4, 12, 4, -2, -12, 0, 0, 16, 0],
-    [4, 12, 4, -2, -12, 0, 0, 32, .25],
-    [4, 12, 4, 2, -12, 0, 16, 48, 0],
-    [4, 12, 4, 2, -12, 0, 0, 48, .25]
+    [8, 8, 8, 0, 12, 0, 0, 0, 0],
+    [8, 8, 8, 0, 12, 0, 32, 0, .5],
+    [8, 12, 4, 0, 2, 0, 16, 16, 0],
+    [8, 12, 4, 0, 2, 0, 16, 32, .25],
+    [aw, 12, 4, -(4 + aw / 2), 2, 0, 40, 16, 0],
+    [aw, 12, 4, -(4 + aw / 2), 2, 0, 40, 32, .25],
+    [aw, 12, 4, 4 + aw / 2, 2, 0, 32, 48, 0],
+    [aw, 12, 4, 4 + aw / 2, 2, 0, 48, 48, .25],
+    [4, 12, 4, -1.9, -10, -.1, 0, 16, 0],
+    [4, 12, 4, -1.9, -10, -.1, 0, 32, .25],
+    [4, 12, 4, 1.9, -10, -.1, 16, 48, 0],
+    [4, 12, 4, 1.9, -10, -.1, 0, 48, .25]
   ];
 
   const verts = [];
@@ -8126,11 +8292,28 @@ function buildSkinGeometry(slim) {
     });
   });
 
+  /* 6 частей по 2 слоя (внутренний + внешний), по 36 индексов на слой */
+  const ranges = [];
+  for (let part = 0; part < 6; part++) {
+    ranges.push({ offset: part * 72 * 2, count: 72 });
+  }
+
   return {
     verts: new Float32Array(verts),
-    idx: new Uint16Array(idx)
+    idx: new Uint16Array(idx),
+    ranges
   };
 }
+
+/* Точки вращения частей: шея, центр корпуса, плечи, бёдра */
+const SKIN_PIVOTS = [
+  [0, 8, 0],
+  [0, 2, 0],
+  [-5, 6, 0],
+  [5, 6, 0],
+  [-1.9, -4, -.1],
+  [1.9, -4, -.1]
+];
 
 /* Матрицы 4×4 в порядке столбцов, как требует WebGL */
 function mat4Mul(a, b) {
@@ -8165,6 +8348,13 @@ const mat4RotX = a => {
   return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1];
 };
 
+const mat4RotZ = a => {
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+
+  return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+};
+
 function mat4Perspective(fovy, aspect, near, far) {
   const f = 1 / Math.tan(fovy / 2);
 
@@ -8174,6 +8364,72 @@ function mat4Perspective(fovy, aspect, near, far) {
     0, 0, (far + near) / (near - far), -1,
     0, 0, 2 * far * near / (near - far), 0
   ];
+}
+
+/* Камера как у эталонного просмотрщика: fov 20°, взгляд чуть слева и сверху */
+const SKIN_FOV = 20 * Math.PI / 180;
+const SKIN_VIEW_YAW = 0.6393859056861728;
+const SKIN_VIEW_PITCH = 0.2613685237193959;
+const SKIN_CAM_ROT = mat4Mul(mat4RotX(SKIN_VIEW_PITCH), mat4RotY(SKIN_VIEW_YAW));
+
+/* Подбирает дистанцию и цель камеры так, чтобы модель занимала
+   84% высоты кадра и не шире 90% (как в эталонном просмотрщике). */
+function fitSkinCamera(verts, aspect) {
+  const rot = SKIN_CAM_ROT;
+  const tanHalf = Math.tan(SKIN_FOV / 2);
+  const invTan = 1 / tanHalf;
+  const right = [rot[0], rot[4], rot[8]];
+  const up = [rot[1], rot[5], rot[9]];
+
+  let tx = 0;
+  let ty = .5;
+  let tz = 0;
+  let dist = 125;
+
+  for (let iter = 0; iter < 8; iter++) {
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+
+    for (let i = 0; i < verts.length; i += 8) {
+      const px = verts[i] - tx;
+      const py = verts[i + 1] - ty;
+      const pz = verts[i + 2] - tz;
+
+      const cx = rot[0] * px + rot[4] * py + rot[8] * pz;
+      const cy = rot[1] * px + rot[5] * py + rot[9] * pz;
+      const cz = rot[2] * px + rot[6] * py + rot[10] * pz - dist;
+
+      const inv = 1 / -cz;
+      const nx = cx * invTan / aspect * inv;
+      const ny = cy * invTan * inv;
+
+      if (nx < minX) minX = nx;
+      if (nx > maxX) maxX = nx;
+      if (ny < minY) minY = ny;
+      if (ny > maxY) maxY = ny;
+    }
+
+    const fillX = (maxX - minX) / 2;
+    const fillY = (maxY - minY) / 2;
+
+    if (!isFinite(fillX) || !isFinite(fillY) || fillX <= 0 || fillY <= 0) break;
+
+    const offX = (maxX + minX) / 2;
+    const offY = (maxY + minY) / 2;
+
+    dist *= Math.max(fillY / .844, fillX / .9);
+
+    const o = tanHalf * dist;
+    const l = o * aspect;
+
+    tx += right[0] * offX * l + up[0] * offY * o;
+    ty += right[1] * offX * l + up[1] * offY * o;
+    tz += right[2] * offX * l + up[2] * offY * o;
+  }
+
+  return { tx, ty, tz, dist };
 }
 
 /* Создаёт просмотрщик. null — если в браузере нет WebGL. */
@@ -8210,51 +8466,112 @@ function createSkinViewer(nick) {
     return shader;
   };
 
-  const program = gl.createProgram();
+  const makeProgram = (vertSource, fragSource) => {
+    const program = gl.createProgram();
 
-  try {
-    gl.attachShader(program, compile(gl.VERTEX_SHADER, SKIN_VERT));
-    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, SKIN_FRAG));
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, vertSource));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragSource));
     gl.linkProgram(program);
 
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       throw new Error("link");
     }
+
+    return program;
+  };
+
+  let program;
+  let shadowProgram;
+
+  try {
+    program = makeProgram(SKIN_VERT, SKIN_FRAG);
+    shadowProgram = makeProgram(SHADOW_VERT, SHADOW_FRAG);
   } catch {
     return null;
   }
 
-  gl.useProgram(program);
-
-  const vbo = gl.createBuffer();
-  const ibo = gl.createBuffer();
-  const tex = gl.createTexture();
-
   const aPos = gl.getAttribLocation(program, "aPos");
   const aUV = gl.getAttribLocation(program, "aUV");
   const aNrm = gl.getAttribLocation(program, "aNrm");
-  const uMVP = gl.getUniformLocation(program, "uMVP");
-  const uRot = gl.getUniformLocation(program, "uRot");
+  const uModel = gl.getUniformLocation(program, "uModel");
+  const uProjView = gl.getUniformLocation(program, "uProjView");
+  const uWorldModel = gl.getUniformLocation(program, "uWorldModel");
+  const uPartRot = gl.getUniformLocation(program, "uPartRot");
+  const uCamPos = gl.getUniformLocation(program, "uCamPos");
   const uTex = gl.getUniformLocation(program, "uTex");
 
-  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+  const shadowAPos = gl.getAttribLocation(shadowProgram, "aPos");
+  const shadowAUV = gl.getAttribLocation(shadowProgram, "aUV");
+  const shadowUMVP = gl.getUniformLocation(shadowProgram, "uMVP");
+  const shadowUTex = gl.getUniformLocation(shadowProgram, "uTex");
 
-  gl.enableVertexAttribArray(aPos);
-  gl.enableVertexAttribArray(aUV);
-  gl.enableVertexAttribArray(aNrm);
+  const vbo = gl.createBuffer();
+  const ibo = gl.createBuffer();
+  const shadowVbo = gl.createBuffer();
+  const shadowIbo = gl.createBuffer();
+  const tex = gl.createTexture();
+  const shadowTex = gl.createTexture();
 
-  gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 32, 0);
-  gl.vertexAttribPointer(aUV, 2, gl.FLOAT, false, 32, 12);
-  gl.vertexAttribPointer(aNrm, 3, gl.FLOAT, false, 32, 20);
-
+  gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
+  /* Плоскость мягкой контактной тени 58×36 под ступнями */
+  const shadowVerts = new Float32Array([
+    -29, -15.95, .5 - 18, 0, 0,
+    29, -15.95, .5 - 18, 1, 0,
+    -29, -15.95, .5 + 18, 0, 1,
+    29, -15.95, .5 + 18, 1, 1
+  ]);
+  const shadowIdx = new Uint16Array([0, 1, 2, 2, 1, 3]);
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, shadowVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, shadowVerts, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, shadowIbo);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, shadowIdx, gl.STATIC_DRAW);
+
+  /* Радиальный градиент тени (те же остановки, что у эталона) */
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+
+  const shadowCanvas = document.createElement("canvas");
+
+  shadowCanvas.width = 256;
+  shadowCanvas.height = 256;
+
+  const sg = shadowCanvas.getContext("2d");
+
+  if (sg) {
+    const gradient = sg.createRadialGradient(128, 128, 0, 128, 128, 128);
+
+    gradient.addColorStop(0, "rgba(0, 0, 0, 0.22)");
+    gradient.addColorStop(.25, "rgba(0, 0, 0, 0.12)");
+    gradient.addColorStop(.55, "rgba(0, 0, 0, 0.04)");
+    gradient.addColorStop(.82, "rgba(0, 0, 0, 0.01)");
+    gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+    sg.fillStyle = gradient;
+    sg.fillRect(0, 0, 256, 256);
+
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, shadowCanvas);
+  } else {
+    gl.texImage2D(
+      gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0,
+      gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0])
+    );
+  }
+
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
   gl.uniform1i(uTex, 0);
+  gl.uniform1i(shadowUTex, 0);
   gl.enable(gl.DEPTH_TEST);
 
   const viewer = {
@@ -8264,13 +8581,24 @@ function createSkinViewer(nick) {
     visible: true,
     key: "",
     token: 0,
-    yaw: -.55,
-    pitch: .12,
-    idleAt: performance.now() - 1500,
+    yaw: SKIN_VIEW_YAW,
+    pitch: SKIN_VIEW_PITCH,
+    targetYaw: SKIN_VIEW_YAW,
+    targetPitch: SKIN_VIEW_PITCH,
     drag: null,
     slim: null,
     count: 0,
-    raf: 0
+    raf: 0,
+    verts: null,
+    fitKey: "",
+    fit: null,
+    progress: 0,
+    lookWeight: 0,
+    aimX: 0,
+    aimY: 0,
+    smoothAimX: 0,
+    smoothAimY: 0,
+    lookYaw: 0
   };
 
   const setSkin = skin => {
@@ -8288,8 +8616,11 @@ function createSkinViewer(nick) {
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, geometry.idx, gl.STATIC_DRAW);
 
       viewer.count = geometry.idx.length;
+      viewer.verts = geometry.verts;
+      viewer.fitKey = "";
     }
 
+    gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, skin);
   };
@@ -8298,7 +8629,7 @@ function createSkinViewer(nick) {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
 
-    if (!w || !h || !viewer.count) return;
+    if (!w || !h || !viewer.count || !viewer.verts) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pw = Math.round(w * dpr);
@@ -8311,32 +8642,139 @@ function createSkinViewer(nick) {
 
     gl.viewport(0, 0, pw, ph);
     gl.clearColor(0, 0, 0, 0);
+    gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-    const fov = 26 * Math.PI / 180;
-    const t = Math.tan(fov / 2);
     const aspect = w / h;
+    const fitKey = (viewer.slim ? "s" : "c") + aspect.toFixed(3);
 
-    /* фигура целиком влезает и по высоте, и по ширине (вместе с руками) */
-    const dist = Math.max(33 / (2 * t * .80), 9.6 / (t * aspect));
+    if (fitKey !== viewer.fitKey) {
+      viewer.fit = fitSkinCamera(viewer.verts, aspect);
+      viewer.fitKey = fitKey;
+    }
 
-    const rot = mat4Mul(mat4RotX(viewer.pitch), mat4RotY(viewer.yaw));
+    const fit = viewer.fit;
+    const camRot = mat4Mul(mat4RotX(viewer.pitch), mat4RotY(viewer.yaw));
+    const base = mat4Mul(camRot, mat4Translate(-fit.tx, -fit.ty, -fit.tz));
+    const view = mat4Translate(0, 0, -fit.dist);
+    const proj = mat4Perspective(SKIN_FOV, aspect, 4, 400);
+    const projView = mat4Mul(proj, view);
 
-    const model = mat4Mul(rot, mat4Translate(0, 1.75, 0));
-    const view = mat4Translate(0, 0, -dist);
-    const proj = mat4Perspective(fov, aspect, 10, 300);
+    /* лёгкое дыхание и взгляд — как у стандартной idle-анимации */
+    const p = reduceMotion ? 0 : viewer.progress;
+    const s = Math.sin(1.35 * p);
+    const r = .5 * Math.sin(2.1 * p) + .5 * Math.sin(3.4 * p);
+    const a = .55 + .45 * Math.sin(.35 * p);
+    const slimK = viewer.slim ? 1 : 0;
+    const wLook = viewer.lookWeight;
+    const lookYaw = viewer.lookYaw;
 
-    const mvp = mat4Mul(proj, mat4Mul(view, model));
+    let headRx = -.03;
+    let headRy = 0;
+    let headRz = 0;
+    let bodyRy = -.04 + .02 * slimK;
 
-    gl.uniformMatrix4fv(uMVP, false, new Float32Array(mvp));
+    const lookHeadRx = -.04 - .4 * viewer.smoothAimY;
 
-    gl.uniformMatrix3fv(uRot, false, new Float32Array([
-      rot[0], rot[1], rot[2],
-      rot[4], rot[5], rot[6],
-      rot[8], rot[9], rot[10]
-    ]));
+    headRy += (lookYaw - headRy) * wLook;
+    headRx += (lookHeadRx - headRx) * wLook;
+    headRz += (.07 * lookYaw - headRz) * wLook;
+    bodyRy += ((-.08 + .2 * lookYaw) - bodyRy) * wLook;
 
-    gl.drawElements(gl.TRIANGLES, viewer.count, gl.UNSIGNED_SHORT, 0);
+    const rots = [
+      [headRx, headRy, headRz],
+      [.02 + .025 * s - .01 * slimK, bodyRy, (a - .5) * (.04 + .02 * slimK)],
+      [-.03 + .04 * Math.sin(.9 * p + 1.2), 0, -.06 - .02 * a + .015 * slimK],
+      [-.05 + .035 * s + .02 * slimK, 0, .06 + .015 * r - .015 * slimK],
+      [.04 * a + .02 * slimK, 0, -.015],
+      [-.03 * a, 0, .015]
+    ];
+
+    /* 1. Персонаж */
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+
+    gl.enableVertexAttribArray(aPos);
+    gl.enableVertexAttribArray(aUV);
+    gl.enableVertexAttribArray(aNrm);
+
+    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 32, 0);
+    gl.vertexAttribPointer(aUV, 2, gl.FLOAT, false, 32, 12);
+    gl.vertexAttribPointer(aNrm, 3, gl.FLOAT, false, 32, 20);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+
+    gl.uniform1i(uTex, 0);
+    gl.uniformMatrix4fv(uProjView, false, new Float32Array(projView));
+
+    /* Камера в мировых координатах модели: цель + dist * направление взгляда.
+       Направление берём из третьей строки матрицы поворота камеры в кадр. */
+    gl.uniform3f(
+      uCamPos,
+      fit.dist * camRot[2],
+      fit.dist * camRot[6],
+      fit.dist * camRot[10]
+    );
+
+    const toTarget = mat4Translate(-fit.tx, -fit.ty, -fit.tz);
+
+    gl.disable(gl.BLEND);
+    gl.depthMask(true);
+
+    for (let part = 0; part < 6; part++) {
+      const [rx, ry, rz] = rots[part];
+      const [px, py, pz] = SKIN_PIVOTS[part];
+
+      const partRot = mat4Mul(
+        mat4RotX(rx),
+        mat4Mul(mat4RotY(ry), mat4RotZ(rz))
+      );
+      const local = mat4Mul(
+        mat4Translate(px, py, pz),
+        mat4Mul(partRot, mat4Translate(-px, -py, -pz))
+      );
+      const model = mat4Mul(base, local);
+      const worldModel = mat4Mul(toTarget, local);
+
+      gl.uniformMatrix4fv(uModel, false, new Float32Array(model));
+      gl.uniformMatrix4fv(uWorldModel, false, new Float32Array(worldModel));
+      gl.uniformMatrix3fv(uPartRot, false, new Float32Array([
+        partRot[0], partRot[1], partRot[2],
+        partRot[4], partRot[5], partRot[6],
+        partRot[8], partRot[9], partRot[10]
+      ]));
+
+      gl.drawElements(gl.TRIANGLES, 72, gl.UNSIGNED_SHORT, part * 144);
+    }
+
+    /* 2. Мягкая тень под ногами — прозрачная, без записи глубины */
+    gl.useProgram(shadowProgram);
+    gl.bindBuffer(gl.ARRAY_BUFFER, shadowVbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, shadowIbo);
+
+    gl.enableVertexAttribArray(shadowAPos);
+    gl.enableVertexAttribArray(shadowAUV);
+    gl.vertexAttribPointer(shadowAPos, 3, gl.FLOAT, false, 20, 0);
+    gl.vertexAttribPointer(shadowAUV, 2, gl.FLOAT, false, 20, 12);
+
+    [aPos, aUV, aNrm].forEach(loc => {
+      if (loc !== shadowAPos && loc !== shadowAUV) gl.disableVertexAttribArray(loc);
+    });
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+
+    gl.uniform1i(shadowUTex, 0);
+    gl.uniformMatrix4fv(shadowUMVP, false, new Float32Array(mat4Mul(projView, base)));
+
+    gl.enable(gl.BLEND);
+    gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.drawElements(gl.TRIANGLES, shadowIdx.length, gl.UNSIGNED_SHORT, 0);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
   };
 
   let last = performance.now();
@@ -8346,16 +8784,40 @@ function createSkinViewer(nick) {
 
     viewer.raf = requestAnimationFrame(frame);
 
-    const dt = Math.min(.05, (now - last) / 1000);
+    const dt = Math.min(.05, Math.max(0, (now - last) / 1000));
 
     last = now;
 
     if (document.hidden || !viewer.visible || !canvas.isConnected) return;
 
-    /* без касаний фигура медленно поворачивается сама */
-    if (!viewer.drag && !reduceMotion && now - viewer.idleAt > 2500) {
-      viewer.yaw += dt * .5;
-    }
+    /* плавное доведение поворота после перетаскивания */
+    const turn = 1 - Math.exp(-11 * dt);
+
+    viewer.yaw += (viewer.targetYaw - viewer.yaw) * turn;
+    viewer.pitch += (viewer.targetPitch - viewer.pitch) * turn;
+
+    if (!reduceMotion) viewer.progress += dt;
+
+    /* голова и корпус поворачиваются к камере и чуть за курсором */
+    viewer.lookWeight += (1 - viewer.lookWeight) * (1 - Math.exp(-5 * dt));
+
+    const aimSmooth = 1 - Math.exp(-12 * dt);
+
+    viewer.smoothAimX += (viewer.aimX - viewer.smoothAimX) * aimSmooth;
+    viewer.smoothAimY += (viewer.aimY - viewer.smoothAimY) * aimSmooth;
+
+    let lookTarget = -viewer.yaw + .62 * viewer.smoothAimX;
+
+    lookTarget = Math.atan2(Math.sin(lookTarget), Math.cos(lookTarget));
+    lookTarget = Math.max(-1.22, Math.min(1.22, lookTarget));
+
+    const nextLook = viewer.lookYaw + (lookTarget - viewer.lookYaw) * (1 - Math.exp(-9 * dt));
+    const maxStep = 4 * dt;
+    const lookDiff = nextLook - viewer.lookYaw;
+
+    viewer.lookYaw += Math.abs(lookDiff) <= maxStep
+      ? lookDiff
+      : Math.sign(lookDiff) * maxStep;
 
     draw();
   };
@@ -8366,23 +8828,23 @@ function createSkinViewer(nick) {
 
   observer.observe(canvas);
 
-  const wake = () => {
-    viewer.idleAt = performance.now();
-  };
-
   const touch = () => {
     viewer.touched = true;
     canvas.closest(".idc-skin")?.classList.add("touched");
   };
 
-  const clampPitch = value => Math.max(-.65, Math.min(.65, value));
+  const clampPitch = value => Math.max(-0.105, Math.min(0.890, value));
 
   canvas.addEventListener("pointerdown", event => {
     viewer.drag = { x: event.clientX, y: event.clientY };
 
-    canvas.setPointerCapture(event.pointerId);
+    try {
+      canvas.setPointerCapture(event.pointerId);
+    } catch {
+      /* синтетические события и некоторые браузеры не дают захватить указатель */
+    }
+
     touch();
-    wake();
 
     event.preventDefault();
   });
@@ -8390,18 +8852,40 @@ function createSkinViewer(nick) {
   canvas.addEventListener("pointermove", event => {
     if (!viewer.drag) return;
 
-    viewer.yaw += (event.clientX - viewer.drag.x) * .012;
-    viewer.pitch = clampPitch(viewer.pitch + (event.clientY - viewer.drag.y) * .008);
+    const rect = canvas.getBoundingClientRect();
+
+    /* чувствительность как у OrbitControls: rotateSpeed .85 */
+    const speed = Math.PI * 2 * .85 / Math.max(160, rect.height || 300);
+
+    viewer.targetYaw += (event.clientX - viewer.drag.x) * speed;
+    viewer.targetPitch = clampPitch(viewer.targetPitch + (event.clientY - viewer.drag.y) * speed);
 
     viewer.drag.x = event.clientX;
     viewer.drag.y = event.clientY;
-
-    wake();
   });
+
+  /* Голова и корпус смотрят в сторону курсора в любой точке страницы,
+     а не только пока он находится над рамкой с моделью. */
+  const followPointer = event => {
+    if (event.pointerType === "touch") return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return;
+
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height * .35;
+    const spanX = Math.max(1, (window.innerWidth || rect.width) * .5);
+    const spanY = Math.max(1, (window.innerHeight || rect.height) * .5);
+
+    viewer.aimX = Math.max(-1.4, Math.min(1.4, (event.clientX - cx) / spanX));
+    viewer.aimY = Math.max(-1.25, Math.min(1.25, -(event.clientY - cy) / spanY));
+  };
+
+  window.addEventListener("pointermove", followPointer, { passive: true });
 
   const endDrag = () => {
     viewer.drag = null;
-    wake();
   };
 
   canvas.addEventListener("pointerup", endDrag);
@@ -8418,11 +8902,10 @@ function createSkinViewer(nick) {
 
     if (!step) return;
 
-    viewer.yaw += step[0];
-    viewer.pitch = clampPitch(viewer.pitch + step[1]);
+    viewer.targetYaw += step[0];
+    viewer.targetPitch = clampPitch(viewer.targetPitch + step[1]);
 
     touch();
-    wake();
 
     event.preventDefault();
   });
@@ -8467,6 +8950,7 @@ function createSkinViewer(nick) {
     viewer.raf = 0;
 
     observer.disconnect();
+    window.removeEventListener("pointermove", followPointer);
 
     gl.getExtension("WEBGL_lose_context")?.loseContext();
   };
