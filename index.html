@@ -4829,10 +4829,10 @@ a.idc-social:hover { transform: translateY(-2px); }
 }
 
 /* Кнопки вкладок в стиле верхней навигации: тёмные пиксельные плашки,
-   при наведении приподнимаются, активная — цветная с чёрным контуром */
+   при наведении приподнимаются, активная — золотая с чёрным контуром */
 .settings-tab {
-  --tone: #4a4f9e;
-  --on-tone: #fff;
+  --tone: #ffd84a;
+  --on-tone: #111;
   --n: 3px;
   --rest: #2b2e37;
 
@@ -4861,11 +4861,6 @@ a.idc-social:hover { transform: translateY(-2px); }
     box-shadow .15s;
 }
 
-.settings-tab[data-value="links"] { --tone: #1f73ac; }
-.settings-tab[data-value="styles"] { --tone: #896729; }
-.settings-tab[data-value="portfolio"] { --tone: #4a4f9e; }
-.settings-tab[data-value="info"] { --tone: #137a77; }
-
 .settings-tab:hover:not(.active),
 .settings-tab:focus-visible:not(.active) {
   background: var(--rest);
@@ -4882,7 +4877,7 @@ a.idc-social:hover { transform: translateY(-2px); }
   background: var(--tone);
   color: var(--on-tone);
   transform: none;
-  text-shadow: 0 2px 0 rgba(0,0,0,.3);
+  text-shadow: none;
   box-shadow:
     0 -3px 0 0 var(--black),
     0 3px 0 0 var(--black),
