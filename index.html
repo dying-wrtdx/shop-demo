@@ -4733,14 +4733,6 @@ a.idc-social:hover { transform: translateY(-2px); }
   .idc-barcode { width: calc(var(--u) * 24); }
 }
 
-/* страница игрока: карточка на всю ширину, по 130px слева и справа */
-@media (min-width: 901px) {
-  .container.page-wide {
-    width: calc(100% - 260px);
-    max-width: none;
-  }
-}
-
 /* страница игрока и вкладка в кабинете */
 .player-page {
   display: grid;
@@ -6303,7 +6295,7 @@ function render() {
     : title + " — Msbuilders";
 
   app.innerHTML = `
-    <div class="container page${route === "player" ? " page-wide" : ""}">
+    <div class="container page">
       ${renderers[route]()}
     </div>
   `;
@@ -9185,10 +9177,6 @@ function playerPage() {
 
   return `
     <div class="player-page">
-
-      <div>
-        <h1 class="page-title">Профиль игрока</h1>
-      </div>
 
       ${idCard(nick, profile)}
 
