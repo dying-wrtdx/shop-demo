@@ -8840,12 +8840,12 @@ function createSkinViewer(nick) {
     /* инерция раскрутки колесом: модель продолжает вращаться и плавно замедляется */
     if (viewer.spinVel) {
       viewer.targetYaw += viewer.spinVel * dt;
-      viewer.spinVel *= Math.exp(-1.05 * dt);
+      viewer.spinVel *= Math.exp(-.9 * dt);
 
       if (Math.abs(viewer.spinVel) < .002) viewer.spinVel = 0;
     }
 
-    viewer.spinHeat *= Math.exp(-3.2 * dt);
+    viewer.spinHeat *= Math.exp(-2.6 * dt);
 
     /* плавное доведение поворота после перетаскивания */
     const turn = 1 - Math.exp(-10 * dt);
@@ -8969,11 +8969,11 @@ function createSkinViewer(nick) {
     event.stopPropagation();
 
     /* каждый следующий быстрый щелчок колеса поддаёт газу сильнее */
-    viewer.spinHeat = Math.min(1.4, viewer.spinHeat + Math.abs(delta) * .00085);
+    viewer.spinHeat = Math.min(1.2, viewer.spinHeat + Math.abs(delta) * .001);
 
-    const impulse = delta * .0034 * (1 + viewer.spinHeat * 2.8);
+    const impulse = delta * .0055 * (1 + viewer.spinHeat * 2.8);
 
-    viewer.spinVel = Math.max(-34, Math.min(34, viewer.spinVel + impulse));
+    viewer.spinVel = Math.max(-38, Math.min(38, viewer.spinVel + impulse));
 
     touch();
   }, { passive: false });
