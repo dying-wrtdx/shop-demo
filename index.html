@@ -8103,7 +8103,7 @@ function buildSkinGeometry(slim) {
       [[x0, y1, z0], [x0, y1, z1], [x0, y0, z0], [x0, y0, z1], [-1, 0, 0], [u, v + d, d, h]],
       [[x1, y1, z1], [x1, y1, z0], [x1, y0, z1], [x1, y0, z0], [1, 0, 0], [u + d + w, v + d, d, h]],
       [[x0, y1, z0], [x1, y1, z0], [x0, y1, z1], [x1, y1, z1], [0, 1, 0], [u + d, v, w, d]],
-      [[x0, y0, z1], [x1, y0, z1], [x0, y0, z0], [x1, y0, z0], [0, -1, 0], [u + d + w, v, w, d]]
+      [[x0, y0, z0], [x1, y0, z0], [x0, y0, z1], [x1, y0, z1], [0, -1, 0], [u + d + w, v, w, d]]
     ];
 
     faces.forEach(([tl, tr, bl, br, n, [px, py, pw, ph]]) => {
@@ -8675,12 +8675,7 @@ function playerPage() {
     <div class="player-page">
 
       <div>
-        ${pageIntro(
-          "ID-КАРТОЧКА",
-          "Профиль игрока",
-          "Публичная карточка игрока платформы Msbuilders.",
-          "green"
-        )}
+        <h1 class="page-title">Профиль игрока</h1>
       </div>
 
       ${idCard(nick, profile)}
