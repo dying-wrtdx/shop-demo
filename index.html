@@ -4318,6 +4318,32 @@ html.smooth-scroll { scroll-behavior: auto !important; }
   );
 }
 
+/* Форма настроек ID-карточки: пиксельные углы, как у самой карточки */
+.idc-form-wrap {
+  filter: drop-shadow(7px 7px 0 var(--black));
+}
+
+.idc-form-wrap #idForm {
+  --c: 8px;
+  --c2: 16px;
+
+  border-radius: 0;
+  box-shadow: none;
+
+  clip-path: polygon(
+    var(--c2) 0, calc(100% - var(--c2)) 0,
+    calc(100% - var(--c2)) var(--c), calc(100% - var(--c)) var(--c),
+    calc(100% - var(--c)) var(--c2), 100% var(--c2),
+    100% calc(100% - var(--c2)), calc(100% - var(--c)) calc(100% - var(--c2)),
+    calc(100% - var(--c)) calc(100% - var(--c)), calc(100% - var(--c2)) calc(100% - var(--c)),
+    calc(100% - var(--c2)) 100%, var(--c2) 100%,
+    var(--c2) calc(100% - var(--c)), var(--c) calc(100% - var(--c)),
+    var(--c) calc(100% - var(--c2)), 0 calc(100% - var(--c2)),
+    0 var(--c2), var(--c) var(--c2),
+    var(--c) var(--c), var(--c2) var(--c)
+  );
+}
+
 /* растровая «голограмма» справа, как на настоящих карточках */
 .idc::before {
   content: "";
@@ -9206,93 +9232,97 @@ function idCardPanel() {
 
     </div>
 
-    <form id="idForm" class="card card-pad stack">
+    <div class="idc-form-wrap">
 
-      <h2 class="card-title">Ссылки на карточке</h2>
+      <form id="idForm" class="card card-pad stack">
 
-      <p class="muted small-text">
-        Можно вставить полную ссылку или короткий ник. Пустые поля
-        остаются на карточке серыми.
-      </p>
+        <h2 class="card-title">Ссылки на карточке</h2>
 
-      <div class="idc-form-grid">
+        <p class="muted small-text">
+          Можно вставить полную ссылку или короткий ник. Пустые поля
+          остаются на карточке серыми.
+        </p>
 
-        ${SOCIALS.map(social => `
-          <label class="field">
+        <div class="idc-form-grid">
 
-            <span>${social.name}</span>
+          ${SOCIALS.map(social => `
+            <label class="field">
 
-            <input
-              type="text"
-              name="${social.key}"
-              value="${esc(profile[social.key])}"
-              placeholder="${esc(social.hint)}"
-              maxlength="200"
-              autocomplete="off"
-            >
+              <span>${social.name}</span>
 
-          </label>
-        `).join("")}
+              <input
+                type="text"
+                name="${social.key}"
+                value="${esc(profile[social.key])}"
+                placeholder="${esc(social.hint)}"
+                maxlength="200"
+                autocomplete="off"
+              >
 
-      </div>
-
-      <label class="field">
-
-        <span>О себе (до ${DESC_MAX} символов)</span>
-
-        <textarea
-          name="desc"
-          rows="3"
-          maxlength="${DESC_MAX}"
-          placeholder="Чем строите, во что играете, чем гордитесь"
-        >${esc(profile.desc)}</textarea>
-
-      </label>
-
-      <div>
-
-        <span class="field-label">Скин игрока</span>
-
-        <input type="hidden" name="skin" value="${esc(profile.skin)}">
-
-        <div class="idc-skin-controls">
-
-          <label class="button dark small idc-file">
-            Загрузить скин (PNG)
-            <input type="file" id="skinFile" accept="image/png" hidden>
-          </label>
-
-          <button type="button" class="button dark small" data-action="skin-clear">
-            Убрать свой скин
-          </button>
+            </label>
+          `).join("")}
 
         </div>
 
-        <p id="skinStatus" class="muted small-text">${skinStatusText(profile.skin)}</p>
+        <label class="field">
 
-      </div>
+          <span>О себе (до ${DESC_MAX} символов)</span>
 
-      <label class="field">
+          <textarea
+            name="desc"
+            rows="3"
+            maxlength="${DESC_MAX}"
+            placeholder="Чем строите, во что играете, чем гордитесь"
+          >${esc(profile.desc)}</textarea>
 
-        <span>Опыт строителя (тестовое поле — позже его будет выдавать Discord-бот)</span>
+        </label>
 
-        <input
-          type="number"
-          name="xp"
-          min="0"
-          max="999999"
-          value="${profile.xp}"
-        >
+        <div>
 
-      </label>
+          <span class="field-label">Скин игрока</span>
 
-      <div>
-        <button type="submit" class="button green">
-          Сохранить карточку
-        </button>
-      </div>
+          <input type="hidden" name="skin" value="${esc(profile.skin)}">
 
-    </form>
+          <div class="idc-skin-controls">
+
+            <label class="button dark small idc-file">
+              Загрузить скин (PNG)
+              <input type="file" id="skinFile" accept="image/png" hidden>
+            </label>
+
+            <button type="button" class="button dark small" data-action="skin-clear">
+              Убрать свой скин
+            </button>
+
+          </div>
+
+          <p id="skinStatus" class="muted small-text">${skinStatusText(profile.skin)}</p>
+
+        </div>
+
+        <label class="field">
+
+          <span>Опыт строителя (тестовое поле — позже его будет выдавать Discord-бот)</span>
+
+          <input
+            type="number"
+            name="xp"
+            min="0"
+            max="999999"
+            value="${profile.xp}"
+          >
+
+        </label>
+
+        <div>
+          <button type="submit" class="button green">
+            Сохранить карточку
+          </button>
+        </div>
+
+      </form>
+
+    </div>
   `;
 }
 
