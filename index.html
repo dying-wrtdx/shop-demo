@@ -4727,6 +4727,7 @@ a.idc-social:hover { transform: translateY(-2px); }
   align-items: flex-end;
   gap: calc(var(--u) * .5);
   min-width: 0;
+  margin-left: auto;
 }
 
 .idc-barcode {
@@ -4810,6 +4811,231 @@ a.idc-social:hover { transform: translateY(-2px); }
 @media (max-width: 560px) {
   .idc-wrap { filter: drop-shadow(4px 4px 0 var(--black)); }
 }
+
+/* Настройки профиля: большой заголовок, вкладки и содержимое */
+.settings-title {
+  font-family: var(--display);
+  font-size: clamp(22px, 3.8vw, 46px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+
+.settings-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.settings-tab {
+  padding: 11px 16px;
+}
+
+.settings-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.settings-pane[hidden] {
+  display: none;
+}
+
+.settings-placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  min-height: 230px;
+  padding: 30px 22px;
+  place-content: center;
+  border: 3px dashed var(--border);
+  background: var(--bg);
+  text-align: center;
+}
+
+.settings-placeholder svg {
+  color: var(--purple);
+}
+
+.settings-placeholder strong {
+  font-family: var(--display);
+  font-size: clamp(14px, 1.5vw, 20px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.settings-placeholder p {
+  max-width: 480px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.settings-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.info-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 2px solid var(--black);
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.info-tile > span {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.info-tile strong {
+  font-family: var(--display);
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.info-tile small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.portfolio-drop {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 20px;
+  border: 3px dashed var(--border);
+  background: var(--bg);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .12s, background .12s;
+}
+
+.portfolio-drop:hover,
+.portfolio-drop.dragover {
+  border-color: var(--yellow);
+  background: #1b1c22;
+}
+
+.portfolio-drop:hover strong,
+.portfolio-drop.dragover strong,
+.portfolio-drop:hover svg,
+.portfolio-drop.dragover svg {
+  color: var(--yellow);
+}
+
+.portfolio-drop svg {
+  color: var(--purple);
+}
+
+.portfolio-drop strong {
+  font-family: var(--display);
+  font-size: clamp(13px, 1.4vw, 18px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.portfolio-drop .small-text {
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.portfolio-edit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.portfolio-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.portfolio-empty {
+  grid-column: 1 / -1;
+  padding: 16px;
+  border: 2px dashed var(--border);
+  line-height: 1.6;
+}
+
+.portfolio-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 2px solid var(--black);
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.portfolio-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--black);
+  background: var(--red);
+  color: var(--black);
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+.portfolio-remove:hover {
+  background: var(--yellow);
+}
+
+.portfolio-user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.portfolio-user-item {
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid var(--black);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.portfolio-user-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  .settings-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
   </style>
 </head>
 
@@ -5430,6 +5656,7 @@ let user = readStorage("msb-user", null);
 
 let route = "";
 let dashboardTab = "orders";
+let profileSettingsTab = "links";
 
 let selectedCategory = "all";
 let selectedFormat = "all";
@@ -6845,7 +7072,80 @@ function shopPage() {
   `;
 }
 
+function playerPortfolioPage(nick) {
+  if (!NICK_PATTERN.test(nick)) {
+    return `
+      ${pageIntro(
+        "ПОРТФОЛИО ИГРОКА",
+        "Игрок не найден",
+        "Проверьте ссылку: никнейм состоит из латинских букв, цифр и «_», от 3 до 16 символов.",
+        "orange"
+      )}
+
+      <div>
+        <a class="button yellow" href="#portfolio">
+          К портфолио студии
+        </a>
+      </div>
+    `;
+  }
+
+  const { profile } = loadPlayerProfile(nick);
+  const photos = profile.portfolio;
+
+  return `
+    ${pageIntro(
+      "ПОРТФОЛИО ИГРОКА",
+      "Портфолио " + nick,
+      photos.length
+        ? "Работы, которые " + nick + " добавил в своё портфолио."
+        : "Игрок пока не добавил фотографии в портфолио.",
+      "green"
+    )}
+
+    ${photos.length ? `
+      <div class="portfolio-user-grid">
+        ${photos.map((src, index) => `
+          <figure class="portfolio-user-item">
+            <img
+              src="${esc(src)}"
+              alt="Работа ${index + 1} игрока ${esc(nick)}"
+              loading="lazy"
+            >
+          </figure>
+        `).join("")}
+      </div>
+    ` : `
+      <div class="empty stack">
+
+        <strong>Портфолио пока пустое</strong>
+
+        <p>Когда игрок загрузит фотографии в настройках профиля, они появятся здесь.</p>
+
+      </div>
+    `}
+
+    <div class="player-actions" style="margin-top: 28px;">
+
+      <a class="button yellow small" href="#player/${encodeURIComponent(nick)}">
+        Открыть профиль
+        ${icon("arrow", 16)}
+      </a>
+
+      <a class="button dark small" href="#portfolio">
+        Портфолио студии
+      </a>
+
+    </div>
+  `;
+}
+
 function portfolioPage() {
+  const query = location.hash.split("?")[1] || "";
+  const author = new URLSearchParams(query).get("author") || "";
+
+  if (author) return playerPortfolioPage(author);
+
   return `
     ${pageIntro(
       "ARCHIVE / MSBUILDERS",
@@ -7515,6 +7815,7 @@ function login(nick) {
     callback();
   } else {
     dashboardTab = "orders";
+    profileSettingsTab = "links";
     go("profile");
   }
 
@@ -7525,6 +7826,7 @@ function logout() {
   user = null;
   account = defaultAccount();
   dashboardTab = "orders";
+  profileSettingsTab = "links";
   selectedChat = "general";
 
   try {
@@ -7692,7 +7994,8 @@ function defaultProfile() {
     boosty: "",
     youtube: "",
     desc: "",
-    skin: ""
+    skin: "",
+    portfolio: []
   };
 }
 
@@ -7711,6 +8014,23 @@ const cleanSkin = value => {
     : "";
 };
 
+/* Фото портфолио: только свои data URL (PNG/JPEG/WebP), не больше 6 штук */
+const PORTFOLIO_MAX = 6;
+
+const cleanPortfolioPhoto = value => {
+  const text = String(value ?? "");
+
+  return /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(text) &&
+    text.length <= 280000
+    ? text
+    : "";
+};
+
+const cleanPortfolio = value =>
+  Array.isArray(value)
+    ? value.map(cleanPortfolioPhoto).filter(Boolean).slice(0, PORTFOLIO_MAX)
+    : [];
+
 function cleanProfile(raw) {
   const out = defaultProfile();
 
@@ -7726,6 +8046,7 @@ function cleanProfile(raw) {
 
   out.desc = cleanDesc(raw.desc);
   out.skin = cleanSkin(raw.skin);
+  out.portfolio = cleanPortfolio(raw.portfolio);
 
   return out;
 }
@@ -9198,10 +9519,12 @@ function idCard(nick, profile) {
 
           <div class="idc-bottom">
 
-            <a class="button yellow idc-portfolio" href="${portfolioHref(nick)}">
-              Портфолио
-              ${icon("arrow", 16)}
-            </a>
+            ${profile.portfolio?.length ? `
+              <a class="button yellow idc-portfolio" href="${portfolioHref(nick)}">
+                Портфолио
+                ${icon("arrow", 16)}
+              </a>
+            ` : ""}
 
             <div class="idc-code">
               ${barcode(nick)}
@@ -9273,8 +9596,46 @@ function playerPage() {
   `;
 }
 
+const PROFILE_SETTINGS_TABS = [
+  ["links", "Ссылки"],
+  ["styles", "Стили"],
+  ["portfolio", "Портфолио"],
+  ["info", "Информация"]
+];
+
+function portfolioEditItems(list) {
+  if (!list.length) {
+    return `
+      <p class="muted small-text portfolio-empty">
+        Фотографий пока нет. Добавьте первые работы — и на карточке
+        появится кнопка «Портфолио».
+      </p>
+    `;
+  }
+
+  return list.map((src, i) => `
+    <figure class="portfolio-thumb">
+      <img src="${esc(src)}" alt="Фото портфолио ${i + 1}">
+      <button
+        type="button"
+        class="portfolio-remove"
+        data-action="portfolio-remove"
+        data-index="${i}"
+        aria-label="Удалить фото ${i + 1}"
+      >
+        ${icon("close", 14)}
+      </button>
+    </figure>
+  `).join("");
+}
+
 function idCardPanel() {
   const { profile } = loadPlayerProfile(user);
+
+  const info = rankInfo(profile.xp);
+  const activeTab = PROFILE_SETTINGS_TABS.some(([key]) => key === profileSettingsTab)
+    ? profileSettingsTab
+    : "links";
 
   return `
     <h1 class="section-title">Профиль</h1>
@@ -9305,87 +9666,249 @@ function idCardPanel() {
 
       <form id="idForm" class="card card-pad stack">
 
-        <h2 class="card-title">Ссылки на карточке</h2>
+        <h2 class="settings-title">НАСТРОЙКИ ПРОФИЛЯ</h2>
 
-        <p class="muted small-text">
-          Можно вставить полную ссылку или короткий ник. Пустые поля
-          остаются на карточке серыми.
-        </p>
+        <div class="settings-tabs" role="tablist" aria-label="Настройки профиля">
 
-        <div class="idc-form-grid">
-
-          ${SOCIALS.map(social => `
-            <label class="field">
-
-              <span>${social.name}</span>
-
-              <input
-                type="text"
-                name="${social.key}"
-                value="${esc(profile[social.key])}"
-                placeholder="${esc(social.hint)}"
-                maxlength="200"
-                autocomplete="off"
-              >
-
-            </label>
+          ${PROFILE_SETTINGS_TABS.map(([key, label]) => `
+            <button
+              type="button"
+              class="chip settings-tab ${activeTab === key ? "active" : ""}"
+              data-action="profile-settings-tab"
+              data-value="${key}"
+              role="tab"
+              aria-selected="${activeTab === key}"
+            >
+              ${label}
+            </button>
           `).join("")}
 
         </div>
 
-        <label class="field">
+        <section
+          class="settings-pane"
+          data-pane="links"
+          role="tabpanel"
+          ${activeTab === "links" ? "" : "hidden"}
+        >
 
-          <span>О себе (до ${DESC_MAX} символов)</span>
+          <p class="muted small-text">
+            Можно вставить полную ссылку или короткий ник. Пустые поля
+            остаются на карточке серыми.
+          </p>
 
-          <textarea
-            name="desc"
-            rows="3"
-            maxlength="${DESC_MAX}"
-            placeholder="Чем строите, во что играете, чем гордитесь"
-          >${esc(profile.desc)}</textarea>
+          <div class="idc-form-grid">
 
-        </label>
+            ${SOCIALS.map(social => `
+              <label class="field">
 
-        <div>
+                <span>${social.name}</span>
 
-          <span class="field-label">Скин игрока</span>
+                <input
+                  type="text"
+                  name="${social.key}"
+                  value="${esc(profile[social.key])}"
+                  placeholder="${esc(social.hint)}"
+                  maxlength="200"
+                  autocomplete="off"
+                >
 
-          <input type="hidden" name="skin" value="${esc(profile.skin)}">
-
-          <div class="idc-skin-controls">
-
-            <label class="button dark small idc-file">
-              Загрузить скин (PNG)
-              <input type="file" id="skinFile" accept="image/png" hidden>
-            </label>
-
-            <button type="button" class="button dark small" data-action="skin-clear">
-              Убрать свой скин
-            </button>
+              </label>
+            `).join("")}
 
           </div>
 
-          <p id="skinStatus" class="muted small-text">${skinStatusText(profile.skin)}</p>
+          <label class="field">
 
-        </div>
+            <span>О себе (до ${DESC_MAX} символов)</span>
 
-        <label class="field">
+            <textarea
+              name="desc"
+              rows="3"
+              maxlength="${DESC_MAX}"
+              placeholder="Чем строите, во что играете, чем гордитесь"
+            >${esc(profile.desc)}</textarea>
 
-          <span>Опыт строителя (тестовое поле — позже его будет выдавать Discord-бот)</span>
+          </label>
+
+          <div>
+
+            <span class="field-label">Скин игрока</span>
+
+            <input type="hidden" name="skin" value="${esc(profile.skin)}">
+
+            <div class="idc-skin-controls">
+
+              <label class="button dark small idc-file">
+                Загрузить скин (PNG)
+                <input type="file" id="skinFile" accept="image/png" hidden>
+              </label>
+
+              <button type="button" class="button dark small" data-action="skin-clear">
+                Убрать свой скин
+              </button>
+
+            </div>
+
+            <p id="skinStatus" class="muted small-text">${skinStatusText(profile.skin)}</p>
+
+          </div>
+
+        </section>
+
+        <section
+          class="settings-pane"
+          data-pane="styles"
+          role="tabpanel"
+          ${activeTab === "styles" ? "" : "hidden"}
+        >
+
+          <div class="settings-placeholder">
+
+            ${icon("cube", 46)}
+
+            <strong>Здесь будут стили карточки</strong>
+
+            <p>
+              В этой вкладке появятся стили, которые можно будет применять
+              к ID-карточке. Пока место под них свободно.
+            </p>
+
+          </div>
+
+        </section>
+
+        <section
+          class="settings-pane"
+          data-pane="portfolio"
+          role="tabpanel"
+          ${activeTab === "portfolio" ? "" : "hidden"}
+        >
 
           <input
-            type="number"
-            name="xp"
-            min="0"
-            max="999999"
-            value="${profile.xp}"
+            type="hidden"
+            name="portfolio"
+            value="${esc(JSON.stringify(profile.portfolio))}"
           >
 
-        </label>
+          <p class="muted small-text">
+            Загрузите фотографии своих построек. Кнопка «Портфолио» на карточке
+            появляется только тогда, когда в портфолио есть хотя бы одно фото.
+          </p>
+
+          <label class="portfolio-drop" id="portfolioDrop">
+
+            <input
+              type="file"
+              id="portfolioFiles"
+              accept="image/png,image/jpeg,image/webp"
+              multiple
+              hidden
+            >
+
+            ${icon("plus", 34)}
+
+            <strong>Перетащите фото сюда или нажмите, чтобы выбрать</strong>
+
+            <span class="muted small-text">
+              JPG, PNG или WebP · до ${PORTFOLIO_MAX} фото
+            </span>
+
+          </label>
+
+          <div class="portfolio-edit-head">
+
+            <span class="field-label">Фотографии в портфолио</span>
+
+            <span class="badge yellow" id="portfolioCount">
+              ${profile.portfolio.length} / ${PORTFOLIO_MAX}
+            </span>
+
+          </div>
+
+          <div class="portfolio-edit-grid" id="portfolioEditGrid">
+            ${portfolioEditItems(profile.portfolio)}
+          </div>
+
+        </section>
+
+        <section
+          class="settings-pane"
+          data-pane="info"
+          role="tabpanel"
+          ${activeTab === "info" ? "" : "hidden"}
+        >
+
+          <p class="muted small-text">
+            Эти данные будут подтягиваться с сервера. Пока валюты и часы —
+            заглушки, а опыт можно менять вручную для проверки карточки.
+          </p>
+
+          <div class="settings-info-grid">
+
+            <div class="info-tile">
+
+              <span>Уровень строительства</span>
+
+              <strong id="infoLevelValue">УР. ${info.index + 1}</strong>
+
+              <small id="infoLevelNote">
+                ${esc(info.rank.name)} · ${profile.xp.toLocaleString("ru-RU")} XP
+              </small>
+
+            </div>
+
+            <div class="info-tile">
+
+              <span>Buildcoin</span>
+
+              <strong class="gold-text">—</strong>
+
+              <small>платная валюта · данные появятся с сервера</small>
+
+            </div>
+
+            <div class="info-tile">
+
+              <span>Кредиты</span>
+
+              <strong class="green-text">—</strong>
+
+              <small>игровая валюта · данные появятся с сервера</small>
+
+            </div>
+
+            <div class="info-tile">
+
+              <span>Часы на сервере</span>
+
+              <strong>—</strong>
+
+              <small>время, проведённое в игре · данные появятся с сервера</small>
+
+            </div>
+
+          </div>
+
+          <label class="field">
+
+            <span>Опыт строителя (тестовое поле — позже его будет выдавать Discord-бот)</span>
+
+            <input
+              type="number"
+              name="xp"
+              min="0"
+              max="999999"
+              value="${profile.xp}"
+            >
+
+          </label>
+
+        </section>
 
         <div>
           <button type="submit" class="button green">
-            Сохранить карточку
+            Сохранить настройки
           </button>
         </div>
 
@@ -9394,7 +9917,6 @@ function idCardPanel() {
     </div>
   `;
 }
-
 /* Читает форму настроек; bad — соцсети с некорректной ссылкой. */
 function readIdForm(form) {
   const data = new FormData(form);
@@ -9418,6 +9940,7 @@ function readIdForm(form) {
 
   draft.desc = cleanDesc(data.get("desc"));
   draft.skin = cleanSkin(data.get("skin"));
+  draft.portfolio = currentPortfolio(form).slice();
 
   return { draft, bad };
 }
@@ -9431,9 +9954,157 @@ function updateIdPreview(form) {
 
   draft.issued = loadPlayerProfile(user).profile.issued;
 
+  const info = rankInfo(draft.xp);
+  const levelValue = $("#infoLevelValue");
+  const levelNote = $("#infoLevelNote");
+
+  if (levelValue) levelValue.textContent = "УР. " + (info.index + 1);
+
+  if (levelNote) {
+    levelNote.textContent =
+      info.rank.name + " · " + draft.xp.toLocaleString("ru-RU") + " XP";
+  }
+
   box.innerHTML = idCard(user, draft);
 
   mountSkinViewers(box);
+}
+
+function currentPortfolio(form) {
+  if (!Array.isArray(form._portfolio)) {
+    let list = [];
+
+    try {
+      list = cleanPortfolio(JSON.parse(form.elements.portfolio?.value || "[]"));
+    } catch {
+      list = [];
+    }
+
+    form._portfolio = list;
+  }
+
+  return form._portfolio;
+}
+
+async function compressPortfolioImage(file) {
+  const url = URL.createObjectURL(file);
+
+  try {
+    const img = await loadImage(url);
+    const width = img.naturalWidth || img.width;
+    const height = img.naturalHeight || img.height;
+
+    if (!width || !height) return "";
+
+    const scale = Math.min(1, 900 / Math.max(width, height));
+    const canvas = document.createElement("canvas");
+
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#16171b";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    let quality = .82;
+    let data = canvas.toDataURL("image/jpeg", quality);
+
+    while (data.length > 280000 && quality > .34) {
+      quality -= .12;
+      data = canvas.toDataURL("image/jpeg", quality);
+    }
+
+    return cleanPortfolioPhoto(data);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function handlePortfolioFiles(fileList, form) {
+  const files = [...(fileList || [])];
+
+  if (!files.length) return;
+
+  const current = currentPortfolio(form).slice();
+  const space = PORTFOLIO_MAX - current.length;
+
+  if (space <= 0) {
+    toast(`В портфолио уже ${PORTFOLIO_MAX} фото — удалите лишние`, true);
+    return;
+  }
+
+  const images = files.filter(file =>
+    /^image\/(png|jpeg|webp)$/.test(file.type)
+  );
+
+  if (!images.length) {
+    toast("Можно загрузить только JPG, PNG или WebP", true);
+    return;
+  }
+
+  const queue = images.slice(0, space);
+  const added = [];
+  let failed = 0;
+
+  for (const file of queue) {
+    if (file.size > 15 * 1024 * 1024) {
+      failed++;
+      continue;
+    }
+
+    try {
+      const photo = await compressPortfolioImage(file);
+
+      if (photo) {
+        added.push(photo);
+      } else {
+        failed++;
+      }
+    } catch {
+      failed++;
+    }
+  }
+
+  if (images.length > space) {
+    toast(`В портфолио помещается до ${PORTFOLIO_MAX} фото — лишние не добавлены`, true);
+  }
+
+  if (added.length) {
+    syncPortfolioForm(form, [...current, ...added]);
+    toast(
+      added.length === 1
+        ? "Фото добавлено в портфолио"
+        : `Фото добавлено: ${added.length}`
+    );
+  }
+
+  if (failed) {
+    toast(
+      failed === 1
+        ? "Не удалось обработать одно фото"
+        : `Не удалось обработать фото: ${failed}`,
+      true
+    );
+  }
+}
+
+function syncPortfolioForm(form, list) {
+  const clean = cleanPortfolio(list);
+
+  form._portfolio = clean;
+  form.elements.portfolio.value = JSON.stringify(clean);
+
+  const grid = $("#portfolioEditGrid");
+
+  if (grid) grid.innerHTML = portfolioEditItems(clean);
+
+  const count = $("#portfolioCount");
+
+  if (count) count.textContent = `${clean.length} / ${PORTFOLIO_MAX}`;
+
+  updateIdPreview(form);
 }
 
 function skinStatusText(skin) {
@@ -9516,7 +10187,7 @@ function profilePage() {
   }
 
   const tabs = [
-    ["idcard", "ID-карточка"],
+    ["idcard", "ПРОФИЛЬ"],
     ["orders", "Мои заказы"],
     ["new", "Новый заказ"],
     ["purchases", "Мои покупки"],
@@ -10544,9 +11215,33 @@ document.addEventListener("click", event => {
       render();
       break;
 
+    case "profile-settings-tab": {
+      if (!PROFILE_SETTINGS_TABS.some(([key]) => key === value)) break;
+
+      profileSettingsTab = value;
+
+      const form = $("#idForm");
+
+      if (!form) break;
+
+      form.querySelectorAll('[data-action="profile-settings-tab"]').forEach(tab => {
+        const active = tab.dataset.value === value;
+
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+
+      form.querySelectorAll(".settings-pane").forEach(pane => {
+        pane.hidden = pane.dataset.pane !== value;
+      });
+
+      break;
+    }
+
     case "edit-id-card":
       requireUser(() => {
         dashboardTab = "idcard";
+        profileSettingsTab = "links";
         go("profile");
       });
       break;
@@ -10560,6 +11255,18 @@ document.addEventListener("click", event => {
         updateIdPreview(form);
       }
 
+      break;
+    }
+
+    case "portfolio-remove": {
+      const form = $("#idForm");
+
+      if (!form) break;
+
+      const list = currentPortfolio(form).slice();
+
+      list.splice(Number(button.dataset.index), 1);
+      syncPortfolioForm(form, list);
       break;
     }
 
@@ -10757,6 +11464,47 @@ document.addEventListener("change", event => {
     handleSkinFile(file, form);
   }
 
+  if (target.id === "portfolioFiles") {
+    const files = [...target.files];
+    const form = target.form;
+
+    target.value = "";
+
+    if (form) handlePortfolioFiles(files, form);
+  }
+
+});
+
+document.addEventListener("dragover", event => {
+  const drop = event.target.closest?.(".portfolio-drop");
+
+  if (!drop) return;
+
+  event.preventDefault();
+  drop.classList.add("dragover");
+});
+
+document.addEventListener("dragleave", event => {
+  const drop = event.target.closest?.(".portfolio-drop");
+
+  if (!drop) return;
+
+  if (!event.relatedTarget || !drop.contains(event.relatedTarget)) {
+    drop.classList.remove("dragover");
+  }
+});
+
+document.addEventListener("drop", event => {
+  const drop = event.target.closest?.(".portfolio-drop");
+
+  if (!drop) return;
+
+  event.preventDefault();
+  drop.classList.remove("dragover");
+
+  const form = $("#idForm");
+
+  if (form) handlePortfolioFiles(event.dataTransfer?.files, form);
 });
 
 /* ======================================================
@@ -10850,7 +11598,7 @@ document.addEventListener("submit", event => {
 
     updateIdPreview(form);
 
-    toast("ID-карточка сохранена");
+    toast("Настройки профиля сохранены");
     return;
   }
 
