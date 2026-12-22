@@ -4318,15 +4318,43 @@ html.smooth-scroll { scroll-behavior: auto !important; }
   );
 }
 
-/* Форма настроек ID-карточки: пиксельные углы, как у самой карточки */
+/* Форма настроек ID-карточки: окно-подложка и пиксельные углы, как у ID-карточки */
 .idc-form-wrap {
+  position: relative;
+  padding: clamp(12px, 1.6vw, 20px);
   filter: drop-shadow(7px 7px 0 var(--black));
+}
+
+.idc-form-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  --c: 8px;
+  --c2: 16px;
+  background: var(--panel);
+  box-shadow:
+    inset 5px 5px 0 rgba(255,255,255,.06),
+    inset -5px -5px 0 rgba(0,0,0,.35);
+  clip-path: polygon(
+    var(--c2) 0, calc(100% - var(--c2)) 0,
+    calc(100% - var(--c2)) var(--c), calc(100% - var(--c)) var(--c),
+    calc(100% - var(--c)) var(--c2), 100% var(--c2),
+    100% calc(100% - var(--c2)), calc(100% - var(--c)) calc(100% - var(--c2)),
+    calc(100% - var(--c)) calc(100% - var(--c)), calc(100% - var(--c2)) calc(100% - var(--c)),
+    calc(100% - var(--c2)) 100%, var(--c2) 100%,
+    var(--c2) calc(100% - var(--c)), var(--c) calc(100% - var(--c)),
+    var(--c) calc(100% - var(--c2)), 0 calc(100% - var(--c2)),
+    0 var(--c2), var(--c) var(--c2),
+    var(--c) var(--c), var(--c2) var(--c)
+  );
 }
 
 .idc-form-wrap #idForm {
   --c: 8px;
   --c2: 16px;
 
+  border: 0;
   border-radius: 0;
   box-shadow: none;
 
