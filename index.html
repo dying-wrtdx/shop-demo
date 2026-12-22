@@ -4268,24 +4268,26 @@ html.smooth-scroll { scroll-behavior: auto !important; }
    Контейнер — .idc-wrap, поэтому на узком экране меняются только --u и сетка.
    ====================================================== */
 
-/* Панель под ID-карточкой, как на главной */
+/* Окно-подложка под ID-карточкой, как на главной */
 .idc-wrap {
   position: relative;
   container-type: inline-size;
   width: 100%;
+  padding: clamp(14px, 2.4vw, 32px);
   filter: drop-shadow(7px 7px 0 var(--black));
 }
 
-.idc-wrap::after {
+.idc-wrap::before {
   content: "";
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  height: clamp(18px, 3vw, 40px);
+  inset: 0;
   z-index: -1;
   --c: 8px;
   --c2: 16px;
+  background: var(--panel);
+  box-shadow:
+    inset 5px 5px 0 rgba(255,255,255,.06),
+    inset -5px -5px 0 rgba(0,0,0,.35);
   clip-path: polygon(
     var(--c2) 0, calc(100% - var(--c2)) 0,
     calc(100% - var(--c2)) var(--c), calc(100% - var(--c)) var(--c),
@@ -4298,7 +4300,6 @@ html.smooth-scroll { scroll-behavior: auto !important; }
     0 var(--c2), var(--c) var(--c2),
     var(--c) var(--c), var(--c2) var(--c)
   );
-  background: var(--panel);
 }
 
 .idc {
@@ -4374,7 +4375,9 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 }
 
 .idc-skin {
-  --n: max(6px, calc(var(--u) * 1.4));
+  /* Тот же размер пиксельного угла, что и у окна скина:
+     тогда тёмная рамка остаётся сплошной и на срезах углов. */
+  --n: max(4px, calc(var(--u) * 1));
 
   width: 100%;
   aspect-ratio: .62;
@@ -4383,7 +4386,6 @@ html.smooth-scroll { scroll-behavior: auto !important; }
 }
 
 .idc-skin-view {
-  --n: max(4px, calc(var(--u) * 1));
   --skin-border-color: #19191d;
   --skin-bg: #cfe6f7;
 
